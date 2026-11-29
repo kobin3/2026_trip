@@ -3,89 +3,103 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ทริปทะเลตะวันออก 2026 · แผนและที่พัก</title>
+<title>ทริปเขาใหญ่ 3–5 ธ.ค. 2569 · แผนจริงและคลังแผนเก่า</title>
 <style>
   :root{--teal:#0f766e;--ink:#1f2937;--muted:#6b7280}
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;background:linear-gradient(135deg,#0f766e,#0891b2);font-family:"Noto Sans Thai","Segoe UI",system-ui,sans-serif;color:#fff;padding:34px 20px 44px}
-  .wrap{max-width:880px;margin:0 auto}
+  body{margin:0;min-height:100vh;background:linear-gradient(135deg,#14532d,#0f766e);font-family:"Noto Sans Thai","Segoe UI",system-ui,sans-serif;color:#fff;padding:34px 20px 44px}
+  .wrap{max-width:920px;margin:0 auto}
   .head{text-align:center;margin-bottom:26px}
   h1{font-size:clamp(26px,5vw,38px);margin:0 0 10px;line-height:1.25}
-  .head p{margin:0 auto;max-width:620px;opacity:.93;font-size:15px;line-height:1.7}
-  .meta{margin-top:18px;font-size:13px;opacity:.88;line-height:1.9}
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:26px}
-  .card{background:rgba(255,255,255,.97);color:var(--ink);border-radius:18px;padding:22px 22px 20px;text-decoration:none;display:flex;flex-direction:column;box-shadow:0 12px 34px rgba(0,0,0,.22);transition:transform .18s,box-shadow .18s}
+  .head p{margin:0 auto;max-width:640px;opacity:.93;font-size:15px;line-height:1.7}
+  .meta{margin-top:18px;font-size:13px;opacity:.9;line-height:1.9}
+
+  .feature{display:block;background:rgba(255,255,255,.98);color:var(--ink);border-radius:22px;padding:26px 26px 22px;text-decoration:none;box-shadow:0 18px 44px rgba(0,0,0,.28);margin-bottom:16px;transition:transform .18s,box-shadow .18s;position:relative;overflow:hidden}
+  .feature:hover{transform:translateY(-3px);box-shadow:0 24px 56px rgba(0,0,0,.34)}
+  .feature .flag{display:inline-block;background:#dcfce7;color:#14532d;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:10px;letter-spacing:.02em}
+  .feature h2{margin:0 0 8px;font-size:clamp(20px,3.2vw,26px);line-height:1.3}
+  .feature p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+  .feature .go{display:inline-block;margin-top:16px;font-weight:700;color:var(--teal);font-size:15px}
+  .stays{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .stay{border:1px solid #e5e7eb;border-radius:14px;padding:12px 14px;background:#f8fafc}
+  .stay .n{font-size:11.5px;font-weight:700;color:#0f766e;letter-spacing:.03em}
+  .stay .t{font-size:14.5px;font-weight:700;line-height:1.35;margin-top:2px}
+  .stay .s{font-size:12.3px;color:var(--muted);line-height:1.55;margin-top:3px}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:16px}
+  .card{background:rgba(255,255,255,.97);color:var(--ink);border-radius:18px;padding:20px 20px 18px;text-decoration:none;display:flex;flex-direction:column;box-shadow:0 12px 34px rgba(0,0,0,.22);transition:transform .18s,box-shadow .18s}
   .card:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(0,0,0,.28)}
-  .card .icon{font-size:30px;line-height:1;margin-bottom:10px}
-  .card h2{margin:0 0 6px;font-size:19px;line-height:1.35}
-  .card p{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.65;flex:1}
-  .card .go{font-weight:700;color:var(--teal);font-size:14.5px}
-  .badge{display:inline-block;background:#fef3c7;color:#92400e;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;margin-bottom:8px;width:fit-content}
-  .mini{margin-top:12px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:12.5px;opacity:.9}
+  .card .icon{font-size:26px;line-height:1;margin-bottom:9px}
+  .card h3{margin:0 0 6px;font-size:17.5px;line-height:1.35}
+  .card p{margin:0 0 12px;color:var(--muted);font-size:13.2px;line-height:1.65;flex:1}
+  .card .go{font-weight:700;color:var(--teal);font-size:14px}
+  .badge{display:inline-block;background:#fef3c7;color:#92400e;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;margin-bottom:7px;width:fit-content}
+
+  .mini{margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;font-size:12.5px;opacity:.9}
   .mini a{color:#fff;text-decoration:underline}
-  @media(max-width:700px){.cards{grid-template-columns:1fr}}
+  @media(max-width:700px){.cards{grid-template-columns:1fr}.stays{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
   <div class="wrap">
     <div class="head">
-      <h1>🏖️ ทริปทะเลตะวันออก 2026</h1>
-      <p>รวมแผนการเดินทางและตัวเลือกที่พักสำหรับครอบครัว 6 ผู้ใหญ่ + เด็ก 2 ขวบ (+ หมา 1 ตัว ถ้าสะดวก) เดินทางด้วยรถส่วนตัว 2 คัน</p>
-      <div class="meta">🗓️ พ.ย.–ธ.ค. 2569 · ⏱️ ไม่เกิน 4 ชม. จากกรุงเทพฯ · 🦀 เน้นปูราคาถูก</div>
+      <h1>🏔️ ทริปเขาใหญ่ 3–5 ธ.ค. 2569</h1>
+      <p>แผนจริงที่จองแล้ว — 6 ผู้ใหญ่ + เด็ก 1 เดินทางด้วยรถส่วนตัว 2 คัน · 2 คืน 2 ที่พัก</p>
+      <div class="meta">🗓️ 3–5 ธันวาคม 2569 · 🏊 2 พูลวิลล่า · 💳 มัดจำแล้ว 5,250 ฿</div>
     </div>
 
+    <a class="feature" href="plan.html">
+      <span class="flag">✅ จองแล้ว</span>
+      <h2>แผนทริปจริง · 3 วัน 2 คืน</h2>
+      <p>กำหนดการรายชั่วโมง อาหารทุกมื้อ จุดนัดพบกลางทาง และสรุปการชำระเงินครบในหน้าเดียว</p>
+      <div class="stays">
+        <div class="stay">
+          <div class="n">คืนที่ 1 · พฤ. 3 ธ.ค.</div>
+          <div class="t">Madee Pakchong</div>
+          <div class="s">ต.คลองม่วง อ.ปากช่อง · 061-393-5679<br>สระสไลเดอร์ + ATV + Kid Club</div>
+        </div>
+        <div class="stay">
+          <div class="n">คืนที่ 2 · ศ. 4 ธ.ค.</div>
+          <div class="t">Annapolis Pool Villa</div>
+          <div class="s">Maryland Khaoyai · 081-721-7278<br>10,500 ฿ · ค้างชำระ 9,250 ฿ วันเช็คอิน</div>
+        </div>
+      </div>
+      <span class="go">เปิดแผนทริป →</span>
+    </a>
+
     <div class="cards">
-      <a class="card" href="khaoyai-2hotels.html">
-        <div class="icon">🏨</div>
-        <div class="badge" style="background:#e0e7ff;color:#3730a3">3–5 ธ.ค. 2569</div>
-        <h2>ทริปเขาใหญ่ 2 คืน 2 ที่พัก</h2>
-        <p>คืนแรก Madee Pakchong (สระสไลเดอร์ + ATV) คืนที่สอง Maryland Khaoyai — แผน 3 วันพร้อมกิจกรรมและร้านอาหารทุกมื้อ</p>
-        <span class="go">เปิดทริป 2 คืน 2 ที่พัก →</span>
+      <a class="card" href="plan.html#booking" onclick="location.href='plan.html#booking';return false;">
+        <div class="icon">💳</div>
+        <div class="badge" style="background:#ffedd5;color:#9a3412">ค้างชำระ 9,250 ฿</div>
+        <h3>การจอง &amp; ชำระเงิน</h3>
+        <p>มัดจำ 5,250 จ่ายแล้ว · วันเช็คอิน 4 ธ.ค. จ่าย 9,250 (ค่าบ้าน 5,250 + ประกันคืนได้ 4,000) · เงื่อนไขการเลื่อน/ยกเลิก</p>
+        <span class="go">ดูรายละเอียด →</span>
       </a>
 
-      <a class="card" href="khaoyai-3d2n.html">
-        <div class="icon">🏔️</div>
-        <div class="badge" style="background:#ffedd5;color:#9a3412">2–4 ธ.ค. 2569</div>
-        <h2>ทริปเขาใหญ่ 3 วัน 2 คืน</h2>
-        <p>เวอร์ชันขยายของทริปเขาใหญ่ — 2 คืนที่พูลวิลล่า เที่ยวอุทยานเต็มวัน เปรียบเทียบราคา 2 คืนของทั้ง 6 หลัง แผน 3 วัน และงบประมาณ</p>
-        <span class="go">เปิดทริป 3 วัน 2 คืน →</span>
+      <a class="card" href="plan.html#plan" onclick="location.href='plan.html#plan';return false;">
+        <div class="icon">🗓️</div>
+        <h3>แผน 3 วัน + อาหารทุกมื้อ</h3>
+        <p>3 ธ.ค. ออกเดินทาง–รวมตัวกลางทาง–Madee · 4 ธ.ค. อุทยาน–Annapolis · 5 ธ.ค. ฟาร์ม–ของฝาก–กลับบ้าน</p>
+        <span class="go">เปิดตารางเวลา →</span>
       </a>
 
-      <a class="card" href="khaoyai.html">
-        <div class="icon">🏔️</div>
-        <div class="badge" style="background:#dcfce7;color:#166534">3–4 ธ.ค. 2569</div>
-        <h2>ทริปเขาใหญ่</h2>
-        <p>2 วัน 1 คืน · พูลวิลล่าเหมาหลัง 6 ตัวเลือก (ราคาวันธรรมดา) แผนเดินทางรายชั่วโมง ร้านอาหาร/คาเฟ่ และงบประมาณ พร้อมรูปและรายละเอียดทุกหลัง</p>
-        <span class="go">เปิดทริปเขาใหญ่ →</span>
-      </a>
-
-      <a class="card" href="travel-plan.html">
-        <div class="icon">🗺️</div>
-        <div class="badge">ฉบับร่าง</div>
-        <h2>แผนการท่องเที่ยวทะเล</h2>
-        <p>2 วัน 1 คืน (ระยอง) และ 3 วัน 2 คืน (จันทบุรี) — กำหนดการรายชั่วโมง งบประมาณ คู่มือซื้อปู รูปและลิงก์สถานที่ท่องเที่ยว พร้อม checklist ก่อนจอง</p>
-        <span class="go">เปิดแผนทริป →</span>
-      </a>
-
-      <a class="card" href="accommodation-comparison.html">
-        <div class="icon">🏠</div>
-        <div class="badge" style="background:#e6f4f1;color:#0f766e">21 ตัวเลือก</div>
-        <h2>เลือกที่พักทะเล</h2>
-        <p>13 พูลวิลล่า + 8 โรงแรม/รีสอร์ท ในระยองและจันทบุรี พร้อมรูป ที่ตั้ง สเปกละเอียด ราคา รีวิว และวิดีโอ — กดดูรายละเอียดทีละที่ได้ และโหวตช่วยกันตัดสินใจ</p>
-        <span class="go">เปิดหน้าตัวเลือกที่พัก →</span>
+      <a class="card" href="archive.html">
+        <div class="icon">📦</div>
+        <div class="badge">7 หน้า</div>
+        <h3>คลังแผนเก่า &amp; ที่พักอื่น</h3>
+        <p>แผนทะเลระยอง–จันทบุรี หัวหิน บางสะพาน กาญจนบุรี · พูลวิลล่าเขาใหญ่ 6 หลัง · ที่พักทะเล 21 แห่ง — ย้ายมาเก็บไว้ในคลังแล้ว</p>
+        <span class="go">เปิดคลังแผนเก่า →</span>
       </a>
     </div>
 
     <div class="mini">
-      <a href="games/009-nut-and-bolt/index.html">🔩 เล่น Nuts &amp; Bolts</a>
-      <span>·</span>
-      <a href="games/005-senior-detective/index.html">🕵️ เล่นเกมนักสืบวัยเก๋า</a>
-      <span>·</span>
       <a href="games/index.html">🎮 รวมเกม</a>
       <span>·</span>
-      <span>เปิดบนมือถือ/แท็บเล็ต/โทรทัศน์ได้</span>
+      <a href="games/009-nut-and-bolt/index.html">🔩 Nuts &amp; Bolts</a>
       <span>·</span>
-      <a href="https://github.com/kobin3/2026_trip" target="_blank" rel="noopener">ดูซอร์สบน GitHub</a>
+      <a href="games/005-senior-detective/index.html">🕵️ เกมนักสืบวัยเก๋า</a>
+      <span>·</span>
+      <a href="https://github.com/kobin3/2026_trip" target="_blank" rel="noopener">ซอร์สบน GitHub</a>
     </div>
   </div>
 </body>

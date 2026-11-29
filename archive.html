@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คลังแผนเที่ยว &amp; ที่พัก (Archive) · ทริปเขาใหญ่ 2569</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;--slate:#334155;--slate-soft:#475569;--teal:#0f766e}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#eef1f5;color:var(--ink);font-family:"Noto Sans Thai","Sarabun","Leelawadee UI","Segoe UI",system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#1e293b,#334155 55%,#3f4f63);color:#fff;padding:36px 20px 32px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.06)}
+  .hero-inner{max-width:1000px;margin:0 auto;position:relative;z-index:1}
+  .hero h1{margin:0 0 8px;font-size:clamp(24px,4vw,34px);line-height:1.28}
+  .hero p{margin:0;max-width:760px;opacity:.93;font-size:14.5px}
+  .badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:4px 13px;border-radius:999px;font-size:12.5px;font-weight:600;margin-bottom:12px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+  .main{padding:10px 0 40px}
+  .banner{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:14px;padding:14px 18px;margin:-18px 0 24px;box-shadow:0 8px 26px rgba(15,23,42,.09);display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .banner .t{flex:1;min-width:250px;font-size:13.8px}
+  .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:8px 14px;font-size:13.5px;font-weight:600;white-space:nowrap;transition:.15s}
+  .btn:hover{border-color:var(--teal);color:var(--teal);text-decoration:none}
+  .btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+  .btn.primary:hover{background:#0d5f59;color:#fff}
+  h2{font-size:clamp(19px,2.4vw,23px);margin:34px 0 4px;display:flex;align-items:center;gap:9px}
+  h2 .n{background:#e2e8f0;color:#334155;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}
+  .sec-note{color:var(--muted);font-size:13.8px;margin:0 0 14px;max-width:780px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 16px rgba(15,23,42,.05);transition:transform .16s,box-shadow .16s}
+  .item:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(15,23,42,.12)}
+  .item .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .item h3{margin:0;font-size:16.5px;line-height:1.35}
+  .item .ico{font-size:22px;line-height:1}
+  .item .d{font-size:12.3px;color:var(--muted);font-weight:600}
+  .item p{margin:0;font-size:13.3px;color:#475569;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:5px}
+  .tag{font-size:11px;padding:2px 9px;border-radius:999px;background:#f1f5f9;color:#475569}
+  .tag.warn{background:#fef3c7;color:#92400e}
+  .tag.ok{background:#dcfce7;color:#166534}
+  .item .go{font-size:13px;font-weight:700;color:var(--teal)}
+  .plain{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:12px 0}
+  .plain ul{margin:6px 0 0;padding-left:20px;font-size:13.6px}
+  .plain li{margin:4px 0}
+  .md{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .md a{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:6px 12px;font-size:13px;font-weight:600}
+  footer{margin-top:36px;background:#1e293b;color:#cbd5e1;padding:24px 20px;font-size:13px}
+  footer .wrap{display:grid;gap:5px}
+  footer a{color:#93c5fd}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="badge">📦 คลังเก็บ · ไม่ใช่แผนปัจจุบัน</div>
+    <h1>คลังแผนเที่ยว &amp; ที่พักที่ไม่ได้ใช้</h1>
+    <p>ทุกหน้าเดิมยังเปิดดูได้ครบ ไม่ได้ลบทิ้ง — เก็บไว้เป็นข้อมูลอ้างอิง เผื่ออยากกลับไปดูตัวเลือกเก่า ราคาเก่า หรือแผนสำรอง</p>
+  </div>
+</header>
+
+<div class="wrap main">
+
+  <div class="banner">
+    <div class="t"><b>👉 แผนที่ใช้จริงตอนนี้:</b> ทริปเขาใหญ่ 3–5 ธ.ค. 2569 · Madee Pakchong (3 ธ.ค.) → Annapolis Pool Villa / Maryland (4 ธ.ค.)</div>
+    <a class="btn primary" href="plan.html">🗓️ เปิดแผนปัจจุบัน</a>
+    <a class="btn" href="index.html">🏠 หน้าแรก</a>
+  </div>
+
+  <h2>🏔️ ทริปเขาใหญ่ <span class="n">แผนที่ถูกแทนที่</span></h2>
+  <p class="sec-note">แผนเขาใหญ่ 3 ฉบับก่อนหน้า — ยังมีประโยชน์เพราะรวมข้อมูลพูลวิลล่า 6 หลัง ราคา และแผนสำรองที่ไม่ได้ใช้</p>
+
+  <div class="grid">
+    <a class="item" href="khaoyai-2hotels.html">
+      <div class="top"><h3>ทริป 2 คืน 2 ที่พัก (ฉบับร่าง)</h3><span class="ico">🏨</span></div>
+      <div class="d">3–5 ธ.ค. 2569 · แผนเดิมของทริปนี้</div>
+      <p>เวอร์ชันก่อนยืนยันการจอง — Madee Pakchong + Maryland Khaoyai พร้อมแผน 3 วัน อาหารทุกมื้อ และงบประมาณแบบประเมิน</p>
+      <div class="tags"><span class="tag warn">ถูกแทนที่โดย plan.html</span><span class="tag">2 คืน</span><span class="tag">Madee + Maryland</span></div>
+      <span class="go">เปิดดูฉบับร่าง →</span>
+    </a>
+
+    <a class="item" href="khaoyai-3d2n.html">
+      <div class="top"><h3>ทริป 3 วัน 2 คืน (ที่เดียว)</h3><span class="ico">🏔️</span></div>
+      <div class="d">2–4 ธ.ค. 2569</div>
+      <p>แผนอยู่วิลล่าเดิม 2 คืน เที่ยวอุทยานเต็มวัน พร้อมตารางเทียบราคา 2 คืนของพูลวิลล่าทั้ง 6 หลัง</p>
+      <div class="tags"><span class="tag">ไม่ได้ใช้</span><span class="tag">2 คืนที่เดียว</span><span class="tag">เทียบราคา</span></div>
+      <span class="go">เปิดแผน →</span>
+    </a>
+
+    <a class="item" href="khaoyai.html">
+      <div class="top"><h3>ทริป 2 วัน 1 คืน + พูลวิลล่า 6 หลัง</h3><span class="ico">🏔️</span></div>
+      <div class="d">3–4 ธ.ค. 2569</div>
+      <p>แผนสั้น 1 คืน พร้อมรีวิวที่พัก 6 หลัง (The Vell, Valley 10, La Vallee, Her Glory, 8 Valley, Vivian) ร้านอาหาร และ checklist</p>
+      <div class="tags"><span class="tag">ไม่ได้ใช้</span><span class="tag">6 พูลวิลล่า</span><span class="tag">รูปจริง</span></div>
+      <span class="go">เปิดแผน →</span>
+    </a>
+  </div>
+
+  <h2>🏖️ แผนทะเลตะวันออก &amp; ทางเลือกอื่น <span class="n">4 แผน</span></h2>
+  <p class="sec-note">แผนปู–ทะเลที่เคยทำไว้ก่อนตัดสินใจไปเขาใหญ่ — ยังใช้ได้ถ้าอยากเปลี่ยนธีมทริป</p>
+
+  <div class="grid">
+    <a class="item" href="travel-plan.html">
+      <div class="top"><h3>แผนทะเล ระยอง / จันทบุรี</h3><span class="ico">🦀</span></div>
+      <div class="d">ฉบับร่าง · 2 วัน 1 คืน &amp; 3 วัน 2 คืน</div>
+      <p>กำหนดการรายชั่วโมง งบประมาณ คู่มือซื้อปู การ์ดสถานที่ท่องเที่ยวพร้อมรูปและลิงก์แผนที่ และ checklist ก่อนจอง</p>
+      <div class="tags"><span class="tag">ทะเล</span><span class="tag">ปูราคาถูก</span><span class="tag warn">ไม่ได้ใช้</span></div>
+      <span class="go">เปิดแผน →</span>
+    </a>
+
+    <a class="item" href="accommodation-comparison.html">
+      <div class="top"><h3>เทียบที่พักทะเล 21 แห่ง</h3><span class="ico">🏠</span></div>
+      <div class="d">ระยอง &amp; จันทบุรี</div>
+      <p>13 พูลวิลล่า + 8 โรงแรม/รีสอร์ท พร้อมรูป สเปก ราคา รีวิว วิดีโอ และปุ่มโหวต — ใช้เทียบราคาได้ตลอด</p>
+      <div class="tags"><span class="tag">21 ตัวเลือก</span><span class="tag">กรอง/เรียงได้</span><span class="tag">พิมพ์ PDF</span></div>
+      <span class="go">เปิดหน้าตัวเลือก →</span>
+    </a>
+
+    <a class="item" href="2026_trip/index.html">
+      <div class="top"><h3>4 แผนครอบครัว 3 วัน 2 คืน</h3><span class="ico">🗂️</span></div>
+      <div class="d">แผน A–D · ระยอง/จันทบุรี · หัวหิน · บางสะพาน · กาญจนบุรี</div>
+      <p>สรุป 4 แผนทางเลือกพร้อมที่พัก 2 คืน งบประมาณ และคู่มือซื้อปู — แผนที่ครอบคลุมที่สุดในคลัง</p>
+      <div class="tags"><span class="tag">4 แผน</span><span class="tag">หัวหิน/กาญจนบุรี</span><span class="tag warn">ไม่ได้ใช้</span></div>
+      <span class="go">เปิด 4 แผน →</span>
+    </a>
+
+    <a class="item" href="2026_trip/family-trip-dec-2026.html">
+      <div class="top"><h3>5 ตัวเลือก 3 วัน 2 คืน</h3><span class="ico">🗺️</span></div>
+      <div class="d">ธันวาคม 2569</div>
+      <p>ฉบับเปรียบเทียบ 5 ตัวเลือกในช่วงเวลาเดียวกัน — ใช้ดูว่ามีทางเลือกอื่นที่ใกล้/ถูกกว่าหรือไม่</p>
+      <div class="tags"><span class="tag">5 ตัวเลือก</span><span class="tag">เทียบงบ</span></div>
+      <span class="go">เปิดหน้าเปรียบเทียบ →</span>
+    </a>
+  </div>
+
+  <h2>📄 ไฟล์ต้นฉบับ (Markdown) <span class="n">3 ไฟล์</span></h2>
+  <p class="sec-note">ข้อมูลดิบที่ใช้สร้างหน้าเว็บ — เปิดอ่านได้ด้วย editor หรือเบราว์เซอร์ (แสดงเป็นข้อความ)</p>
+  <div class="plain">
+    <div><b>แผนและตัวเลือกที่พักฉบับเต็ม</b></div>
+    <div class="md">
+      <a href="travel-plan.md">📝 travel-plan.md — แผนทะเลละเอียด</a>
+      <a href="accommodation-options.md">📝 accommodation-options.md — 21 ที่พัก</a>
+      <a href="2026_trip/travel-plan-3d2n.md">📝 travel-plan-3d2n.md — 4 แผนละเอียด</a>
+    </div>
+  </div>
+
+  <h2>🏕️ ที่พักที่เคยพิจารณาแต่ไม่ได้เลือก</h2>
+  <div class="plain">
+    <ul>
+      <li><b>พูลวิลล่าเขาใหญ่ 6 หลัง</b> — The Vell Pool Villa · Khaoyai Valley 10 (Cozy Home) · La Vallee Khaoyai · Her Glory Vacation Villa · 8 Valley KhaoYai · Vivian Ves Vill Pool Villa → ดูรายละเอียดใน <a href="khaoyai.html">khaoyai.html</a></li>
+      <li><b>ทะเลตะวันออก 21 แห่ง</b> — พูลวิลล่าเหมาหลัง 13 + โรงแรม/รีสอร์ท 8 (ระยอง/จันทบุรี) → ดูใน <a href="accommodation-comparison.html">accommodation-comparison.html</a></li>
+      <li><b>หัวหิน–ปราณบุรี / บางสะพาน / กาญจนบุรี</b> — ที่พัก 2 คืนต่อแผน → ดูใน <a href="2026_trip/index.html">2026_trip/index.html</a></li>
+      <li><b>ที่เลือกจริง</b> — Madee Pakchong (3 ธ.ค.) + Annapolis Pool Villa / Maryland Khaoyai (4 ธ.ค.) → <a href="plan.html">plan.html</a></li>
+    </ul>
+  </div>
+
+  <div class="plain" style="background:#fff7ed;border-color:#fed7aa">
+    <b>ℹ️ หมายเหตุ:</b> ราคาและรีวิวในทุกหน้าเป็นข้อมูลอ้างอิงช่วง พ.ย. 2569 จากประกาศ/เว็บไซต์ของที่พัก ไม่ใช่วันที่เข้าพักจริง — หน้านี้เก็บไว้เพื่ออ้างอิงเท่านั้น ไม่ได้อัปเดตตามราคาปัจจุบัน
+  </div>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><b>คลังแผนเที่ยว (Archive) — ทริปครอบครัว ธันวาคม 2569</b></div>
+    <div>แผนปัจจุบัน: <a href="plan.html">plan.html</a> · หน้าแรก: <a href="index.html">index.html</a></div>
+    <div>ทุกไฟล์เดิมยังอยู่ครบในโฟลเดอร์ ไม่มีการลบข้อมูล</div>
+  </div>
+</footer>
+</body>
+</html>
