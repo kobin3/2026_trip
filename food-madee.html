@@ -42,6 +42,7 @@ a:hover{text-decoration:underline}
 section{margin:26px 0}
 h2{font-size:clamp(20px,2.6vw,24px);margin:0 0 6px}
 h3{font-size:17px;margin:20px 0 8px}
+[id]{scroll-margin-top:76px}
 .lead{color:var(--muted);margin:0 0 14px;font-size:14.5px}
 
 /* restaurant card */
@@ -141,7 +142,7 @@ footer a{color:#fcd34d}
 </div>
 
 <!-- ============ มื้อเที่ยง ============ -->
-<div class="panel" id="panel-lunch">
+<div class="panel active" id="panel-lunch">
   <section>
     <h2>🍚 มื้อเที่ยง · กินก่อนเช็คอิน 13:00</h2>
     <p class="lead">ออกจากกรุงเทพฯ 06:30 · เจอกันที่จุดนัดพบ 09:00 · ถึงปากช่องราว 11:00–11:30 → กินเที่ยง → เข้า Madee 13:00</p>
@@ -497,7 +498,7 @@ footer a{color:#fcd34d}
       <b>⚠️ เรื่องนำอาหาร/เครื่องดื่มเข้า:</b> รีสอร์ทที่มีครัวและเชฟของตัวเองแบบ Madee <b>มักไม่อนุญาตให้นำอาหารหรือเครื่องดื่มจากข้างนอกเข้า</b> (หรือคิดค่าเปิดขวด/ค่าบริการ) — <b>ผมยังไม่พบประกาศกฎนี้เป็นลายลักษณ์อักษร</b> จึงไม่แนะนำให้พึ่งวิธี “ซื้อของจากตลาดมาเผาที่ห้อง” · <b>โทรถาม 061-393-5679 ก่อน</b> ว่าอนุญาตหรือไม่ ถ้าไม่อนุญาตให้ใช้ทางเลือก “สั่งชาบู/หมูกระทะของที่พัก” หรือ “ออกไปกินร้านใกล้ ๆ” ด้านล่าง
     </div>
 
-    <h3 id="madee-shabu">🍲 ชาบูน้ำดำ &amp; หมูกระทะ “ที่ Madee” (เสิร์ฟหน้าห้อง)</h3>
+    <h3 id="madee-shabu">🍲 ชาบูน้ำดำ &amp; หมูกระทะ “ที่ Madee” — ราคาจริงจากเมนู</h3>
     <div class="rest">
       <div class="img">
         <img src="images/food/moo-kata.jpg" alt="หมูกระทะ ชาบู" loading="lazy">
@@ -505,41 +506,99 @@ footer a{color:#fcd34d}
       </div>
       <div class="body">
         <h3>ชาบู / หมูกระทะ / บาร์บีคิว หน้าห้องพัก</h3>
-        <div class="sub">Madee เสิร์ฟชาบู–หมูกระทะและบาร์บีคิวให้ทานที่ระเบียงหน้าห้อง/ริมสระได้ · ต้อง<b>สั่งล่วงหน้า</b>ที่เคาน์เตอร์หรือตอนโทรจอง</div>
+        <div class="sub">📄 ราคาจากเมนูอาหาร Madee Pakchong (8 หน้า) · 🕗 ครัวเปิด <b>08:00–20:00</b> · ☎️ 098-268-1003, 061-393-5679</div>
+        <div class="tags">
+          <span class="tag ok">🕗 สั่งก่อน 20:00</span>
+          <span class="tag ok">🛎️ เสิร์ฟหน้าห้อง/ริมสระ</span>
+          <span class="tag warn">จำนวนคนต่อชุดไม่ระบุในเมนู</span>
+        </div>
 
-        <div class="menu-head"><span>ขนาด / ราคา</span><span>สถานะข้อมูล</span></div>
+        <div class="menu-head"><span>ชุด SET MENU (ราคาจริง)</span><span>เล็ก / ใหญ่</span></div>
         <ul class="menu">
-          <li><b>ชุดชาบู / หมูกระทะ</b><span style="color:#b45309">❓ ไม่ประกาศราคา</span></li>
-          <li><b>จำนวนคนต่อชุด <i>· ชุดใหญ่ 4–6 ท่าน</i></b><span style="color:#b45309">❓ ต้องถามร้าน</span></li>
-          <li><b>ค่าธรรมเนียมเสิร์ฟ/ค่าเตา</b><span style="color:#b45309">❓ ต้องถามร้าน</span></li>
+          <li><b>หมูกระทะ <i>· หมูหมัก/หมูสามชั้น/ลูกชิ้น/ปูอัด/เต้าหู้/ไข่ + น้ำซุป + เตา</i></b><span>480 / 750</span></li>
+          <li><b>ชาบูหมู น้ำดำ <i>· หมูสามชั้น กุ้ง ปลาหมึก ไข่ + ผักรวม + น้ำซุปดำ + เตา</i></b><span>650 / 1,100</span></li>
+          <li><b>ชาบูเนื้อออสเตรเลีย น้ำดำ</b><span>950 / 1,750</span></li>
+          <li><b>หมูจุ่มหม้อดิน</b><span>650</span></li>
+          <li><b>ชุดส้มตำ + ไก่ทอด + ข้าวเหนียว</b><span>350</span></li>
+          <li><b>ชุดส้มตำ + ไก่ย่างเขาสวนกวาง + ข้าวเหนียว</b><span>450</span></li>
+          <li><b>ชุดปิ้งย่าง BBQ หมู/ไก่</b><span>360 (6 ไม้) / 650 (12 ไม้)</span></li>
+          <li><b>ชุดเนื้อย่างซอสจิ้มแจ่ว + สลัดออร์แกนิค</b><span>650</span></li>
+          <li><b>ชุดเมี่ยงหมูสับ กุ้ง</b><span>480</span></li>
+          <li><b>ชุดเมี่ยงปลาทู</b><span>350</span></li>
         </ul>
-
-        <div class="note" style="margin:10px 0 0">
-          <b>⚠️ ยังไม่มีราคาที่เผยแพร่:</b> เว็บไซต์ที่พักเป็นหน้า preview ที่ยังไม่ลงราคา และรีวิวผู้เข้าพักพูดถึงแต่ “จานใหญ่ อร่อย” ไม่ได้บอกราคา — จึงคำนวณจาก<b>ราคาตลาดปากช่อง</b>ด้านล่างและต้อง<b>โทร 061-393-5679 ยืนยัน</b>
-        </div>
-
-        <div class="btns">
-          <a class="btn primary" href="tel:0613935679">📞 โทรถามราคา 061-393-5679</a>
-        </div>
       </div>
     </div>
 
-    <h4 style="margin-top:18px">📊 งบ 6 ท่าน (ประมาณการจากราคาตลาดปากช่อง)</h4>
+    <h4 style="margin-top:18px">💸 ตกคนละกี่บาท — คิดจากเมนูจริง (6 ท่าน)</h4>
     <div class="table-scroll">
       <table>
-        <thead><tr><th>รูปแบบ</th><th>ราคาตลาดต่อหัว</th><th style="text-align:right">6 ท่าน</th></tr></thead>
+        <thead><tr><th>แบบที่สั่ง</th><th>ชุด</th><th>ของเสริมที่ต้องเพิ่ม</th><th style="text-align:right">รวม</th><th style="text-align:right">ต่อหัว</th></tr></thead>
         <tbody>
-          <tr><td><b>บุฟเฟต์ชาบูในเมือง</b> <i>(Shabu Zone 289 · Shabu Now 299 · โคขุนชาบู 279)</i></td><td>279–299</td><td class="num">1,674–1,794</td></tr>
-          <tr><td><b>ชุดหมูกระทะ à la carte</b> <i>(ชุด 350–550 ต่อ 2–4 ท่าน)</i></td><td>225–350</td><td class="num">1,350–2,100</td></tr>
-          <tr><td><b>เสิร์ฟที่รีสอร์ท (Madee)</b> <i>· คาดบวกค่าบริการ 15–30%</i></td><td>~320–450</td><td class="num">~1,900–2,700</td></tr>
-          <tr><td>เครื่องดื่ม / น้ำแข็ง / ของทานเล่นเพิ่ม</td><td>40–80</td><td class="num">240–480</td></tr>
-          <tr class="total"><td colspan="2">รวมที่ Madee (แบบกลาง ๆ)</td><td class="num">~2,200–3,200</td></tr>
+          <tr>
+            <td><b>ประหยัด</b> · หมูกระทะชุดใหญ่</td>
+            <td class="num">750</td>
+            <td>หมูหมัก 160 · ข้าวสวย 3 จาน 60 · น้ำ 6 ขวด 60 · น้ำจิ้ม 3 ถ้วย 105</td>
+            <td class="num">1,135</td>
+            <td class="num" style="color:#15803d">~190</td>
+          </tr>
+          <tr>
+            <td><b>คุ้มกลาง</b> · หมูกระทะชุดใหญ่ + ชาบูหมูชุดเล็ก</td>
+            <td class="num">1,400</td>
+            <td>ชุดผัก 120 · วุ้นเส้น 30 · ข้าว 60 · น้ำ 60 · น้ำจิ้ม 105</td>
+            <td class="num">1,775</td>
+            <td class="num">~296</td>
+          </tr>
+          <tr>
+            <td><b>สายชาบูหมู</b> · ชาบูหมู น้ำดำ ชุดใหญ่</td>
+            <td class="num">1,100</td>
+            <td>ผัก 120 · หมูสันคอชาบู 250 · วุ้นเส้น 30 · ข้าว 60 · น้ำ 60 · น้ำจิ้ม 105</td>
+            <td class="num">1,725</td>
+            <td class="num">~288</td>
+          </tr>
+          <tr>
+            <td><b>สายเนื้อ</b> · ชาบูเนื้อออสเตรเลีย ชุดใหญ่</td>
+            <td class="num">1,750</td>
+            <td>ผัก 120 · ข้าว 60 · น้ำ 60 · น้ำจิ้ม 105</td>
+            <td class="num">2,095</td>
+            <td class="num">~349</td>
+          </tr>
+          <tr class="total"><td colspan="4">ช่วงที่ควรเตรียมไว้ (6 ท่าน)</td><td class="num">190–349 /หัว</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="good">
+      <b>✅ สรุปสั้น ๆ:</b> ถ้าเอา<b>หมูกระทะชุดใหญ่ชุดเดียว</b> เติมหมู+ข้าว+น้ำ = ประมาณ <b>190 บาท/หัว</b> · ถ้าอยากได้ทั้งหมูกระทะและชาบูในมื้อเดียว ตกประมาณ <b>300 บาท/หัว</b> · สายเนื้อชาบูออสเตรเลีย <b>~350 บาท/หัว</b>
+    </div>
+
+    <h4 style="margin-top:16px">🧾 ราคาของเสริม (สั่งเพิ่มได้ตามจริง)</h4>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>รายการ</th><th style="text-align:right">ราคา</th><th>รายการ</th><th style="text-align:right">ราคา</th></tr></thead>
+        <tbody>
+          <tr><td>เนื้อหมูหมัก / หมูสามชั้น (จาน)</td><td class="num">160</td><td>ชุดผัก</td><td class="num">120</td></tr>
+          <tr><td>หมูสันคอชาบู / หมูสามชั้นชาบู</td><td class="num">250</td><td>ผักกาดขาว/กะหล่ำ/ผักบุ้ง/เห็ดรวม</td><td class="num">50</td></tr>
+          <tr><td>เนื้อออสเตรเลียชาบูสไลด์</td><td class="num">450</td><td>วุ้นเส้น</td><td class="num">30</td></tr>
+          <tr><td>กุ้งสด / ปลาหมึกสด (จาน)</td><td class="num">180</td><td>น้ำซุปชาบู</td><td class="num">100</td></tr>
+          <tr><td>น้ำจิ้มหมูกระทะ</td><td class="num">35</td><td>น้ำจิ้มซีฟู้ด / งา / แจ่ว</td><td class="num">50</td></tr>
+          <tr><td>ไข่ไก่สด</td><td class="num">15</td><td>แก๊สกระป๋อง</td><td class="num">85</td></tr>
+          <tr><td>ข้าวสวย (จาน / โถ)</td><td class="num">20 / 60</td><td>ข้าวเหนียว (กระติ๊บ)</td><td class="num">20</td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="tip">
-      <b>3 คำถามที่ต้องถามตอนโทร:</b> ① ชุดชาบู/หมูกระทะมีขนาดไหน ราคาเท่าไร (ชุดใหญ่พอ 6 ท่านไหม) ② คิดค่าธรรมเนียมเสิร์ฟหน้าห้อง/ค่าเตาเพิ่มไหม ③ เด็ก 2 ขวบคิดเงินไหม และเครื่องดื่มรวมในชุดหรือไม่
+      <b>เครื่องดื่ม:</b> น้ำเปล่า 10–20 · เป๊ปซี่ 25–50 · โค้ก 20–50 · ชาเขียว/โออิชิ 20 · เบียร์ช้าง 50–80 · สิงห์ 80–90 · สิงห์ไลท์/ลีโอ 80 · ไวน์ขวด 1,000
+    </div>
+
+    <div class="note">
+      <b>⚠️ 2 เรื่องที่เมนูไม่บอก:</b> ① <b>ชุดเล็ก/ใหญ่ พอสำหรับกี่คน</b> — เมนูไม่ได้ระบุ (ชุดใหญ่ทั่วไป 4–6 ท่าน) ควรถามตอนสั่งว่าพอ 6 ท่านไหม หรือต้องเพิ่มชุด ② <b>ครัวปิด 20:00</b> — ต้องสั่งก่อนเวลานั้น ถ้าเล่นกิจกรรมเพลินอาจไม่ทัน ให้สั่งล็อกไว้ตั้งแต่ตอนเช็คอิน 13:00
+    </div>
+
+    <div class="btns" style="margin-top:12px">
+      <a class="btn primary" href="tel:0982681003">📞 098-268-1003</a>
+      <a class="btn" href="tel:0613935679">📞 061-393-5679</a>
+      <a class="btn" href="images/khaoyai/madee/menu-madee.pdf" target="_blank" rel="noopener">📄 เปิดเมนูเต็ม (PDF 8 หน้า)</a>
     </div>
   </section>
 </div>
@@ -614,7 +673,7 @@ footer a{color:#fcd34d}
           <tr><td>เฮ็ดกับเข่า <i>(แจ่วฮ้อน + อีสาน)</i></td><td>เย็น</td><td class="num">1,000–1,700</td></tr>
           <tr><td>ครัวอินดี้ พิซซ่าโฮมเมด</td><td>เย็น</td><td class="num">1,000–1,500</td></tr>
           <tr><td>ร้านลาบสมจิตร</td><td>เย็น</td><td class="num">1,000–1,600</td></tr>
-          <tr><td>ชาบู/หมูกระทะที่ Madee <i>(ประเมินจากราคาตลาด + ค่าบริการ)</i></td><td>เย็น</td><td class="num">2,200–3,200</td></tr>
+          <tr><td>ชาบู/หมูกระทะที่ Madee <i>(ราคาจริง: หมูกระทะชุดใหญ่–ชาบูเนื้อชุดใหญ่)</i></td><td>เย็น</td><td class="num">1,100–2,100</td></tr>
           <tr><td>ซื้อของย่างที่ตลาดปากช่อง <i>(ต้องเช็กกฎที่พักก่อน)</i></td><td>เย็น</td><td class="num">700–1,000</td></tr>
           <tr class="total"><td colspan="2">เที่ยง + เย็น (แบบกลาง ๆ)</td><td class="num">~2,200–2,900</td></tr>
         </tbody>
@@ -656,16 +715,44 @@ footer a{color:#fcd34d}
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   tabs.forEach(function(t){ t.addEventListener('click', function(){ show(t.dataset.tab); }); });
-  var initial = (location.hash || '').replace('#', '');
-  if(initial && document.getElementById('panel-' + initial)){
-    tabs.forEach(function(t){ t.classList.toggle('active', t.dataset.tab === initial); });
-    panels.forEach(function(p){ p.classList.toggle('active', p.id === 'panel-' + initial); });
+
+  function panelOf(el){
+    while(el && !(el.classList && el.classList.contains('panel'))) el = el.parentElement;
+    return el;
   }
+  function activate(id){
+    tabs.forEach(function(t){ t.classList.toggle('active', t.dataset.tab === id); });
+    panels.forEach(function(p){ p.classList.toggle('active', p.id === 'panel-' + id); });
+  }
+  function resolve(hash){
+    var key = (hash || '').replace('#', '');
+    if(!key) return null;
+    if(document.getElementById('panel-' + key)) return key;
+    var el = document.getElementById(key);
+    var p = el ? panelOf(el) : null;
+    return p ? p.id.replace('panel-', '') : null;
+  }
+
+  var initial = resolve(location.hash);
+  if(initial) activate(initial);
+  else if(!document.querySelector('.panel.active')) activate('lunch');
+
+  var hashKey = (location.hash || '').replace('#', '');
+  if(hashKey && !document.getElementById('panel-' + hashKey)){
+    var startEl = document.getElementById(hashKey);
+    if(startEl){
+      startEl.scrollIntoView({ block: 'start' });
+      window.addEventListener('load', function(){ startEl.scrollIntoView({ block: 'start' }); });
+      setTimeout(function(){ startEl.scrollIntoView({ block: 'start' }); }, 400);
+    }
+  }
+
   window.addEventListener('hashchange', function(){
-    var id = (location.hash || '').replace('#', '');
-    if(id && document.getElementById('panel-' + id)){
-      tabs.forEach(function(t){ t.classList.toggle('active', t.dataset.tab === id); });
-      panels.forEach(function(p){ p.classList.toggle('active', p.id === 'panel-' + id); });
+    var id = resolve(location.hash);
+    if(id) activate(id);
+    var el = document.getElementById((location.hash || '').replace('#', ''));
+    if(el && !document.getElementById('panel-' + (location.hash || '').replace('#', ''))){
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   });
 })();
