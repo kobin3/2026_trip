@@ -5,9 +5,11 @@
   "description": "Local static web server for the travel plan site and the games collection",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js --open",
-    "start:lan": "node server.js",
-    "serve": "node server.js --host 127.0.0.1"
+    "start": "node server.js --https --open",
+    "start:https": "node server.js --https --open",
+    "start:http": "node server.js --open",
+    "start:lan": "node server.js --https",
+    "serve": "node server.js --https --host 127.0.0.1"
   },
   "engines": {
     "node": ">=18"

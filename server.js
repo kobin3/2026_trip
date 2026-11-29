@@ -8,23 +8,27 @@
  * - Directories without index.html get a generated HTML file listing
  * - /games/ gets an auto-generated gallery of every game folder
  * - Supports HTTP range requests (needed for <video> seeking)
+ * - Optional HTTPS with an automatically generated self-signed certificate
+ *   (required for Godot Web games when opened from a phone / LAN address)
  * - No dependencies, Node.js >= 18
  *
  * Usage:
- *   node server.js [--port 3000] [--host 0.0.0.0] [--root .] [--open]
+ *   node server.js [--port 3002] [--host 0.0.0.0] [--root .] [--open] [--https]
  */
 
 const http = require('node:http');
+const https = require('node:https');
 const fs = require('node:fs');
 const fsp = require('node:fs/promises');
 const path = require('node:path');
 const os = require('node:os');
 const { execFile } = require('node:child_process');
+const { ensureDevCert, localIPv4Addresses } = require('./dev-cert');
 
 // ---------------------------------------------------------------- CLI options
 
 function parseArgs(argv) {
-  const opts = { port: 3000, host: '0.0.0.0', root: __dirname, open: false };
+  const opts = { port: 3002, host: '0.0.0.0', root: __dirname, open: false, https: false, cert: '', key: '' };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     const next = () => argv[++i];
@@ -35,16 +39,26 @@ function parseArgs(argv) {
     else if (arg === '--root' || arg === '-r') opts.root = path.resolve(next());
     else if (arg.startsWith('--root=')) opts.root = path.resolve(arg.slice(7));
     else if (arg === '--open') opts.open = true;
+    else if (arg === '--https' || arg === '-s') opts.https = true;
+    else if (arg === '--cert') opts.cert = next();
+    else if (arg.startsWith('--cert=')) opts.cert = arg.slice(7);
+    else if (arg === '--key') opts.key = next();
+    else if (arg.startsWith('--key=')) opts.key = arg.slice(7);
     else if (arg === '--help' || arg === '-h') {
       console.log(
         [
           'Usage: node server.js [options]',
           '',
-          '  -p, --port <n>   Port to listen on (default 3000)',
+          '  -p, --port <n>   Port to listen on (default 3002)',
           '  -H, --host <ip>  Bind address (default 0.0.0.0, use 127.0.0.1 for local only)',
           '  -r, --root <dir> Folder to serve (default: script folder)',
           '      --open       Open the site in the default browser',
+          '  -s, --https      Serve over HTTPS with an auto-generated self-signed cert',
+          '      --cert <file> Use a custom certificate (PEM) instead of the generated one',
+          '      --key <file>  Private key (PEM) that matches --cert',
           '  -h, --help       Show this help',
+          '',
+          'HTTPS is required to play the Godot games from a phone or LAN address.',
         ].join('\n')
       );
       process.exit(0);
@@ -61,6 +75,40 @@ if (!Number.isInteger(opts.port) || opts.port < 1 || opts.port > 65535) {
 
 const ROOT = path.resolve(opts.root);
 const GAMES_DIR = path.join(ROOT, 'games');
+const PROTOCOL = opts.https ? 'https' : 'http';
+
+let tlsOptions = null;
+let generatedCert = false;
+if (opts.https) {
+  if (Boolean(opts.cert) !== Boolean(opts.key)) {
+    console.error('Both --cert and --key are required when using a custom certificate.');
+    process.exit(1);
+  }
+
+  if (opts.cert) {
+    try {
+      tlsOptions = {
+        cert: fs.readFileSync(path.resolve(opts.cert)),
+        key: fs.readFileSync(path.resolve(opts.key)),
+      };
+    } catch (error) {
+      console.error(`Cannot read certificate/key: ${error.message}`);
+      process.exit(1);
+    }
+  } else {
+    try {
+      const result = ensureDevCert(path.join(ROOT, '.certs'), {
+        hostname: os.hostname(),
+        ips: localIPv4Addresses(),
+      });
+      tlsOptions = { key: result.key, cert: result.cert };
+      generatedCert = result.generated;
+    } catch (error) {
+      console.error(`Cannot create the self-signed certificate: ${error.message}`);
+      process.exit(1);
+    }
+  }
+}
 
 // ---------------------------------------------------------------- MIME types
 
@@ -142,7 +190,10 @@ const TH_DATE = new Intl.DateTimeFormat('th-TH', {
   timeStyle: 'short',
 });
 
+const TH_DAY = new Intl.DateTimeFormat('th-TH', { dateStyle: 'medium', timeStyle: 'medium' });
+
 const formatDate = (date) => (date ? TH_DATE.format(date) : '');
+const formatDay = (date) => (date ? TH_DAY.format(date) : '');
 
 const encodePath = (segments) => segments.map((s) => encodeURIComponent(s)).join('/');
 
@@ -199,8 +250,15 @@ function pageShell({ title, body, head = '', wide = false }) {
   .card .icon{width:64px;height:64px;border-radius:16px;object-fit:cover;margin-bottom:12px;background:#e6f4f1;display:flex;align-items:center;justify-content:center;font-size:32px;line-height:1;flex:none}
   .card h2{margin:0 0 6px;font-size:17px;line-height:1.35;word-break:break-word}
   .card .folder{margin:0 0 12px;font-size:12px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;word-break:break-all}
+  .card .updated{margin:0 0 12px;font-size:12px;color:#0f766e;font-weight:600}
   .card .go{font-weight:700;color:var(--teal);font-size:14px;margin-top:auto}
   .badge{display:inline-block;background:#e6f4f1;color:var(--teal-dark);font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;margin-bottom:9px;width:fit-content}
+  .notice{background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:12px;padding:12px 16px;font-size:13.5px;line-height:1.7;margin-bottom:16px}
+  .notice strong{color:#78350f}
+  .notice.ok{background:#ecfdf5;border-color:#6ee7b7;color:#065f46}
+  .notice.ok strong{color:#064e3b}
+  .clear-btn{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:13px;color:var(--teal-dark);text-decoration:none;font-weight:600;white-space:nowrap;line-height:1.2}
+  .clear-btn:hover{border-color:var(--teal);background:#f1faf7}
   @media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}
   @media(max-width:640px){.cards{grid-template-columns:1fr}td.date,thead th.date{display:none}tbody td,tbody th{padding-left:14px;padding-right:14px}}
 </style>
@@ -256,13 +314,40 @@ async function renderGamesGallery() {
           }
         }
 
-        games.push({ folder, title, icon, mtime: stat.mtime });
+        // "Latest update" = newest modification time among the game's files.
+        let updated = stat.mtime;
+        let fileCount = 0;
+        try {
+          const files = await fsp.readdir(dir, { withFileTypes: true });
+          await Promise.all(
+            files.map(async (file) => {
+              if (file.name.startsWith('.')) return;
+              try {
+                const fileStat = await fsp.stat(path.join(dir, file.name));
+                if (fileStat.isFile()) {
+                  fileCount++;
+                  if (fileStat.mtime > updated) updated = fileStat.mtime;
+                }
+              } catch {
+                /* ignore unreadable entries */
+              }
+            })
+          );
+        } catch {
+          /* keep index.html mtime */
+        }
+
+        games.push({ folder, title, icon, updated, fileCount });
       } catch {
         /* not a game folder */
       }
     })
   );
-  games.sort((a, b) => a.folder.localeCompare(b.folder, 'en', { numeric: true, sensitivity: 'base' }));
+  games.sort(
+    (a, b) =>
+      b.updated.getTime() - a.updated.getTime() ||
+      a.folder.localeCompare(b.folder, 'en', { numeric: true, sensitivity: 'base' })
+  );
 
   const cards = games
     .map((game, index) => {
@@ -270,13 +355,14 @@ async function renderGamesGallery() {
       const icon = game.icon
         ? `<img class="icon" src="${game.icon}" alt="" loading="lazy" data-fallback="${escapeHtml(initials)}">`
         : `<div class="icon">🎮</div>`;
-      return `<a class="card" href="${encodeURIComponent(game.folder)}/" data-search="${escapeHtml(
+      return `<a class="card" href="${encodeURIComponent(game.folder)}/?v=${game.updated.getTime()}" data-search="${escapeHtml(
         `${game.title} ${game.folder}`.toLowerCase()
       )}" style="animation-delay:${Math.min(index * 20, 300)}ms">
         ${icon}
         <div class="badge">Godot Web</div>
         <h2>${escapeHtml(game.title)}</h2>
         <p class="folder">${escapeHtml(game.folder)}</p>
+        <p class="updated">🕒 อัปเดตล่าสุด ${formatDay(game.updated)}</p>
         <span class="go">เล่นเลย →</span>
       </a>`;
     })
@@ -287,23 +373,36 @@ async function renderGamesGallery() {
   <div class="inner">
     ${navHtml()}
     <h1>🎮 รวมเกมทั้งหมด</h1>
-    <p class="sub">สแกนอัตโนมัติจากโฟลเดอร์ <code>games/</code> — พบ ${games.length} เกม · กดการ์ดเพื่อเล่นได้เลย</p>
+    <p class="sub">สแกนอัตโนมัติจากโฟลเดอร์ <code>games/</code> — พบ ${games.length} เกม · เรียงตามอัปเดตล่าสุด</p>
   </div>
 </header>
 <main>
+  <div class="notice" id="secure-warning" hidden>
+    <strong>⚠️ หน้านี้เปิดแบบ HTTP — เกม Godot จะไม่ยอมรัน</strong><br>
+    เบราว์เซอร์ถือว่า <code>localhost</code> ปลอดภัย แต่ IP ในวง LAN ไม่ใช่ จึงต้องเปิดผ่าน HTTPS<br>
+    หยุดเซิร์ฟเวอร์แล้วรันใหม่ด้วย <code>.\start-server.ps1 -Https</code> (หรือ <code>node server.js --https</code>) แล้วเปิด URL ที่ขึ้นต้นด้วย <code>https://</code>
+  </div>
+  <div class="notice ok" id="cleared-notice" hidden>
+    <strong>✅ ล้างแคชของเบราว์เซอร์แล้ว</strong> — กำลังแสดงข้อมูลล่าสุด
+  </div>
   <div class="toolbar">
     <input type="search" id="filter" placeholder="ค้นหาเกม…" autocomplete="off" aria-label="ค้นหาเกม">
     <span class="count" id="count">${games.length} เกม</span>
+    <a class="clear-btn" href="/__clear-cache?to=/games/" title="ล้าง cache ของเว็บนี้ในเบราว์เซอร์ แล้วโหลดหน้านี้ใหม่">🧹 ล้างแคช</a>
   </div>
   <div class="cards" id="cards">
     ${cards || '<div class="empty">ไม่พบเกมในโฟลเดอร์ games/</div>'}
   </div>
-  <p class="footer">หน้านี้สร้างสดจากรายชื่อโฟลเดอร์ทุกครั้งที่โหลด · เกมใหม่ที่วางใน <code>games/</code> จะขึ้นที่นี่อัตโนมัติ</p>
+  <p class="footer">หน้านี้สร้างสดจากรายชื่อโฟลเดอร์ทุกครั้งที่โหลด · เกมใหม่ที่วางใน <code>games/</code> จะขึ้นที่นี่อัตโนมัติ<br>ถ้าเกมยังเป็นเวอร์ชันเก่าบนมือถือ ให้กด <strong>🧹 ล้างแคช</strong> แล้วเข้าเกมใหม่</p>
 </main>
 <script>
   const input = document.getElementById('filter');
   const cards = [...document.querySelectorAll('#cards .card')];
   const count = document.getElementById('count');
+  if (!window.isSecureContext) document.getElementById('secure-warning').hidden = false;
+  if (new URLSearchParams(location.search).has('cleared')) {
+    document.getElementById('cleared-notice').hidden = false;
+  }
   input.addEventListener('input', () => {
     const q = input.value.trim().toLowerCase();
     let shown = 0;
@@ -492,7 +591,9 @@ function sendHtml(req, res, status, html, relPath = '') {
   res.writeHead(status, {
     'Content-Type': 'text/html; charset=utf-8',
     'Content-Length': buf.length,
-    'Cache-Control': 'no-cache',
+    'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
+    Pragma: 'no-cache',
+    Expires: '0',
   });
   res.end(req.method === 'HEAD' ? undefined : buf);
 }
@@ -504,25 +605,36 @@ function sendError(req, res, status, message, relPath = '') {
 async function serveFile(req, res, absPath, relPath, stat) {
   const ext = path.extname(absPath).toLowerCase();
   const type = MIME[ext] || 'application/octet-stream';
-  const etag = `W/"${stat.size.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}"`;
+  const isHtml = ext === '.html' || ext === '.htm';
+  const etag = `W/"${stat.size.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}-${Math.floor(stat.ctimeMs).toString(16)}"`;
 
   baseHeaders(res, relPath);
   res.setHeader('Content-Type', type);
   res.setHeader('Accept-Ranges', 'bytes');
-  res.setHeader('ETag', etag);
-  res.setHeader('Last-Modified', stat.mtime.toUTCString());
-  res.setHeader('Cache-Control', 'no-cache');
-
-  if (req.headers['if-none-match'] === etag) {
-    res.writeHead(304);
-    res.end();
-    return;
+  if (isHtml) {
+    // Pages must never be reused from cache, so a new build shows up immediately.
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+    res.setHeader('Pragma', 'no-cache');
+    res.setHeader('Expires', '0');
+  } else {
+    // Assets stay cacheable but always revalidate; unchanged files return 304.
+    res.setHeader('ETag', etag);
+    res.setHeader('Last-Modified', stat.mtime.toUTCString());
+    res.setHeader('Cache-Control', 'no-cache');
   }
-  const ifModifiedSince = Date.parse(req.headers['if-modified-since'] || '');
-  if (!req.headers['if-none-match'] && ifModifiedSince && Math.floor(stat.mtimeMs / 1000) * 1000 <= ifModifiedSince) {
-    res.writeHead(304);
-    res.end();
-    return;
+
+  if (!isHtml) {
+    if (req.headers['if-none-match'] === etag) {
+      res.writeHead(304);
+      res.end();
+      return;
+    }
+    const ifModifiedSince = Date.parse(req.headers['if-modified-since'] || '');
+    if (!req.headers['if-none-match'] && ifModifiedSince && Math.floor(stat.mtimeMs / 1000) * 1000 <= ifModifiedSince) {
+      res.writeHead(304);
+      res.end();
+      return;
+    }
   }
 
   let start = 0;
@@ -616,6 +728,24 @@ async function handleRequest(req, res) {
     return res.end();
   }
 
+  // Clears this origin's HTTP cache in the browser, then returns to the site.
+  // Triggered by the "ล้างแคช" button on generated pages.
+  if (parsed.pathname === '/__clear-cache' || parsed.pathname === '/clear-cache') {
+    let target = parsed.searchParams.get('to') || '/games/';
+    if (!target.startsWith('/') || target.startsWith('//') || target.includes('\\') || target.includes('\r') || target.includes('\n')) {
+      target = '/games/';
+    }
+    const separator = target.includes('?') ? '&' : '?';
+    res.writeHead(302, {
+      'Clear-Site-Data': '"cache"',
+      'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
+      Pragma: 'no-cache',
+      Expires: '0',
+      Location: `${target}${separator}cleared=${Date.now()}`,
+    });
+    return res.end();
+  }
+
   let resolved;
   try {
     resolved = resolveSafePath(parsed.pathname);
@@ -677,7 +807,7 @@ function getNetworkUrls(port) {
   for (const interfaces of Object.values(os.networkInterfaces())) {
     for (const iface of interfaces || []) {
       if (iface.family === 'IPv4' && !iface.internal) {
-        urls.push(`http://${iface.address}:${port}`);
+        urls.push(`${PROTOCOL}://${iface.address}:${port}`);
       }
     }
   }
@@ -698,50 +828,71 @@ function openBrowser(url) {
   }
 }
 
-const server = http.createServer((req, res) => {
+const requestListener = (req, res) => {
   handleRequest(req, res).catch((error) => {
     console.error('Request failed:', error);
     if (!res.headersSent) sendError(req, res, 500, 'เกิดข้อผิดพลาดภายในเซิร์ฟเวอร์');
     else res.destroy();
   });
-});
+};
 
-server.on('error', (error) => {
-  if (error.code === 'EADDRINUSE') {
-    console.error(`\n❌ พอร์ต ${opts.port} ถูกใช้งานอยู่ — ลองรันด้วย --port อื่น เช่น: node server.js --port ${opts.port + 1}\n`);
-  } else if (error.code === 'EACCES') {
-    console.error(`\n❌ ไม่มีสิทธิ์เปิดพอร์ต ${opts.port} — ลองใช้พอร์ตมากกว่า 1024\n`);
-  } else {
-    console.error('\n❌ เปิดเซิร์ฟเวอร์ไม่สำเร็จ:', error.message, '\n');
-  }
-  process.exit(1);
-});
+const server = tlsOptions
+  ? https.createServer(tlsOptions, requestListener)
+  : http.createServer(requestListener);
 
-server.listen(opts.port, opts.host, () => {
-  const port = server.address().port;
-  const localUrl = `http://localhost:${port}`;
-  const networkUrls = getNetworkUrls(port);
-
-  console.log('');
-  console.log('  🏝️  Travel server');
-  console.log('  ─────────────────────────────────────────');
-  console.log(`  📂 Root:     ${ROOT}`);
-  console.log(`  🏠 Local:    ${localUrl}`);
-  if (opts.host === '0.0.0.0' || opts.host === '::') {
-    for (const url of networkUrls) console.log(`  📱 Network:  ${url}`);
-  }
-  console.log(`  🎮 Games:    ${localUrl}/games/`);
-  console.log('  ─────────────────────────────────────────');
-  console.log('  กด Ctrl+C เพื่อหยุดเซิร์ฟเวอร์');
-  console.log('');
-
-  if (opts.open) openBrowser(localUrl);
-});
-
-for (const signal of ['SIGINT', 'SIGTERM']) {
-  process.on(signal, () => {
-    console.log('\n👋 ปิดเซิร์ฟเวอร์แล้ว');
-    server.close(() => process.exit(0));
-    setTimeout(() => process.exit(0), 1500).unref();
+if (require.main === module) {
+  server.on('error', (error) => {
+    if (error.code === 'EADDRINUSE') {
+      console.error(`\n❌ พอร์ต ${opts.port} ถูกใช้งานอยู่ — ลองรันด้วย --port อื่น เช่น: node server.js --port ${opts.port + 1}\n`);
+    } else if (error.code === 'EACCES') {
+      console.error(`\n❌ ไม่มีสิทธิ์เปิดพอร์ต ${opts.port} — ลองใช้พอร์ตมากกว่า 1024\n`);
+    } else {
+      console.error('\n❌ เปิดเซิร์ฟเวอร์ไม่สำเร็จ:', error.message, '\n');
+    }
+    process.exit(1);
   });
+
+  server.listen(opts.port, opts.host, () => {
+    const port = server.address().port;
+    const localUrl = `${PROTOCOL}://localhost:${port}`;
+    const networkUrls = getNetworkUrls(port);
+
+    console.log('');
+    console.log(`  🏝️  Travel server ${opts.https ? '(HTTPS 🔒)' : '(HTTP)'}`);
+    console.log('  ─────────────────────────────────────────');
+    console.log(`  📂 Root:     ${ROOT}`);
+    console.log(`  🏠 Local:    ${localUrl}`);
+    if (opts.host === '0.0.0.0' || opts.host === '::') {
+      for (const url of networkUrls) console.log(`  📱 Network:  ${url}`);
+    }
+    console.log(`  🎮 Games:    ${localUrl}/games/`);
+    console.log('  ─────────────────────────────────────────');
+
+    if (opts.https && generatedCert) {
+      console.log('  🔐 สร้าง self-signed certificate ใหม่ใน .certs/ แล้ว');
+      console.log('     เบราว์เซอร์จะเตือนครั้งแรก → กด Advanced / Proceed');
+    }
+    if (opts.https) {
+      console.log('  🔐 HTTPS ด้วย self-signed cert: ถ้าเบราว์เซอร์เตือน ให้กด');
+      console.log('     "Advanced" → "Proceed to ..." (ครั้งแรกครั้งเดียวต่อเครื่อง)');
+    } else {
+      console.log('  ℹ️  เกม Godot ต้องใช้ secure context — ถ้าเปิดจากมือถือ/LAN');
+      console.log('     ให้รันใหม่ด้วย -Https (PowerShell) หรือ --https');
+    }
+    console.log('  ─────────────────────────────────────────');
+    console.log('  กด Ctrl+C เพื่อหยุดเซิร์ฟเวอร์');
+    console.log('');
+
+    if (opts.open) openBrowser(localUrl);
+  });
+
+  for (const signal of ['SIGINT', 'SIGTERM']) {
+    process.on(signal, () => {
+      console.log('\n👋 ปิดเซิร์ฟเวอร์แล้ว');
+      server.close(() => process.exit(0));
+      setTimeout(() => process.exit(0), 1500).unref();
+    });
+  }
 }
+
+module.exports = { renderGamesGallery };
