@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ทริปเขาใหญ่ 3–5 ธ.ค. 2569 · แผนจริง</title>
+<title>ทริปเขาใหญ่ 4–6 ธ.ค. 2569 · แผนจริง</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -43,6 +43,7 @@ h2{font-size:clamp(20px,2.6vw,25px);margin:0 0 8px}
 h3{font-size:17px;margin:22px 0 8px}
 h4{font-size:15px;margin:16px 0 6px;color:var(--accent)}
 .lead{color:var(--muted);margin:0 0 14px;font-size:14.5px}
+[id]{scroll-margin-top:76px}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px 20px;margin:14px 0}
 
@@ -87,7 +88,6 @@ tr.total td{background:var(--accent-soft);font-weight:700;color:#3730a3;border-b
 .meal.l{background:#dbeafe;color:#1d4ed8}
 .meal.d{background:#ede9fe;color:#5b21b6}
 
-/* activity poster + tables */
 .poster{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px;margin:16px 0}
 .poster a{display:block;max-width:760px;margin:0 auto}
 .poster img{width:100%;height:auto;display:block;border-radius:10px}
@@ -151,7 +151,6 @@ ul.tight li{margin:3px 0;font-size:14px}
 .btn.food{background:#b45309;border-color:#b45309;color:#fff}
 .btn.food:hover{background:#92400e;color:#fff}
 
-/* food callout */
 .foodbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#fff7ed,#ffedd5);border:1px solid #fed7aa;border-radius:16px;padding:16px 20px;margin:16px 0}
 .foodbar .t{flex:1;min-width:240px}
 .foodbar .t b{font-size:15.5px;color:#92400e}
@@ -183,18 +182,18 @@ footer a{color:#a5b4fc}
 <body>
 <header class="hero">
   <div class="hero-inner">
-    <div class="date-badge">🗓️ 3–5 ธันวาคม 2569 · 2 คืน 2 ที่พัก</div>
+    <div class="date-badge">🗓️ 4–6 ธันวาคม 2569 · 2 คืน 2 ที่พัก</div>
     <h1>ทริปเขาใหญ่ · แผนจริง</h1>
-    <p>คืนแรก <b>Madee Pakchong (มาดี ปากช่อง)</b> ต.คลองม่วง — ถึงที่พักราว <b>13:00</b> กินข้าวเที่ยงก่อนเข้า · คืนที่สอง <b>Annapolis Pool Villa · Maryland Khaoyai</b></p>
+    <p>คืนแรก <b>Madee Pakchong (มาดี ปากช่อง)</b> ต.คลองม่วง — เช็คอิน 12:00 กินหมูกระทะ/ชาบูที่ที่พัก · คืนที่สอง <b>Annapolis Pool Villa · Maryland Khaoyai</b> — เช็คอิน 15:00 กินไก่ทอดที่ทอดเองกับของจากปากช่อง</p>
     <div class="meta">
       <span>👨‍👩‍👧 6 ผู้ใหญ่ + เด็ก 1</span>
       <span>🚗 รถยนต์ส่วนตัว 2 คัน</span>
-      <span>🏊 2 พูลวิลล่า</span>
-      <span>🎢 กิจกรรม 25+ อย่างที่ Madee</span>
+      <span>🍲 มื้อเย็นวันที่ 1 ที่รีสอร์ท</span>
+      <span>🍗 มื้อเย็นวันที่ 2 ที่วิลล่า</span>
     </div>
     <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap" class="no-print">
       <a class="btn primary" href="#plan" onclick="document.querySelector('.tab[data-tab=\'plan\']').click()">🗓️ ดูแผน 3 วัน</a>
-      <a class="btn" href="food-madee.html">🍽️ ร้านอาหารใกล้วันแรก</a>
+      <a class="btn" href="food-madee.html">🍽️ ร้านอาหาร &amp; ของกิน</a>
       <button class="btn" onclick="window.print()">🖨️ พิมพ์ / PDF</button>
     </div>
   </div>
@@ -204,39 +203,41 @@ footer a{color:#a5b4fc}
   <div class="inner">
     <button class="tab active" data-tab="sum">📋 ภาพรวม</button>
     <button class="tab" data-tab="plan">🗓️ แผน 3 วัน</button>
+    <button class="tab" data-tab="menu">🍽️ อาหาร 4 มื้อ</button>
     <button class="tab" data-tab="act">🎢 กิจกรรม Madee</button>
+    <button class="tab" data-tab="back">🚗 เที่ยวขากลับ</button>
     <button class="tab" data-tab="stay">🏠 ที่พัก 2 แห่ง</button>
-    <button class="tab" data-tab="budget">✅ Checklist</button>
+    <button class="tab" data-tab="chk">✅ Checklist</button>
   </div>
 </nav>
 
 <div class="wrap">
 
 <div class="note">
-  <b>⚠️ วันที่ต้องระวัง:</b> 4–5 ธ.ค. ตรงกับ <b>วันพ่อแห่งชาติ (5 ธ.ค.)</b> ซึ่งปีนี้เป็นวันเสาร์และมีวันหยุดชดเชยจันทร์ 7 ธ.ค. — ช่วงนี้เป็น <b>วันหยุดยาว</b> รถบนถนนมิตรภาพจะแน่นและสถานที่เที่ยวคนเยอะ จึงควรออกเดินทางเช้ากว่าปกติ
+  <b>⚠️ ต้องยืนยันวันที่จองก่อนเดินทาง:</b> ใบยืนยันของ Maryland ระบุ <b>4 ธ.ค. 2569</b> (1 คืน) แต่แผนนี้พักคืน <b>5 ธ.ค.</b> — ต้องโทรแจ้งเลื่อน/ยืนยัน (081-721-7278) · และยืนยัน <b>Madee 4 ธ.ค.</b> พร้อมขอ <b>early check-in 12:00</b> (ปกติ 14:00–15:00)
 </div>
 
 <!-- ============ ภาพรวม ============ -->
 <div class="panel active" id="panel-sum">
   <section>
     <h2>แผน 2 คืน 2 ที่พัก</h2>
-    <p class="lead">คืนละบรรยากาศ — คืนแรกสายกิจกรรม คืนที่สองพูลวิลล่าส่วนตัว</p>
+    <p class="lead">คืนละบรรยากาศ — คืนแรกกินชาบู/หมูกระทะริมสระ คืนที่สองวิลล่าส่วนตัวกับไก่ทอด</p>
 
     <div class="table-scroll">
       <table>
-        <thead><tr><th>คืน</th><th>วันที่</th><th>ที่พัก</th><th>จุดเด่น</th></tr></thead>
+        <thead><tr><th>คืน</th><th>วันที่</th><th>ที่พัก</th><th>มื้อเย็น</th></tr></thead>
         <tbody>
           <tr>
             <td><b>คืนที่ 1</b></td>
-            <td>พฤ. 3 ธ.ค. 2569</td>
-            <td><b>Madee Pakchong</b><br><small>ต.คลองม่วง ปากช่อง</small></td>
-            <td>สระสไลเดอร์ 4 เลน · ATV/โกคาร์ท/จักรยาน · Kid Club · จากุซซี่ · ชาบู/หมูกระทะในรีสอร์ท</td>
+            <td>ศ. 4 ธ.ค. 2569</td>
+            <td><b>Madee Pakchong</b><br><small>ต.คลองม่วง ปากช่อง · เช็คอิน 12:00</small></td>
+            <td>หมูกระทะ / ชาบู น้ำดำ ของรีสอร์ท (ครัวปิด 20:00)</td>
           </tr>
           <tr>
             <td><b>คืนที่ 2</b></td>
-            <td>ศ. 4 ธ.ค. 2569</td>
-            <td><b>Annapolis Pool Villa</b><br><small>Maryland Khaoyai · ปากช่อง</small></td>
-            <td>พูลวิลล่าส่วนตัว · ครัวครบ · วิวภูเขา · เช็คอิน 15:00 / เช็คเอาท์ 12:00</td>
+            <td>ส. 5 ธ.ค. 2569</td>
+            <td><b>Annapolis Pool Villa</b><br><small>Maryland Khaoyai · เช็คอิน 15:00</small></td>
+            <td>ไก่ทอดทอดเอง + กุนเชียง/หมูยอ/น้ำพริก จากปากช่อง</td>
           </tr>
         </tbody>
       </table>
@@ -244,40 +245,42 @@ footer a{color:#a5b4fc}
 
     <div class="foodbar">
       <div class="t">
-        <b>🍽️ มื้อเที่ยงวันแรก — กินก่อนเข้าที่พัก</b>
-        <p>ถึงปากช่องราว 11:00–11:30 · คัดร้านในโซน ต.คลองม่วง และปากช่อง พร้อมเมนูและราคา</p>
+        <b>🍽️ 4 มื้อที่ต้องตัดสินใจ</b>
+        <p>เที่ยงวันแรก (ใกล้ Madee) · เที่ยงวันที่สอง (ปากช่อง) · เย็นวันที่สอง (ของกินกลับวิลล่า) — พร้อมเมนู ราคา และลิงก์แผนที่</p>
       </div>
-      <a class="btn food" href="food-madee.html">เปิดลิสต์ร้านอาหาร →</a>
+      <a class="btn food" href="food-madee.html">เปิดหน้าร้านอาหาร →</a>
     </div>
 
     <div class="grid2" style="margin-top:6px">
       <div class="good">
-        <h4 style="margin-top:0">✅ ข้อดีของการเปลี่ยนที่พัก</h4>
+        <h4 style="margin-top:0">✅ จุดเด่นของแผนนี้</h4>
         <ul class="tight">
-          <li>ได้ลอง 2 บรรยากาศ — คืนแรกเล่นกิจกรรมมันส์ คืนที่สองพักผ่อนเงียบ ๆ</li>
-          <li>ไม่ต้องอยู่ที่เดิม 2 คืนจนเบื่อ (เหมาะกับเด็กเล็กที่สมาธิสั้น)</li>
-          <li>คืนที่ 2 ได้พูลวิลล่าส่วนตัว แยกห้องให้พ่อแม่ได้</li>
+          <li>วันแรกไม่ต้องรีบ — ถึงปั๊ม 09:00 กินข้าวเที่ยงก่อนเช็คอิน</li>
+          <li>มื้อเย็นวันที่ 1 ไม่ต้องขับออกไป (กินที่รีสอร์ท)</li>
+          <li>มื้อเย็นวันที่ 2 ทำเองที่วิลล่า ประหยัดและยืดหยุ่นเวลาเด็ก</li>
+          <li>วันที่ 3 ค่อยกลับ ไม่ต้องรีบเช็คเอาท์แต่เช้า</li>
         </ul>
       </div>
       <div class="note" style="margin-top:0">
-        <h4 style="margin-top:0">⚠️ ข้อเสียที่ต้องรับให้ได้</h4>
+        <h4 style="margin-top:0">⚠️ จุดที่ต้องระวัง</h4>
         <ul class="tight">
-          <li>ต้อง <b>แพ็ก/ขนกระเป๋า 2 รอบ</b> — ยุ่งกับของเด็ก</li>
-          <li>วันที่ 4 เช็คเอาท์ Madee ช่วงสาย แล้วรอเช็คอิน Maryland 15:00</li>
-          <li>วันที่ 5 ต้องเช็คเอาท์ก่อน <b>12:00</b> ตรงเวลา</li>
+          <li><b>เช็คอิน 12:00</b> เร็วกว่าปกติ — ต้องขอ early check-in</li>
+          <li>มื้อเที่ยง 11:30 → เช็คอิน 12:00 มีเวลาแค่ 30 นาที</li>
+          <li><b>ครัว Madee ปิด 20:00</b> — สั่งมื้อเย็นตั้งแต่เช็คอิน</li>
+          <li>ทอดไก่ในบ้านอาจมีกลิ่น/ควัน — ทอดนอกบ้าน</li>
         </ul>
       </div>
     </div>
 
     <h3>🧭 ลำดับการเดินทาง</h3>
     <div class="days">
-      <span class="pill">3 ธ.ค. · กทม → <b>จุดนัดพบกลางทาง</b> → ข้าวเที่ยง → <b>Madee</b> (13:00)</span>
-      <span class="pill">4 ธ.ค. · <b>Madee</b> → อุทยาน → <b>Annapolis (Maryland)</b></span>
-      <span class="pill">5 ธ.ค. · <b>Annapolis</b> → ฟาร์ม → กทม</span>
+      <span class="pill">4 ธ.ค. · กทม → <b>ปั๊มกลางทาง 09:00</b> → ข้าวเที่ยง → <b>Madee 12:00</b></span>
+      <span class="pill">5 ธ.ค. · <b>Madee</b> → ปากช่อง → <b>Maryland 15:00</b></span>
+      <span class="pill">6 ธ.ค. · <b>Maryland</b> → ของฝาก → กทม</span>
     </div>
 
     <div class="tip">
-      <b>ทำไมจัดแบบนี้:</b> Madee อยู่โซน ต.คลองม่วง ฝั่งปากช่อง จึงเหมาะเป็นคืนแรกหลังขับรถมา — ถึงก่อนเที่ยง กินข้าวเที่ยงแถวนั้นแล้วเข้าเช็คอิน 13:00 จะได้มีเวลาเล่นกิจกรรมเต็มบ่าย · วันรุ่งขึ้นค่อยขับเข้าโซนอุทยาน/ถนนธนะรัชต์ แล้วเข้าพัก Maryland ซึ่งอยู่ใกล้แหล่งกินและทางกลับกรุงเทพฯ
+      <b>ทำไมจัดแบบนี้:</b> วันที่ 1 ขับรถยาวแล้วเข้ารีสอร์ทเลย จะได้เล่นกิจกรรมเต็มบ่ายและไม่ต้องออกไปหาข้าวเย็น · วันที่ 2 ย้ายที่พักตอนสาย ระหว่างรอเช็คอิน 15:00 ก็แวะกินข้าวเที่ยงและซื้อของกินมื้อเย็นที่ปากช่องได้เลย — ประหยัดเวลาและได้ของสด
     </div>
 
     <div class="card" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between">
@@ -293,27 +296,27 @@ footer a{color:#a5b4fc}
 <!-- ============ แผน 3 วัน ============ -->
 <div class="panel" id="panel-plan">
   <section>
-    <h2>🗓️ แผน 3 วัน 2 คืน + อาหารทุกมื้อ</h2>
-    <p class="lead">3 ธ.ค. (พฤหัส) → 5 ธ.ค. (เสาร์) · ถึง Madee ~13:00 / ย้ายไป Maryland 4 ธ.ค. / กลับ 5 ธ.ค.</p>
+    <h2>🗓️ แผน 3 วัน 2 คืน</h2>
+    <p class="lead">4 ธ.ค. (ศุกร์) → 6 ธ.ค. (อาทิตย์) · Madee 12:00 → Maryland 5 ธ.ค. 15:00 → กลับ 6 ธ.ค.</p>
 
     <div class="days">
       <span class="pill">🚗 ไป-กลับ ~330 กม.</span>
-      <span class="pill">🍽️ 6 มื้อหลัก + 2 มื้อเช้า</span>
-      <span class="pill">🎢 กิจกรรม 2 โซน</span>
-      <span class="pill">⚠️ 5 ธ.ค. วันหยุดนักขัตฤกษ์</span>
+      <span class="pill">🍽️ เที่ยง 2 · เย็น 2 (ในที่พักทั้ง 2 คืน)</span>
+      <span class="pill">🎢 กิจกรรมที่ Madee เต็มวัน</span>
+      <span class="pill">🏊 วิลล่าส่วนตัว 1 คืน</span>
     </div>
 
+    <!-- DAY 1 -->
     <div class="day">
-      <div class="day-head">วันที่ 1 · พฤหัสบดี 3 ธ.ค. — กรุงเทพฯ → จุดนัดพบ → ข้าวเที่ยง → Madee (13:00)</div>
+      <div class="day-head">วันที่ 1 · ศุกร์ 4 ธ.ค. — กรุงเทพฯ → ปั๊มกลางทาง → ข้าวเที่ยง → Madee (12:00)</div>
       <div class="tl">
-        <div class="tl-item"><div class="tl-time">06:30</div><div class="tl-body"><b>ออกเดินทางจากกรุงเทพฯ 2 คัน</b><p>มอเตอร์เวย์ → ถนนมิตรภาพ · แวะปั๊มทุก 1.5–2 ชม.</p></div></div>
-        <div class="tl-item"><div class="tl-time">09:00</div><div class="tl-body"><b>📍 รวมตัวที่จุดนัดพบกลางทาง</b><p>เจอกันทั้ง 2 คันตามลิงก์ · ห้องน้ำ เติมน้ำมัน กาแฟให้ผู้ใหญ่ ขนมให้เด็ก<br><a href="https://maps.app.goo.gl/iVx249zLbiXHxwUaA?g_st=al" target="_blank" rel="noopener">🗺️ เปิดจุดนัดพบใน Google Maps</a></p></div></div>
-        <div class="tl-item"><div class="tl-time">11:00</div><div class="tl-body"><span class="meal l">มื้อเที่ยง</span><b>แวะกินข้าวเที่ยงก่อนเข้าที่พัก</b><p>ร้านในโซน ต.คลองม่วง / ปากช่อง — ดูเมนูและราคาได้ที่ <a href="food-madee.html">หน้าร้านอาหารใกล้วันแรก</a></p></div></div>
-        <div class="tl-item"><div class="tl-time">12:45</div><div class="tl-body"><b>เดินทางเข้า Madee Pakchong</b><p>พิกัด: <a href="https://goo.gl/maps/jRNEvAhyXdfC9pCCA" target="_blank" rel="noopener">goo.gl/maps/jRNEvAhyXdfC9pCCA</a> · ต.คลองม่วง อ.ปากช่อง</p></div></div>
-        <div class="tl-item"><div class="tl-time">13:00</div><div class="tl-body"><b>เช็คอิน Madee Pakchong</b><p>เก็บกระเป๋า เปลี่ยนชุดว่ายน้ำ เตรียมของเล่นเด็ก · ยืนยันเวลาเช็คอินกับที่พักอีกครั้งตอนโทรจอง</p></div></div>
-        <div class="tl-item"><div class="tl-time">13:30</div><div class="tl-body"><b>🎢 ลุยกิจกรรมบ่าย</b><p>สระสไลเดอร์ 4 เลน + สระเด็ก + Kid Club · ATV / โกคาร์ท / จักรยาน / ยิงธนู — ดูราคาทุกกิจกรรมได้ที่แท็บ “🎢 กิจกรรม Madee”</p></div></div>
-        <div class="tl-item"><div class="tl-time">16:30</div><div class="tl-body"><b>พักเบรก / ของว่าง</b><p>ให้เด็กงีบหรือเล่นในที่ร่ม · ผู้ใหญ่พักผ่อนหรือแช่จากุซซี่</p></div></div>
-        <div class="tl-item"><div class="tl-time">18:30</div><div class="tl-body"><span class="meal d">มื้อเย็น</span><b>มื้อเย็น · หมูกระทะ/ชาบู หรือร้านใกล้วันแรก</b><p>ตัวเลือก: ชาบูน้ำดำ–หมูกระทะในรีสอร์ท (มีค่าบริการเพิ่ม · <b>ต้องเช็กกฎนำอาหารเข้า</b>) · ร้านในปากช่อง · ครัวริมภู / Flame Khaoyai ในตำบลเดียวกัน<br><a href="food-madee.html#dinner" target="_blank" rel="noopener">🍽️ ดูร้านมื้อเย็นที่คัดไว้</a></p></div></div>
+        <div class="tl-item"><div class="tl-time">07:30</div><div class="tl-body"><b>ออกเดินทางจากกรุงเทพฯ 2 คัน</b><p>มอเตอร์เวย์ → ถนนมิตรภาพ · เผื่อเวลาให้ถึงปั๊มกลางทาง 09:00</p></div></div>
+        <div class="tl-item"><div class="tl-time">09:00</div><div class="tl-body"><b>⛽ ถึงปั๊มน้ำมัน (กลางทาง)</b><p>รวมตัว 2 คัน · เติมน้ำมัน ห้องน้ำ กาแฟ/ขนมให้เด็ก<br><a href="https://maps.app.goo.gl/iVx249zLbiXHxwUaA?g_st=al" target="_blank" rel="noopener">🗺️ จุดนัดพบ (Google Maps)</a></p></div></div>
+        <div class="tl-item"><div class="tl-time">11:30</div><div class="tl-body"><span class="meal l">มื้อเที่ยง</span><b>แวะกินข้าวเที่ยงก่อนเข้าที่พัก</b><p><b>แนะนำ: ครัวริมภู</b> — 367/2 ม.5 ต.คลองม่วง (ตำบลเดียวกับที่พัก) 080-736-6439 · โทรสั่งล่วงหน้าก่อนถึงจะเร็วที่สุด · ทางเลือก: Mota Cafe / ส้มตำหมื่นล้าน<br><a href="food-madee.html#lunch" target="_blank" rel="noopener">🍽️ ดูร้านมื้อเที่ยงทั้ง 4 ร้าน</a></p></div></div>
+        <div class="tl-item"><div class="tl-time">12:00</div><div class="tl-body"><b>🏠 เช็คอิน Madee Pakchong</b><p>📍 <a href="https://goo.gl/maps/jRNEvAhyXdfC9pCCA" target="_blank" rel="noopener">goo.gl/maps/jRNEvAhyXdfC9pCCA</a> · เก็บกระเป๋า เปลี่ยนชุดว่ายน้ำ · <b>สั่งมื้อเย็นล็อกไว้ตอนเช็คอิน</b></p></div></div>
+        <div class="tl-item"><div class="tl-time">13:00</div><div class="tl-body"><b>🎢 กิจกรรมบ่าย</b><p>สระสไลเดอร์ 4 เลน + สระเด็ก + Kid Club · ATV / โกคาร์ท / จักรยาน / ยิงธนู — ราคาในแท็บ “🎢 กิจกรรม Madee”</p></div></div>
+        <div class="tl-item"><div class="tl-time">16:30</div><div class="tl-body"><b>พักเบรก / ของว่าง</b><p>ให้เด็กงีบหรือเล่นในที่ร่ม · ผู้ใหญ่แช่จากุซซี่</p></div></div>
+        <div class="tl-item"><div class="tl-time">18:30</div><div class="tl-body"><span class="meal d">มื้อเย็น</span><b>กินที่ที่พัก — หมูกระทะ / ชาบู</b><p><b>ครัวเปิดถึง 20:00</b> · หมูกระทะชุดใหญ่ 750 · ชาบูหมู 650–1,100 · ชาบูเนื้อ 950–1,750 · 6 ท่านตก ~190–350 บาท/หัว<br><a href="food-madee.html#madee-shabu" target="_blank" rel="noopener">🍲 ดูราคาเต็ม + วิธีคิดต่อหัว</a></p></div></div>
         <div class="tl-item"><div class="tl-time">20:00</div><div class="tl-body"><b>เดินเล่นลานไฟ / จากุซซี่</b><p>กลางคืนเย็น 13–18°C เตรียมเสื้อกันหนาวให้เด็ก</p></div></div>
       </div>
     </div>
@@ -326,64 +329,83 @@ footer a{color:#a5b4fc}
       <div class="cap">📄 <b>ลิสต์กิจกรรมของวันที่ 1</b> — มากกว่า 25 กิจกรรมที่ Madee Pakchong · แตะที่รูปเพื่อเปิดขนาดเต็ม · ดูตารางราคาแบบข้อความได้ที่ <a href="#act" onclick="document.querySelector('.tab[data-tab=\'act\']').click()">แท็บ 🎢 กิจกรรม Madee</a></div>
     </div>
 
+    <!-- DAY 2 -->
     <div class="day">
-      <div class="day-head">วันที่ 2 · ศุกร์ 4 ธ.ค. — Madee → อุทยาน → Annapolis Pool Villa (Maryland)</div>
+      <div class="day-head">วันที่ 2 · เสาร์ 5 ธ.ค. — เช็คเอาท์ → ข้าวเที่ยงปากช่อง → ซื้อของกิน → Maryland (15:00)</div>
       <div class="tl">
-        <div class="tl-item"><div class="tl-time">07:00</div><div class="tl-body"><span class="meal b">มื้อเช้า</span><b>อาหารเช้าที่ Madee</b><p>ถ้าไม่รวมในแพ็กเกจ มีคาเฟ่/ร้านใกล้รีสอร์ท</p></div></div>
-        <div class="tl-item"><div class="tl-time">08:30</div><div class="tl-body"><b>ปั่นจักรยาน / เล่นน้ำรอบเช้า</b><p>คนน้อย แดดยังไม่แรง</p></div></div>
-        <div class="tl-item"><div class="tl-time">10:00</div><div class="tl-body"><b>เก็บกระเป๋า + เช็คของเด็ก</b><p>แพ็กของให้พร้อมย้ายที่พัก</p></div></div>
-        <div class="tl-item"><div class="tl-time">11:00</div><div class="tl-body"><b>เช็คเอาท์ Madee</b><p>ถ่ายรูปหน้าบ้าน/ห้องก่อนออก · เช็คของใช้เด็กให้ครบ</p></div></div>
-        <div class="tl-item"><div class="tl-time">11:45</div><div class="tl-body"><span class="meal l">มื้อเที่ยง</span><b>ร้านอาหารแถวปากช่อง / ทางขึ้นเขาใหญ่</b><p>ส้มตำ ไก่ย่าง ก๋วยเตี๋ยว — ใกล้อุทยาน</p></div></div>
-        <div class="tl-item"><div class="tl-time">13:00</div><div class="tl-body"><b>อุทยานแห่งชาติเขาใหญ่</b><p>ประตูด้านปากช่อง · ค่าเข้าแบบชาวไทย</p></div></div>
-        <div class="tl-item"><div class="tl-time">13:45</div><div class="tl-body"><b>น้ำตกเหวสุวัต</b><p>เดินราบสั้น ๆ เหมาะผู้สูงอายุ/เด็ก 2 ขวบ</p></div></div>
-        <div class="tl-item"><div class="tl-time">15:00</div><div class="tl-body"><b>เช็คอิน Annapolis Pool Villa (Maryland Khaoyai)</b><p><b>เวลาเช็คอิน 15:00</b> · ถ่ายรูปบ้าน/สระ/ทรัพย์สินก่อนใช้</p></div></div>
-        <div class="tl-item"><div class="tl-time">18:30</div><div class="tl-body"><span class="meal d">มื้อเย็น</span><b>ปิ้งย่างที่ Annapolis หรือสั่งเดลิเวอรี</b><p>ครัวมีเตา/ไมโครเวฟ/ตู้เย็นครบ</p></div></div>
-        <div class="tl-item"><div class="tl-time">20:30</div><div class="tl-body"><b>แช่สระกลางคืน / พักผ่อน</b><p>สระกลางแจ้ง วิวภูเขา</p></div></div>
+        <div class="tl-item"><div class="tl-time">07:30</div><div class="tl-body"><span class="meal b">มื้อเช้า</span><b>ข้าวเช้าที่ที่พัก</b><p>อาหารเช้าของ Madee (ถ้าไม่รวมในแพ็กเกจ มีคาเฟ่ใกล้ ๆ)</p></div></div>
+        <div class="tl-item"><div class="tl-time">09:00</div><div class="tl-body"><b>เล่นน้ำ / ปั่นจักรยานรอบเช้า</b><p>กิจกรรมฟรี: จักรยาน สกู๊ตเตอร์ ยิงธนู ให้อาหารปลา — คนน้อย แดดยังไม่แรง</p></div></div>
+        <div class="tl-item"><div class="tl-time">11:00</div><div class="tl-body"><b>เก็บกระเป๋า + เช็คของเด็ก</b><p>แพ็กของให้พร้อมย้ายที่พัก · ถ่ายรูปห้องก่อนออก</p></div></div>
+        <div class="tl-item"><div class="tl-time">12:00</div><div class="tl-body"><b>เช็คเอาท์ Madee</b><p>คืนกุญแจ ตรวจของใช้ให้ครบ</p></div></div>
+        <div class="tl-item"><div class="tl-time">12:30</div><div class="tl-body"><span class="meal l">มื้อเที่ยง</span><b>กินที่ปากช่อง</b><p>แนะนำ: <b>ครัวน่านน้ำ</b> (ริมน้ำ มีห้องแอร์ เหมาะผู้สูงอายุ) · <b>กินข้าวบ้านเฮ้าส์</b> (จานใหญ่) · <b>ลาบสมจิตร</b> (อีสาน 09:00–21:30 · 06-4241-4519)<br><a href="food-madee.html#near-madee" target="_blank" rel="noopener">🍽️ ดูร้านในปากช่อง</a></p></div></div>
+        <div class="tl-item"><div class="tl-time">13:45</div><div class="tl-body"><b>🛒 แวะซื้อของกินสำหรับมื้อเย็น</b><p><b>เจ๊เล็กกุนเชียง</b> (177 ถ.คุรุสามัคคี 07:00–18:30) · <b>ตลาดสดมิตรภาพ</b> (ของสด/กับข้าว) · <b>ไก่ทอด</b>จากร้านในปากช่อง — เก็บในกระเป๋าเย็น<br><a href="food-madee.html#takeaway" target="_blank" rel="noopener">🛍️ ลิสต์ของกินที่ซื้อแล้วยังอร่อย</a></p></div></div>
+        <div class="tl-item"><div class="tl-time">15:00</div><div class="tl-body"><b>🏠 เช็คอิน Maryland · Annapolis Pool Villa</b><p><b>เช็คอิน 15:00</b> · ถ่ายรูปบ้าน/สระ/ทรัพย์สินก่อนใช้ · เช็กว่ามีกระทะ/เตา/น้ำมันสำหรับทอดไก่</p></div></div>
+        <div class="tl-item"><div class="tl-time">16:30</div><div class="tl-body"><b>แช่สระ / พักผ่อน</b><p>ให้เด็กเล่นน้ำก่อนมืด</p></div></div>
+        <div class="tl-item"><div class="tl-time">18:30</div><div class="tl-body"><span class="meal d">มื้อเย็น</span><b>ไก่ทอดทอดเอง + ของกินจากปากช่อง</b><p>ทอดที่ระเบียง/นอกบ้าน (เลี่ยงกลิ่นและควันในบ้าน) · เสิร์ฟกับกุนเชียง หมูยอ น้ำพริก ผักลวก ข้าวเหนียว<br><a href="food-madee.html#takeaway" target="_blank" rel="noopener">🍗 ของที่ควรซื้อ + วิธีอุ่น</a></p></div></div>
+        <div class="tl-item"><div class="tl-time">20:30</div><div class="tl-body"><b>พักผ่อน / แช่สระกลางคืน</b><p>เก็บของแห้งไว้ก่อนนอน จะได้เช้าวันรุ่งขึ้นไม่วุ่น</p></div></div>
       </div>
     </div>
 
+    <!-- DAY 3 -->
     <div class="day">
-      <div class="day-head">วันที่ 3 · เสาร์ 5 ธ.ค. — ฟาร์ม → ไร่องุ่น → กรุงเทพฯ</div>
+      <div class="day-head">วันที่ 3 · อาทิตย์ 6 ธ.ค. — เช็คเอาท์ → ข้าวเที่ยง → เที่ยวขากลับ → กรุงเทพฯ</div>
       <div class="tl">
-        <div class="tl-item"><div class="tl-time">07:30</div><div class="tl-body"><span class="meal b">มื้อเช้า</span><b>อาหารเช้าที่ Annapolis</b><p>ทำเองในครัว หรือซื้อขนมปัง/นมจากร้านสะดวกซื้อ</p></div></div>
-        <div class="tl-item"><div class="tl-time">09:00</div><div class="tl-body"><b>ฟาร์มแกะเขาใหญ่ / พาโนราม่าฟาร์ม</b><p>ให้อาหารแกะ ถ่ายรูป — ไปเช้าคนยังน้อย</p></div></div>
-        <div class="tl-item"><div class="tl-time">11:30</div><div class="tl-body"><b>เก็บของ + ตรวจบ้านก่อนคืนกุญแจ</b><p>ล้างจาน เก็บขยะ ตรวจของใช้ครบ · ถ่ายรูปยืนยันสภาพบ้าน</p></div></div>
-        <div class="tl-item"><div class="tl-time">12:00</div><div class="tl-body"><b>เช็คเอาท์ Annapolis</b><p><b>เวลาเช็คเอาท์ 12:00</b> — ให้แม่บ้านตรวจความเรียบร้อยก่อนออก</p></div></div>
-        <div class="tl-item"><div class="tl-time">12:30</div><div class="tl-body"><span class="meal l">มื้อเที่ยง</span><b>ข้าวมันไก่ / ก๋วยเตี๋ยว ปากช่อง</b><p>มื้อเร็ว ประหยัดเวลา ก่อนรถติด</p></div></div>
-        <div class="tl-item"><div class="tl-time">13:30</div><div class="tl-body"><b>ไร่องุ่น GranMonte หรือตลาดปากช่อง</b><p>ซื้อของฝาก: ไวน์ นมสด ผัก/ข้าวโพด</p></div></div>
-        <div class="tl-item"><div class="tl-time">14:30</div><div class="tl-body"><b>ออกเดินทางกลับกรุงเทพฯ</b><p>วันหยุดยาว รถจะแน่น — ออกเร็วกว่าปกติ</p></div></div>
-        <div class="tl-item"><div class="tl-time">18:30</div><div class="tl-body"><b>ถึงกรุงเทพฯ โดยประมาณ</b><p>อาจช้ากว่านี้ถ้ารถติดหนัก</p></div></div>
-      </div>
-    </div>
-
-    <h3>🍽️ สรุปแหล่งอาหารแต่ละมื้อ</h3>
-    <div class="meals">
-      <div class="mcard">
-        <h4>วันที่ 1 · 3 ธ.ค.</h4>
-        <div class="row"><em>เช้า</em><div>กาแฟ/ขนมที่จุดนัดพบหรือปั๊มระหว่างทาง</div></div>
-        <div class="row"><em>กลางวัน</em><div><a href="food-madee.html#lunch"><b>4 ร้านใกล้วันแรก</b></a> — ครัวริมภู / ส้มตำหมื่นล้าน / ครัวน่านน้ำ / Mota</div></div>
-        <div class="row"><em>เย็น</em><div>ชาบู–หมูกระทะในรีสอร์ท หรือร้านในปากช่อง<br><a href="food-madee.html#dinner">🍽️ ดูร้านมื้อเย็น</a></div></div>
-      </div>
-
-      <div class="mcard">
-        <h4>วันที่ 2 · 4 ธ.ค.</h4>
-        <div class="row"><em>เช้า</em><div>อาหารเช้าที่ Madee</div></div>
-        <div class="row"><em>กลางวัน</em><div>ร้านอาหารทางขึ้นเขาใหญ่ (ส้มตำ/ไก่ย่าง)<br><a href="https://www.google.com/maps/search/?api=1&amp;query=ร้านอาหาร+ทางขึ้นเขาใหญ่" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a></div></div>
-        <div class="row"><em>บ่าย</em><div>คาเฟ่ <b>Within Khaoyai</b><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Within+Khaoyai" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a></div></div>
-        <div class="row"><em>เย็น</em><div>ปิ้งย่างที่ Annapolis / เดลิเวอรี</div></div>
-      </div>
-
-      <div class="mcard">
-        <h4>วันที่ 3 · 5 ธ.ค.</h4>
-        <div class="row"><em>เช้า</em><div>อาหารเช้าที่ Annapolis</div></div>
-        <div class="row"><em>กลางวัน</em><div>ข้าวมันไก่/ก๋วยเตี๋ยว ปากช่อง<br><a href="https://www.google.com/maps/search/?api=1&amp;query=ข้าวมันไก่+ปากช่อง" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a></div></div>
-        <div class="row"><em>บ่าย</em><div>ของฝากที่ <b>ไร่องุ่น GranMonte</b><br><a href="https://www.google.com/maps/search/?api=1&amp;query=GranMonte+เขาใหญ่" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a></div></div>
-        <div class="row"><em>เย็น</em><div>ของว่างในรถ / แวะปั๊มระหว่างทาง</div></div>
+        <div class="tl-item"><div class="tl-time">07:30</div><div class="tl-body"><span class="meal b">มื้อเช้า</span><b>ข้าวเช้า · เตรียมไปเอง</b><p>เตรียมจากกรุงเทพฯ หรือซื้อขนมปัง/นม/ไข่ไว้ตั้งแต่เมื่อวาน — ทำที่ครัววิลล่า (ง่าย ประหยัด และไม่ต้องออกไปหาแต่เช้า)</p></div></div>
+        <div class="tl-item"><div class="tl-time">09:30</div><div class="tl-body"><b>เก็บของ + ทำความสะอาด</b><p>ล้างจาน เก็บขยะ เช็ดครัว (ถ้าทอดไก่เมื่อคืน) · ตรวจของใช้เด็กให้ครบ</p></div></div>
+        <div class="tl-item"><div class="tl-time">11:30</div><div class="tl-body"><b>ตรวจบ้าน + ถ่ายรูปก่อนคืนกุญแจ</b><p>ถ่ายรูปยืนยันสภาพบ้าน/สระ กันปัญหาค่าประกัน</p></div></div>
+        <div class="tl-item"><div class="tl-time">12:00</div><div class="tl-body"><b>เช็คเอาท์ Maryland</b><p><b>เช็คเอาท์ 12:00</b> — ให้แม่บ้านตรวจความเรียบร้อยก่อนออก</p></div></div>
+        <div class="tl-item"><div class="tl-time">12:30</div><div class="tl-body"><span class="meal l">มื้อเที่ยง</span><b>กินข้าวที่ปากช่อง</b><p>แนะนำ: <b>ครัวพุงกาง</b> (ร้านบ้าน ๆ แวะง่าย ขาไปมวกเหล็ก) · <b>ครัวน่านน้ำ</b> (ริมน้ำ มีแอร์) · <b>กินข้าวบ้านเฮ้าส์</b><br><a href="food-madee.html#back-lunch" target="_blank" rel="noopener">🍽️ ดูร้านมื้อเที่ยงขากลับ</a></p></div></div>
+        <div class="tl-item"><div class="tl-time">13:45</div><div class="tl-body"><b>ตัวเลือก A · ฟาร์มโชคชัย</b><p>อยู่บนถนนมิตรภาพขากลับ · เปิด 09:30–16:00 · ดูรีดนมวัว โชว์คาวบอย ไอศกรีมนมสด Umm Milk · ค่าเข้าประมาณ 120–250 บาท/ผู้ใหญ่<br><a href="#back" onclick="document.querySelector('.tab[data-tab=\'back\']').click()">🚗 ดูรายละเอียด</a></p></div></div>
+        <div class="tl-item"><div class="tl-time">15:30</div><div class="tl-body"><b>ตัวเลือก B · ทุ่งทานตะวัน เขาจีนแล (ลพบุรี)</b><p>ธ.ค. คือช่วงดอกบาน — ไร่ไสวรถยก 4–15 ธ.ค. · ไร่ป้าจ้อย 5 ธ.ค. ขึ้นไป · ค่าเข้าประมาณ 20 บาท · แวะถ่ายรูป 45 นาที<br><a href="#back" onclick="document.querySelector('.tab[data-tab=\'back\']').click()">🌻 ดูรายละเอียด</a></p></div></div>
+        <div class="tl-item"><div class="tl-time">16:30</div><div class="tl-body"><b>ออกเดินทางกลับกรุงเทพฯ</b><p>ถ้าแวะลพบุรี จะถึง กทม. ราว 19:30 · ถ้าไม่แวะ ถึงราว 18:00</p></div></div>
+        <div class="tl-item"><div class="tl-time">19:30</div><div class="tl-body"><b>ถึงกรุงเทพฯ โดยประมาณ</b><p>อาจช้ากว่านี้ถ้ารถติดหนัก (วันอาทิตย์ขาเข้า)</p></div></div>
       </div>
     </div>
 
     <div class="note">
-      <b>แผนสำรอง:</b> ถ้าฝนตกวันที่ 2 ให้สลับเป็น <b>Bonanza Exotic Zoo</b> (ในร่มบางโซน) หรือพักผ่อนที่ Annapolis ทั้งบ่าย แล้วเลื่อนอุทยานไปเช้าวันที่ 3 (แต่ต้องออกเช้าและเช็คเอาท์ 12:00 ตามเวลา)
+      <b>แผนสำรอง:</b> ถ้ารถติดจนถึงช้า ให้สลับลำดับ — เช็คอินก่อนแล้วค่อยออกมากินข้าวเที่ยงแถวที่พัก (Mota / ครัวริมภู) · ถ้าฝนตกวันที่ 2 ให้ข้ามฟาร์ม/ไร่องุ่น แล้วขอ early check-in ที่ Maryland
+    </div>
+  </section>
+</div>
+
+<!-- ============ อาหาร 4 มื้อ ============ -->
+<div class="panel" id="panel-menu">
+  <section>
+    <h2>🍽️ 4 มื้อที่ต้องตัดสินใจ</h2>
+    <p class="lead">มื้อเที่ยงเลือกจากร้าน · มื้อเย็นกินที่ที่พักทั้ง 2 คืน</p>
+
+    <div class="meals">
+      <div class="mcard">
+        <h4>มื้อเที่ยงวันแรก · 4 ธ.ค. 11:30</h4>
+        <div class="row"><em>แนะนำ</em><div><b>ครัวริมภู</b> — ต.คลองม่วง (ใกล้ที่พักสุด) 080-736-6439<br><a href="food-madee.html#lunch">🍽️ ดูเมนู</a></div></div>
+        <div class="row"><em>สำรอง</em><div>Mota Cafe (วิวสวน) · ส้มตำหมื่นล้าน (เร็ว/มีแอร์) · ครัวน่านน้ำ<br><a href="food-madee.html#lunch">🗺️ เปิดลิสต์</a></div></div>
+        <div class="row"><em>งบ</em><div>~900–1,900 บาท / 6 ท่าน</div></div>
+      </div>
+
+      <div class="mcard">
+        <h4>มื้อเย็นวันที่ 1 · 4 ธ.ค. 18:30</h4>
+        <div class="row"><em>เมนู</em><div>หมูกระทะชุดใหญ่ <b>750</b> · ชาบูหมู <b>650/1,100</b> · ชาบูเนื้อ <b>950/1,750</b><br><a href="food-madee.html#madee-shabu">💰 ราคาเต็ม</a></div></div>
+        <div class="row"><em>ต่อหัว</em><div><b>~190–350 บาท</b> (6 ท่าน 1,100–2,100)</div></div>
+        <div class="row"><em>ระวัง</em><div>ครัวปิด <b>20:00</b> — สั่งตอนเช็คอิน</div></div>
+      </div>
+
+      <div class="mcard">
+        <h4>มื้อเที่ยงวันที่ 2 · 5 ธ.ค. 12:30</h4>
+        <div class="row"><em>แนะนำ</em><div><b>ครัวน่านน้ำ</b> ริมน้ำ มีแอร์ · <b>กินข้าวบ้านเฮ้าส์</b> จานใหญ่<br><a href="food-madee.html#near-madee">🍽️ ดูร้าน</a></div></div>
+        <div class="row"><em>สำรอง</em><div>ลาบสมจิตร (09:00–21:30) · เฮ็ดกับเข่า · ครัวอินดี้ (พิซซ่า)<br><a href="food-madee.html#near-madee">🗺️ เปิดลิสต์</a></div></div>
+        <div class="row"><em>งบ</em><div>~1,000–1,900 บาท / 6 ท่าน</div></div>
+      </div>
+
+      <div class="mcard">
+        <h4>มื้อเย็นวันที่ 2 · 5 ธ.ค. 18:30</h4>
+        <div class="row"><em>แผน</em><div>ไก่ทอดทอดเองที่วิลล่า + ของที่ซื้อจากปากช่อง<br><a href="food-madee.html#takeaway">🛍️ ลิสต์ของกิน</a></div></div>
+        <div class="row"><em>ซื้อที่</em><div>เจ๊เล็กกุนเชียง · ตลาดสดมิตรภาพ · ร้านไก่ทอดปากช่อง</div></div>
+        <div class="row"><em>งบ</em><div>~800–1,400 บาท / 6 ท่าน</div></div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <b>ซื้อของกินวันที่ 2 ตอนไหน:</b> หลังมื้อเที่ยง 12:30 → ซื้อของที่ 13:45 แล้วขับไป Maryland · ของสด/ของทอดควรมีกระเป๋าเย็นหรือถุงเก็บความเย็น เพราะกว่าจะถึงมื้อเย็นราว 5 ชั่วโมง
     </div>
   </section>
 </div>
@@ -398,7 +420,7 @@ footer a{color:#a5b4fc}
       <a href="images/khaoyai/madee/activities.png" target="_blank" rel="noopener">
         <img src="images/khaoyai/madee/activities.png" alt="ลิสต์กิจกรรม 25+ อย่างของ Madee Pakchong พร้อมราคา" loading="lazy">
       </a>
-      <div class="cap">📄 แผ่นพับกิจกรรมจาก Madee Pakchong — แตะที่รูปเพื่อเปิดขนาดเต็ม (กดค้างบนมือถือเพื่อบันทึก)</div>
+      <div class="cap">📄 แผ่นพับกิจกรรมจาก Madee Pakchong — แตะที่รูปเพื่อเปิดขนาดเต็ม</div>
     </div>
 
     <div class="act-grid">
@@ -447,7 +469,7 @@ footer a{color:#a5b4fc}
           <li>28. ให้อาหารปลา</li>
           <li>29. ให้อาหารวัวและควาย</li>
         </ul>
-        <p style="font-size:12.3px;color:var(--muted);margin:8px 0 0">ฟรีสำหรับลูกค้าที่เข้าพักกับ Madee — บางกิจกรรมมีรอบเวลา ควรถามที่เคาน์เตอร์ตอนเช็คอิน</p>
+        <p style="font-size:12.3px;color:var(--muted);margin:8px 0 0">ฟรีสำหรับลูกค้าที่เข้าพัก — บางกิจกรรมมีรอบเวลา ควรถามที่เคาน์เตอร์ตอนเช็คอิน</p>
       </div>
     </div>
 
@@ -456,27 +478,136 @@ footer a{color:#a5b4fc}
       <div class="mini">
         <h4>ชาบูน้ำดำ &amp; หมูกระทะ</h4>
         <ul>
-          <li>บริการในรีสอร์ท — <b>หมูกระทะชุดใหญ่ 750 · ชาบูหมู น้ำดำ 650–1,100 · ชาบูเนื้อ 950–1,750</b></li>
-          <li>ครัวเปิด <b>08:00–20:00</b> — สั่งล็อกไว้ตั้งแต่เช็คอิน 13:00</li>
-          <li>6 ท่าน ตกประมาณ <b>190–350 บาท/หัว</b> (ขึ้นกับว่าเลือกชุดไหน)</li>
-          <li><a href="food-madee.html#madee-shabu">ดูราคาเต็ม + วิธีคิดต่อหัว 6 ท่าน</a></li>
+          <li>หมูกระทะชุดใหญ่ <b>750</b> · ชาบูหมู <b>650–1,100</b> · ชาบูเนื้อ <b>950–1,750</b></li>
+          <li>ครัวเปิด <b>08:00–20:00</b> — สั่งล็อกไว้ตั้งแต่เช็คอิน 12:00</li>
+          <li>6 ท่าน ตกประมาณ <b>190–350 บาท/หัว</b></li>
+          <li><a href="food-madee.html#madee-shabu">ดูราคาเต็ม + วิธีคิดต่อหัว</a></li>
         </ul>
       </div>
       <div class="mini">
-        <h4>อาหารเช้าเบฟเฟต์</h4>
+        <h4>อาหารเช้า</h4>
         <ul>
-          <li>บริการในรีสอร์ท — <b>มีค่าบริการเพิ่ม</b></li>
-          <li>ถ้าไม่รวมในแพ็กเกจ อาจเลือกคาเฟ่ใกล้ ๆ แทนได้</li>
+          <li>มีบริการในรีสอร์ท (มีค่าบริการเพิ่มถ้าไม่รวมในแพ็กเกจ)</li>
+          <li>หรือเลือกคาเฟ่ใกล้ ๆ: Hao Khaoyai · Coffee Terrace · Blackhouse</li>
+          <li><a href="food-madee.html#cafe">ดูร้านเช้า/คาเฟ่</a></li>
         </ul>
       </div>
     </div>
 
     <div class="tip">
-      <b>เทคนิคจัดเวลา:</b> วันที่ 1 ถึงที่พัก 13:00 → เล่นสระ/สไลเดอร์ก่อน (ฟรี) แล้วค่อยซื้อกิจกรรม 15 นาทีช่วงเย็น 2–3 อย่าง เช่น ATV + โกคาร์ท เพราะแดดไม่แรงและคิวสั้น · วันที่ 2 เช้าค่อยปั่นจักรยาน/ยิงธนู (ฟรี) ก่อนเช็คเอาท์
+      <b>เทคนิคจัดเวลา:</b> วันที่ 1 ถึงที่พัก 12:00 → เล่นสระ/สไลเดอร์ก่อน (ฟรี) แล้วค่อยซื้อกิจกรรม 15 นาทีช่วงบ่ายแก่ ๆ 2–3 อย่าง เช่น ATV + โกคาร์ท เพราะแดดไม่แรงและคิวสั้น · วันที่ 2 เช้าค่อยปั่นจักรยาน/ยิงธนู (ฟรี) ก่อนเช็คเอาท์ 12:00
+    </div>
+  </section>
+</div>
+
+<!-- ============ เที่ยวขากลับ ============ -->
+<div class="panel" id="panel-back">
+  <section>
+    <h2>🚗 เที่ยวขากลับ · 6 ธ.ค.</h2>
+    <p class="lead">ออกจากปากช่อง 12:30–14:00 · เลือกได้ว่าจะกลับตรงหรืออ้อมลพบุรีเพื่อดูทุ่งทานตะวัน (ธ.ค. = ซีซัน)</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>เส้นทาง</th><th>แวะอะไร</th><th style="text-align:right">ถึง กทม.</th></tr></thead>
+        <tbody>
+          <tr><td><b>A · เร็วสุด</b></td><td>มื้อเที่ยงปากช่อง → มิตรภาพตรง</td><td class="num">~17:30</td></tr>
+          <tr><td><b>B · สายฟาร์ม</b> <span style="color:#15803d;font-weight:700">(แนะนำ)</span></td><td>มื้อเที่ยง → <b>ฟาร์มโชคชัย</b> (13:45–15:00) → กลับ</td><td class="num">~18:30</td></tr>
+          <tr><td><b>C · สายดอกไม้</b></td><td>มื้อเที่ยง → <b>ทุ่งทานตะวัน เขาจีนแล</b> ลพบุรี (15:30–16:30) → พหลโยธิน</td><td class="num">~19:30</td></tr>
+          <tr><td><b>D · สายชิล</b></td><td>ฟาร์มโชคชัย + ทุ่งทานตะวัน + เขื่อนป่าสัก</td><td class="num">~20:30</td></tr>
+        </tbody>
+      </table>
     </div>
 
     <div class="note">
-      <b>งบกิจกรรมคร่าว ๆ:</b> ถ้าเล่นกิจกรรมเสียเงิน 4–5 อย่าง (ผู้ใหญ่ 4 คน + เด็กโต) ประมาณ <b>1,000–2,000 บาท</b> · เด็ก 2 ขวบเล่นได้เฉพาะบางอย่าง (รถเข็น รถตุ๊กตุ๊ก จักรยาน สระเด็ก) ซึ่งฟรี
+      <b>⚠️ วันอาทิตย์ขาเข้า:</b> ถนนพหลโยธิน/มิตรภาพช่วงสระบุรี–รังสิตจะแน่นหลัง 16:00 · ถ้าอยากถึงบ้านก่อนมืด ให้เลือกเส้นทาง A หรือ B
+    </div>
+
+    <h3>🐄 ฟาร์มโชคชัย</h3>
+    <div class="places">
+      <div class="place">
+        <b>ฟาร์มโชคชัย (Chokchai Farm)</b>
+        <p>📍 169 ม.2 ถ.มิตรภาพ ต.หนองน้ำแดง ปากช่อง — <b>อยู่บนเส้นทางกลับเลย</b><br>🕘 เปิด 09:30–16:00 ทุกวัน · ฟาร์มทัวร์ อ.–อา. (รอบ 10:00 / 14:00 · เสาร์–อาทิตย์มีรอบถี่ขึ้น)<br>🎟️ ค่าเข้าประมาณ 120–250 บาท/ผู้ใหญ่ · 70–125 บาท/เด็ก (แล้วแต่แพ็กเกจ)<br>⭐ รีดนมวัว · โชว์คาวบอย · รถรางชมฟาร์ม · ไอศกรีม Umm Milk · Chokchai Steakhouse</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=ฟาร์มโชคชัย+ปากช่อง" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a>
+      </div>
+
+      <div class="place">
+        <b>ร้านสเต๊กในฟาร์ม (Chokchai Steakhouse)</b>
+        <p>สเต็กเนื้อจากฟาร์มเอง + ไอศกรีมนมสด · เหมาะเป็นมื้อเที่ยงทางเลือกถ้าไม่กินร้านในเมือง — แต่ช่วงวันหยุดคนเยอะ ควรมาก่อน 12:00</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Chokchai+Steakhouse" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a>
+      </div>
+    </div>
+
+    <h3>🌻 ทุ่งทานตะวัน ลพบุรี (ธ.ค. = ช่วงบาน)</h3>
+    <div class="places">
+      <div class="place">
+        <b>เขาจีนแล — ไร่ไสวรถยก</b>
+        <p>🌻 ช่วงดอกบาน <b>4–15 ธ.ค. 2569</b> — ตรงกับวันเดินทางพอดี<br>🎟️ ค่าเข้าประมาณ 20 บาท · จุดถ่ายรูปยอดนิยม มีภูเขาหินปูนเป็นฉากหลัง</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=ไร่ไสวรถยก+เขาจีนแล" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a>
+      </div>
+
+      <div class="place">
+        <b>ไร่ป้าจ้อย</b>
+        <p>🌻 เริ่มบาน <b>5 ธ.ค. 2569</b> เป็นต้นไป · อยู่โซนเขาจีนแลเช่นกัน — เลือกไร่ที่ดอกยังสวยที่สุดตอนไปถึง</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=ไร่ป้าจ้อย+เขาจีนแล+ลพบุรี" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a>
+      </div>
+
+      <div class="place">
+        <b>ไร่แม่ไหมพ่อไก่</b>
+        <p>🌻 ช่วงดอกบาน 15 ธ.ค. 2569 – 10 ม.ค. 2570 · ถ้าไปวันที่ 6 ธ.ค. ดอกอาจยังไม่เต็มที่</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=ไร่แม่ไหมพ่อไก่+เขาจีนแล" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a>
+      </div>
+
+      <div class="place">
+        <b>เขื่อนป่าสักชลสิทธิ์</b>
+        <p>🏞️ จุดชมวิวสันเขื่อนยาวที่สุดในไทย · ทางผ่านถ้าไปลพบุรี · ช่วง พ.ย.–ก.พ. มี “รถไฟลอยน้ำ” วิ่งเสาร์–อาทิตย์ (ดูเฉย ๆ จากสันเขื่อนก็ได้)</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=เขื่อนป่าสักชลสิทธิ์" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a>
+      </div>
+    </div>
+
+    <h3>🛕 แวะใกล้ ๆ ปากช่อง (ไม่ต้องอ้อม)</h3>
+    <div class="places">
+      <div class="place">
+        <b>วัดพระขาว</b>
+        <p>วัดสวยใกล้ปากช่อง แวะไหว้พระถ่ายรูปได้ใน 30 นาที — เหมาะกับการพาผู้สูงอายุ</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=วัดพระขาว+ปากช่อง" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a>
+      </div>
+
+      <div class="place">
+        <b>จุดชมวิวเขื่อนเขาลั่น / อ่างเก็บน้ำลำตะคอง</b>
+        <p>จุดชมวิวทิวทัศน์เขาและอ่างเก็บน้ำ อยู่ไม่ไกลจากปากช่อง — แวะถ่ายรูปก่อนกลับได้</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=เขื่อนเขาลั่น+ปากช่อง" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a>
+      </div>
+
+      <div class="place">
+        <b>ไร่องุ่น GranMonte</b>
+        <p>🍷 เดินชมไร่ ชิมไวน์ ซื้อของฝาก — อยู่ทางขึ้นเขาใหญ่ ต้องอ้อมเล็กน้อย</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=GranMonte+เขาใหญ่" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a>
+      </div>
+    </div>
+
+    <h3>🍽️ ร้านอาหารขากลับ</h3>
+    <div class="places">
+      <div class="place">
+        <b>ครัวพุงกาง (ปากช่อง)</b>
+        <p>ร้านบ้าน ๆ แวะง่าย อาหารไทยจานใหญ่ · ยำโบราณ ~120 บาท · เหมาะมื้อเที่ยงก่อนออกเดินทาง</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=ครัวพุงกาง+ปากช่อง" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a>
+      </div>
+
+      <div class="place">
+        <b>เทพประทาน (มวกเหล็ก)</b>
+        <p>🥩 สเต็กเนื้อราคาไม่แรง ริมถนนมิตรภาพขากลับ · เหมาะแวะมื้อเที่ยง/บ่ายแก่ ๆ</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=เทพประทาน+มวกเหล็ก" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a>
+      </div>
+
+      <div class="place">
+        <b>ครัวบ้านแสงเพชร (ทับกวาง)</b>
+        <p>ร้านอาหารตามสั่ง/อาหารป่า หลังด่านชั่งน้ำหนักทับกวาง — ตัวเลือกมื้อเย็นถ้าออกช้า</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=ครัวบ้านแสงเพชร+ทับกวาง" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a>
+      </div>
+    </div>
+
+    <div class="tip">
+      <b>เลือกแบบไหนดี:</b> มีผู้สูงอายุ + เด็ก 2 ขวบ → <b>เส้นทาง B (ฟาร์มโชคชัย)</b> เพราะอยู่บนทางกลับ ไม่ต้องอ้อม และมีห้องน้ำ/ร้านอาหารครบ · อยากได้รูปสวย ๆ → <b>เส้นทาง C (ทุ่งทานตะวัน)</b> แต่ต้องยอมถึงบ้านดึกขึ้น ~1 ชม.
     </div>
   </section>
 </div>
@@ -492,23 +623,23 @@ footer a{color:#a5b4fc}
       <article class="stay">
         <div class="smedia">
           <img src="images/khaoyai/madee/02.jpg" alt="Madee Pakchong" loading="lazy">
-          <span class="sbadge">คืนที่ 1 · 3 ธ.ค.</span>
+          <span class="sbadge">คืนที่ 1 · 4 ธ.ค.</span>
         </div>
         <div class="sbody">
           <h3>Madee Pakchong (มาดี ปากช่อง)</h3>
-          <div class="z">📍 ต.คลองม่วง อ.ปากช่อง จ.นครราชสีมา</div>
+          <div class="z">📍 ต.คลองม่วง อ.ปากช่อง จ.นครราชสีมา · เช็คอิน 12:00</div>
           <div class="stags">
             <span class="tag best">🎢 กิจกรรม 25+ อย่าง</span>
             <span class="tag ok">🛝 สระสไลเดอร์ 4 เลน</span>
             <span class="tag ok">👶 Kid Club</span>
-            <span class="tag ok">🛁 จากุซซี่</span>
+            <span class="tag ok">🍲 ครัว/ชาบูในรีสอร์ท</span>
             <span class="tag">🏕️ มีเต็นท์แอร์</span>
           </div>
           <ul>
             <li><b>ที่พัก:</b> บ้านพัก/พูลวิลล่า 24 หลัง พักได้ 2–12 ท่าน (มีเต็นท์แอร์ด้วย)</li>
-            <li><b>กิจกรรม:</b> ATV · โกคาร์ท · จักรยาน · ลานสเก็ต · ยิงธนู · Kids Club · ให้อาหารสัตว์</li>
+            <li><b>มื้อเย็น:</b> สั่งชาบู/หมูกระทะของรีสอร์ทมากินหน้าห้อง — ครัวปิด 20:00</li>
             <li><b>สระ:</b> สระใหญ่ + สไลเดอร์ 4 เลน + สระเด็ก</li>
-            <li><b>โทร:</b> 061-393-5679 · madeepakchong.com</li>
+            <li><b>โทร:</b> 061-393-5679 · 098-268-1003 (ฝ่ายอาหาร)</li>
           </ul>
           <div class="sphoto">
             <img src="images/khaoyai/madee/01.jpg" alt="" loading="lazy">
@@ -527,20 +658,20 @@ footer a{color:#a5b4fc}
       <article class="stay">
         <div class="smedia">
           <div class="ph"><div><span>🏊</span>ยังไม่มีรูปที่ยืนยันได้<br><small>ดูรูปจริงได้ที่เพจ Facebook ของ Maryland Khaoyai</small></div></div>
-          <span class="sbadge">คืนที่ 2 · 4 ธ.ค.</span>
+          <span class="sbadge">คืนที่ 2 · 5 ธ.ค.</span>
         </div>
         <div class="sbody">
           <h3>Annapolis Pool Villa · Maryland Khaoyai</h3>
           <div class="z">📍 ปากช่อง จ.นครราชสีมา · พูลวิลล่าส่วนตัว วิวภูเขา</div>
           <div class="stags">
             <span class="tag best">🏊 สระส่วนตัว</span>
-            <span class="tag ok">🍳 ครัวครบ</span>
+            <span class="tag ok">🍳 ครัวมีเครื่องครัว</span>
             <span class="tag ok">🛏️ 6 ท่าน + เด็ก 1</span>
-            <span class="tag">🕒 เช็คอิน 15:00 / เช็คเอาท์ 12:00</span>
+            <span class="tag">🕒 เช็คอิน 15:00 / เอาท์ 12:00</span>
           </div>
           <ul>
             <li><b>บ้าน:</b> Annapolis Pool Villa · 1 คืน · 6 ท่าน + เด็ก 1</li>
-            <li><b>สิ่งอำนวยความสะดวก:</b> สระส่วนตัว · ครัว (เตา/ไมโครเวฟ/ตู้เย็น) · ที่จอดรถ</li>
+            <li><b>ครัว:</b> มีเครื่องครัว — ใช้อุ่น/ทอดของที่ซื้อมาได้ (เช็กกระทะ/น้ำมันตอนเช็คอิน)</li>
             <li><b>เวลา:</b> เช็คอิน 15:00 · เช็คเอาท์ 12:00</li>
             <li><b>โทร:</b> 081-721-7278 (Maryland)</li>
           </ul>
@@ -555,33 +686,33 @@ footer a{color:#a5b4fc}
     </div>
 
     <div class="tip">
-      <b>เทคนิค:</b> ที่ Madee ควรขอหลังที่มีสระส่วนตัว (ไม่ใช่เต็นท์) เพราะมีเด็กเล็กและผู้สูงอายุ และแจ้งว่ามีเด็ก 2 ขวบเพื่อขอเตียง/ที่นอนเสริม
+      <b>เทคนิค:</b> ที่ Madee ควรขอหลังที่มีสระส่วนตัว (ไม่ใช่เต็นท์) เพราะมีเด็กเล็กและผู้สูงอายุ · ที่ Maryland ควรขอห้องที่ใกล้ครัวที่สุดและถามเรื่องกติกาการทำอาหาร/ทอดของในบ้าน
     </div>
   </section>
 </div>
 
 <!-- ============ Checklist ============ -->
-<div class="panel" id="panel-budget">
+<div class="panel" id="panel-chk">
   <section>
     <h2>✅ Checklist ก่อนออกเดินทาง</h2>
-    <p class="lead">6 ผู้ใหญ่ + เด็ก 1 · 3–5 ธ.ค. 2569 · ติ๊กแล้วจำไว้ในเครื่อง</p>
+    <p class="lead">6 ผู้ใหญ่ + เด็ก 1 · 4–6 ธ.ค. 2569 · ติ๊กแล้วจำไว้ในเครื่อง</p>
 
     <div class="chk-tools">
       <span class="chk-progress" id="chkProgress">0 / 12</span>
       <button class="btn" id="chkReset" type="button">ล้างทั้งหมด</button>
     </div>
     <div id="checklist">
-      <label class="chk"><input type="checkbox" data-k="c1"><span>โทรยืนยัน <b>Madee 3 ธ.ค.</b> — จำนวนคน เวลาเช็คอิน และหลังที่พัก</span></label>
-      <label class="chk"><input type="checkbox" data-k="c2"><span>โทรยืนยัน <b>Maryland 4 ธ.ค.</b> — Annapolis Pool Villa · เช็คอิน 15:00</span></label>
-      <label class="chk"><input type="checkbox" data-k="c3"><span>จองโต๊ะร้านมื้อเที่ยง + มื้อเย็นล่วงหน้า 1–2 วัน (ช่วงวันหยุดยาวคนเยอะ)</span></label>
-      <label class="chk"><input type="checkbox" data-k="c4"><span>ยืนยันจุดนัดพบกลางทาง 3 ธ.ค. กับอีกคัน + เวลาออกเดินทาง 06:30</span></label>
-      <label class="chk"><input type="checkbox" data-k="c5"><span>แจ้ง Maryland ว่ามีเด็ก 1 คน (2 ขวบ) — ขอเตียง/ที่นอนเสริมถ้าจำเป็น</span></label>
-      <label class="chk"><input type="checkbox" data-k="c6"><span>ถามเรื่องสัตว์เลี้ยง + ค่าเพิ่มต่อคืน (ทั้ง 2 ที่)</span></label>
-      <label class="chk"><input type="checkbox" data-k="c7"><span>ยืนยันที่จอดรถ 2 คันทั้ง 2 ที่</span></label>
-      <label class="chk"><input type="checkbox" data-k="c8"><span>ถามรอบกิจกรรมที่ Madee (สระสไลเดอร์/Kids Club/ให้อาหารสัตว์) ตอนเช็คอิน</span></label>
-      <label class="chk"><input type="checkbox" data-k="c9"><span>จองฟาร์มโชคชัย/อุทยานล่วงหน้า + เช็กสภาพอากาศ</span></label>
-      <label class="chk"><input type="checkbox" data-k="c10"><span>เตรียมกระเป๋าแยก 2 ใบ (คืนแรก/คืนสอง) เพื่อง่ายต่อการย้าย</span></label>
-      <label class="chk"><input type="checkbox" data-k="c11"><span>เตรียมชุดว่ายน้ำ แขนลอย ห่วงยางเด็ก + เสื้อกันหนาวกลางคืน</span></label>
+      <label class="chk"><input type="checkbox" data-k="c1"><span>ยืนยัน <b>Madee 4 ธ.ค.</b> + ขอ <b>early check-in 12:00</b></span></label>
+      <label class="chk"><input type="checkbox" data-k="c2"><span>แจ้ง Maryland เรื่องวันเข้าพัก <b>5 ธ.ค.</b> (ใบจองระบุ 4 ธ.ค.) + ยืนยัน 15:00</span></label>
+      <label class="chk"><input type="checkbox" data-k="c3"><span>โทรจองโต๊ะมื้อเที่ยงวันที่ 1 (ครัวริมภู) — สั่งล่วงหน้าจะได้ไม่เสียเวลา</span></label>
+      <label class="chk"><input type="checkbox" data-k="c4"><span>โทรจองโต๊ะมื้อเที่ยงวันที่ 2 (ครัวน่านน้ำ / กินข้าวบ้านเฮ้าส์)</span></label>
+      <label class="chk"><input type="checkbox" data-k="c5"><span>เตรียม <b>กระเป๋าเย็น/ถุงเก็บความเย็น</b> สำหรับของกินจากปากช่อง</span></label>
+      <label class="chk"><input type="checkbox" data-k="c6"><span>เช็กว่าที่ Maryland มีกระทะ/เตา/น้ำมัน — ถ้าไม่ครบ ซื้อน้ำมันพืชติดไป</span></label>
+      <label class="chk"><input type="checkbox" data-k="c7"><span>แจ้ง Maryland ว่ามีเด็ก 1 คน (2 ขวบ) — ขอเตียง/ที่นอนเสริมถ้าจำเป็น</span></label>
+      <label class="chk"><input type="checkbox" data-k="c8"><span>ถามเรื่องสัตว์เลี้ยง + ค่าเพิ่มต่อคืน (ทั้ง 2 ที่)</span></label>
+      <label class="chk"><input type="checkbox" data-k="c9"><span>ยืนยันที่จอดรถ 2 คันทั้ง 2 ที่</span></label>
+      <label class="chk"><input type="checkbox" data-k="c10"><span>เช็กสภาพอากาศ + เตรียมเสื้อกันหนาวสำหรับกลางคืน</span></label>
+      <label class="chk"><input type="checkbox" data-k="c11"><span>เตรียมชุดว่ายน้ำ แขนลอย ห่วงยางเด็ก + ของเล่นเด็ก</span></label>
       <label class="chk"><input type="checkbox" data-k="c12"><span>ถ่ายรูปบ้าน/สระ/ทรัพย์สิน <b>ตอนเช็คอินและตอนเช็คเอาท์</b> ทั้ง 2 ที่</span></label>
     </div>
 
@@ -594,9 +725,9 @@ footer a{color:#a5b4fc}
 </div><!-- /wrap -->
 <footer>
   <div class="wrap">
-    <div><b>ทริปเขาใหญ่ 3–5 ธันวาคม 2569 · 2 คืน 2 ที่พัก (Madee Pakchong + Annapolis Pool Villa / Maryland Khaoyai)</b></div>
+    <div><b>ทริปเขาใหญ่ 4–6 ธันวาคม 2569 · 2 คืน 2 ที่พัก (Madee Pakchong + Annapolis Pool Villa / Maryland Khaoyai)</b></div>
     <div>6 ผู้ใหญ่ + เด็ก 1 · รถส่วนตัว 2 คัน</div>
-    <div class="no-print"><a href="index.html">หน้าแรก</a> · <a href="food-madee.html">🍽️ ร้านอาหารใกล้วันแรก</a> · <a href="archive.html">📦 คลังแผนเก่า</a></div>
+    <div class="no-print"><a href="index.html">หน้าแรก</a> · <a href="food-madee.html">🍽️ ร้านอาหาร &amp; ของกิน</a> · <a href="archive.html">📦 คลังแผนเก่า</a></div>
   </div>
 </footer>
 
@@ -621,7 +752,7 @@ footer a{color:#a5b4fc}
     if(id && document.getElementById('panel-' + id)) show(id, false);
   });
 
-  var KEY = 'khaoyaiPlan2026_v2';
+  var KEY = 'khaoyaiPlan2026_v3';
   var boxes = Array.prototype.slice.call(document.querySelectorAll('#checklist input'));
   var state = {};
   try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ state = {}; }
