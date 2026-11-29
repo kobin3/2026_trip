@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ร้านอาหารใกล้วันแรก · Madee Pakchong (3 ธ.ค. 2569)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#f7f6f3;--card:#fff;--ink:#1f2937;--muted:#6b7280;
+  --accent:#b45309;--accent-deep:#92400e;--accent-soft:#fff7ed;--line:#e7e5e4;
+  --green:#15803d;--green-soft:#f0fdf4;--shadow:0 6px 22px rgba(28,25,23,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:"Noto Sans Thai","Sarabun","Leelawadee UI","Segoe UI",system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-deep);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+
+.hero{background:linear-gradient(135deg,#7c2d12 0%,#b45309 45%,#d97706 100%);color:#fff;padding:34px 20px 30px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;bottom:-100px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.09)}
+.hero-inner{max-width:1040px;margin:0 auto;position:relative;z-index:1}
+.date-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);padding:5px 14px;border-radius:999px;font-size:13px;margin-bottom:12px;font-weight:600}
+.hero h1{margin:0 0 8px;font-size:clamp(23px,4vw,33px);line-height:1.28}
+.hero p{margin:0;max-width:800px;opacity:.95;font-size:14.5px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero .meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:5px 12px;border-radius:999px;font-size:13px}
+
+.tabs{position:sticky;top:0;z-index:60;background:rgba(247,246,243,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabs .inner{max-width:1040px;margin:0 auto;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.tabs .inner::-webkit-scrollbar{display:none}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-size:13.5px;cursor:pointer;white-space:nowrap;font-family:inherit;color:var(--ink);flex:0 0 auto;transition:.15s}
+.tab:hover{border-color:var(--accent)}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+
+.panel{display:none;padding-bottom:16px}
+.panel.active{display:block}
+
+section{margin:26px 0}
+h2{font-size:clamp(20px,2.6vw,24px);margin:0 0 6px}
+h3{font-size:17px;margin:20px 0 8px}
+.lead{color:var(--muted);margin:0 0 14px;font-size:14.5px}
+
+/* restaurant card */
+.rest{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:300px minmax(0,1fr);margin:16px 0}
+.rest .img{position:relative;background:#e7e5e4;min-height:220px;overflow:hidden}
+.rest .img img{width:100%;height:100%;object-fit:cover;display:block}
+.rest .rank{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.95);color:var(--accent-deep);font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px}
+.rest .body{padding:16px 20px}
+.rest h3{margin:0 0 3px;font-size:18.5px}
+.rest .sub{font-size:13px;color:var(--muted);line-height:1.6}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 2px}
+.tag{font-size:11.5px;padding:2px 9px;border-radius:999px;background:#f5f5f4;color:#57534e}
+.tag.ok{background:var(--green-soft);color:var(--green)}
+.tag.warn{background:#fef3c7;color:#92400e}
+.tag.p{border:1px solid #fed7aa;background:#fff;color:var(--accent-deep);font-weight:700}
+
+.menu{margin:11px 0 0;padding:0;list-style:none;font-size:13.4px}
+.menu li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.menu li:last-child{border-bottom:0}
+.menu li b{font-weight:600}
+.menu li i{font-style:normal;color:var(--muted);font-size:12.4px}
+.menu li span{white-space:nowrap;font-weight:700;color:var(--accent-deep);font-size:13px}
+.menu-head{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.03em;margin-top:12px;padding-bottom:3px;border-bottom:1px solid var(--line)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:7px 13px;font-size:13px;font-weight:600;white-space:nowrap;transition:.15s}
+.btn:hover{border-color:var(--accent);color:var(--accent-deep);text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-deep);color:#fff}
+
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:11px 15px;font-size:13.5px;margin:14px 0;line-height:1.65}
+.note b{color:#92400e}
+.tip{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:11px 15px;font-size:13.5px;margin:14px 0}
+.tip b{color:var(--accent-deep)}
+.good{background:var(--green-soft);border:1px solid #bbf7d0;border-radius:12px;padding:11px 15px;font-size:13.5px;margin:14px 0}
+.good b{color:var(--green)}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#fafaf9;font-size:12.5px;color:var(--muted);font-weight:600}
+td.num{text-align:right;white-space:nowrap;font-weight:600}
+tr.total td{background:var(--accent-soft);font-weight:700;color:var(--accent-deep)}
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+.table-scroll table{min-width:520px}
+
+.mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}
+.mini{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.mini h4{margin:0 0 4px;font-size:15px;color:var(--accent-deep)}
+.mini .l{font-size:12.4px;color:var(--muted)}
+.mini p{margin:6px 0 0;font-size:13.2px}
+.mini a{font-size:12.5px;font-weight:700}
+
+.photo-note{font-size:11.8px;color:var(--muted);margin-top:14px;line-height:1.6}
+footer{background:#1c1917;color:#d6d3d1;padding:24px 20px;margin-top:32px;font-size:13px}
+footer .wrap{display:grid;gap:5px}
+footer a{color:#fcd34d}
+
+@media(max-width:760px){
+  .rest{grid-template-columns:1fr}
+  .rest .img{min-height:0;aspect-ratio:4/3}
+}
+@media print{
+  .tabs,.no-print{display:none!important}
+  .panel{display:block!important}
+  body{background:#fff}
+  .rest{break-inside:avoid;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="date-badge">🍽️ วันที่ 1 · พฤหัสบดี 3 ธ.ค. 2569</div>
+    <h1>ร้านอาหารใกล้วันแรก · Madee Pakchong</h1>
+    <p>ถึงที่พักราว <b>13:00</b> — แวะกิน<b>มื้อเที่ยง</b>ก่อนเข้าที่พัก แล้วกลับมากิน<b>มื้อเย็น</b>ใกล้ ๆ หลังจากเล่นกิจกรรมเสร็จ · คัดร้านในโซน ต.คลองม่วง และปากช่อง</p>
+    <div class="meta">
+      <span>👨‍👩‍👧 7 ที่นั่ง (6 ผู้ใหญ่ + เด็ก 1)</span>
+      <span>🕐 เที่ยง 11:00–12:30</span>
+      <span>🌙 เย็น 18:00–20:00</span>
+      <span>🚗 มีที่จอด 2 คัน</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs no-print">
+  <div class="inner">
+    <button class="tab active" data-tab="lunch">🍚 มื้อเที่ยง</button>
+    <button class="tab" data-tab="dinner">🔥 มื้อเย็น</button>
+    <button class="tab" data-tab="cafe">☕ เช้า &amp; คาเฟ่</button>
+    <button class="tab" data-tab="budget">💰 งบอาหาร</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<div class="note">
+  <b>ℹ️ เรื่องราคา:</b> ราคาต่อหัวเป็นข้อมูลจากรีวิว/หน้าร้าน (ช่วง พ.ย. 2569) ส่วน “ราคาประมาณ/จาน” เป็นการประเมินจากระดับราคาร้านแถวปากช่อง — <b>ยังไม่ยืนยันกับร้าน</b> ควรโทรถามหรือดูเมนูหน้าร้านก่อนสั่ง โดยเฉพาะช่วงวันหยุดยาว 5 ธ.ค.
+</div>
+
+<!-- ============ มื้อเที่ยง ============ -->
+<div class="panel" id="panel-lunch">
+  <section>
+    <h2>🍚 มื้อเที่ยง · กินก่อนเช็คอิน 13:00</h2>
+    <p class="lead">ออกจากกรุงเทพฯ 06:30 · เจอกันที่จุดนัดพบ 09:00 · ถึงปากช่องราว 11:00–11:30 → กินเที่ยง → เข้า Madee 13:00</p>
+
+    <div class="rest">
+      <div class="img">
+        <img src="images/food/som-tam.jpg" alt="ตำโคราช ไก่ย่าง ข้าวเหนียว" loading="lazy">
+        <span class="rank">ใกล้ที่สุด · ตำบลเดียวกัน</span>
+      </div>
+      <div class="body">
+        <h3>ครัวริมภู (Khrua Rim Phu)</h3>
+        <div class="sub">📍 367/2 ม.5 ต.คลองม่วง อ.ปากช่อง จ.นครราชสีมา — อยู่ตำบลเดียวกับ Madee<br>☎️ 080-736-6439 · 081-017-2936</div>
+        <div class="tags">
+          <span class="tag p">~101–250 ฿/หัว</span>
+          <span class="tag ok">👨‍👩‍👧 เหมาะครอบครัว</span>
+          <span class="tag ok">🅿️ ที่จอดพอประมาณ</span>
+          <span class="tag">อีสาน–ไทย</span>
+        </div>
+        <div class="menu-head"><span>เมนูแนะนำ</span><span>ราคาประมาณ/จาน</span></div>
+        <ul class="menu">
+          <li><b>ตำโคราช <i>· ปลาร้าหอม</i></b><span>70–90 ฿</span></li>
+          <li><b>ไก่ย่าง <i>· ครึ่งตัว</i></b><span>150–200 ฿</span></li>
+          <li><b>ต้มแซ่บกระดูกอ่อน</b><span>120–160 ฿</span></li>
+          <li><b>ข้าวเหนียว <i>· 2 กระติ๊บ</i></b><span>40 ฿</span></li>
+          <li><b>น้ำเปล่า/น้ำอัดลม</b><span>20–35 ฿</span></li>
+        </ul>
+        <div class="btns">
+          <a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=ครัวริมภู+ปากช่อง" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a>
+          <a class="btn" href="tel:0807366439">📞 โทรจองโต๊ะ</a>
+          <a class="btn" href="https://www.wongnai.com/restaurants/2120768xf-%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%A7%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B8%A0%E0%B8%B9" target="_blank" rel="noopener">⭐ รีวิว Wongnai</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="rest">
+      <div class="img">
+        <img src="images/food/mee-korat.jpg" alt="ผัดหมี่โคราช" loading="lazy">
+        <span class="rank">จอดง่าย · เปิดเที่ยง</span>
+      </div>
+      <div class="body">
+        <h3>ส้มตำหมื่นล้าน (Pakchong)</h3>
+        <div class="sub">📍 ใกล้แยกถนนธนะรัตน์ กม.0 ทางขึ้นเขาใหญ่ · 🕘 เปิด 09:00–21:00 ทุกวัน</div>
+        <div class="tags">
+          <span class="tag p">~101–250 ฿/หัว</span>
+          <span class="tag ok">❄️ มีห้องแอร์</span>
+          <span class="tag ok">🅿️ ที่จอดสะดวก</span>
+          <span class="tag warn">คนเยอะช่วงวันหยุด</span>
+        </div>
+        <div class="menu-head"><span>เมนูแนะนำ</span><span>ราคาประมาณ/จาน</span></div>
+        <ul class="menu">
+          <li><b>ผัดหมี่โคราช <i>· เมนูเด็ดของร้าน</i></b><span>70–90 ฿</span></li>
+          <li><b>ส้มตำไทย / ตำลาว</b><span>60–80 ฿</span></li>
+          <li><b>ไก่ย่างหนังกรอบ</b><span>150–220 ฿</span></li>
+          <li><b>ยำมะเขือเผา</b><span>90–120 ฿</span></li>
+          <li><b>ข้าวเหนียว</b><span>20 ฿</span></li>
+        </ul>
+        <div class="btns">
+          <a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=ส้มตำหมื่นล้าน+ปากช่อง" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a>
+          <a class="btn" href="https://www.wongnai.com/restaurants/88410Ig-%E0%B8%AA%E0%B9%89%E0%B8%A1%E0%B8%95%E0%B8%B3%E0%B8%AB%E0%B8%A1%E0%B8%B7%E0%B9%88%E0%B8%99%E0%B8%A5%E0%B9%89%E0%B8%B2%E0%B8%99" target="_blank" rel="noopener">⭐ รีวิว Wongnai</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="rest">
+      <div class="img">
+        <img src="images/food/pla-kapong.jpg" alt="ปลากะพงทอดน้ำปลา" loading="lazy">
+        <span class="rank">ร้านดัง · ริมน้ำ</span>
+      </div>
+      <div class="body">
+        <h3>ครัวน่านน้ำ (Khrua Nan Nam)</h3>
+        <div class="sub">📍 ต.หนองสาหร่าย อ.ปากช่อง · ริมลำตะคอง · เปิดตั้งแต่ปี 2532<br>🍽️ มีทั้งห้องแอร์และโซนริมน้ำ · ดนตรีสดศุกร์–เสาร์</div>
+        <div class="tags">
+          <span class="tag p">~101–250 ฿/หัว</span>
+          <span class="tag ok">👴 ผู้สูงอายุชอบ</span>
+          <span class="tag ok">🌳 บรรยากาศร่มรื่น</span>
+          <span class="tag">ไทย–จีน–อีสาน</span>
+        </div>
+        <div class="menu-head"><span>เมนูแนะนำ</span><span>ราคาประมาณ/จาน</span></div>
+        <ul class="menu">
+          <li><b>ปลากะพงทอดน้ำปลา <i>· ตัวกลาง</i></b><span>350–450 ฿</span></li>
+          <li><b>ทอดมันปลากราย</b><span>120–150 ฿</span></li>
+          <li><b>แกงส้มชะอมไข่กุ้ง</b><span>150–190 ฿</span></li>
+          <li><b>หลนปลาอินทรี</b><span>110–140 ฿</span></li>
+          <li><b>ผัดผักสี่สหาย</b><span>90–120 ฿</span></li>
+        </ul>
+        <div class="btns">
+          <a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=ครัวน่านน้ำ+ปากช่อง" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a>
+          <a class="btn" href="https://www.wongnai.com/reviews/955e5aad14ba41bfb19b409326150a4e" target="_blank" rel="noopener">⭐ รีวิว Wongnai</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="rest">
+      <div class="img">
+        <img src="images/food/cafe-brunch.jpg" alt="คาเฟ่บิสโทร วิวเขา" loading="lazy">
+        <span class="rank">นั่งเล่น · วิวสวน</span>
+      </div>
+      <div class="body">
+        <h3>Mota Cafe and Bistro</h3>
+        <div class="sub">📍 ต.คลองม่วง อ.ปากช่อง — โซนเดียวกับที่พัก · มีห้องแอร์ + สวนให้เด็กเดินเล่น · วิวเขา</div>
+        <div class="tags">
+          <span class="tag p">~200 ฿/หัว</span>
+          <span class="tag ok">🌄 วิวเขา</span>
+          <span class="tag ok">🧒 มีสวนให้เด็กวิ่ง</span>
+          <span class="tag">คาเฟ่ + อาหารจานหลัก</span>
+        </div>
+        <div class="menu-head"><span>เมนูแนะนำ</span><span>ราคาประมาณ/จาน</span></div>
+        <ul class="menu">
+          <li><b>อาหารจานหลัก <i>· จานใหญ่</i></b><span>150–250 ฿</span></li>
+          <li><b>กาแฟร้อน <i>· แก้วใหญ่</i></b><span>80–110 ฿</span></li>
+          <li><b>เครื่องดื่มเย็น/โซดา</b><span>70–95 ฿</span></li>
+          <li><b>เค้ก/ของหวาน</b><span>80–120 ฿</span></li>
+        </ul>
+        <div class="btns">
+          <a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Mota+Cafe+and+Bistro+ปากช่อง" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <b>เลือกไหนดี:</b> อยาก<b>ใกล้ที่พักที่สุด</b> และกินเสร็จเข้า Madee ได้เลย → <b>ครัวริมภู</b> · อยากได้<b>อาหารไทยจานใหญ่ ผู้สูงอายุถูกปาก</b> → <b>ครัวน่านน้ำ</b> · อยาก<b>ประหยัดและเร็ว</b> (มีเด็กงอแง) → <b>ส้มตำหมื่นล้าน</b> · อยาก<b>นั่งชิลก่อนเช็คอิน</b> → <b>Mota</b>
+    </div>
+  </section>
+</div>
+
+<!-- ============ มื้อเย็น ============ -->
+<div class="panel" id="panel-dinner">
+  <section>
+    <h2>🔥 มื้อเย็น · หลังเล่นกิจกรรมเสร็จ</h2>
+    <p class="lead">เลิกเล่นกิจกรรมราว 17:30–18:00 · กินเย็น 18:30 · กลับที่พักแช่สระต่อได้</p>
+
+    <div class="rest">
+      <div class="img">
+        <img src="images/food/moo-kata.jpg" alt="หมูกระทะ" loading="lazy">
+        <span class="rank">สนุกทั้งโต๊ะ</span>
+      </div>
+      <div class="body">
+        <h3>ประเสริฐชัยหมูกระทะ ปากช่อง</h3>
+        <div class="sub">📍 อ.ปากช่อง จ.นครราชสีมา · 🕛 เปิด 12:00–22:00 ทุกวัน · ที่จอดกว้าง</div>
+        <div class="tags">
+          <span class="tag p">ชุด 250–500 ฿</span>
+          <span class="tag ok">👨‍👩‍👧 กินร่วมกันได้ทั้งครอบครัว</span>
+          <span class="tag warn">มีโปร 1 แถม 1 (แล้วแต่ช่วง)</span>
+        </div>
+        <div class="menu-head"><span>ราคาจริงจากร้าน</span><span>ราคา/ชุด</span></div>
+        <ul class="menu">
+          <li><b>ชุดเล็ก</b><span>250 ฿</span></li>
+          <li><b>ชุดกลาง</b><span>320 ฿</span></li>
+          <li><b>ชุดใหญ่</b><span>400 ฿</span></li>
+          <li><b>ชุดจัมโบ้</b><span>500 ฿</span></li>
+          <li><b>ชั่งกิโล</b><span>289 ฿/กก.</span></li>
+          <li><b>กับข้าวเพิ่ม <i>· ปีกไก่ทอด/ข้าวผัดกากเจียว/ยำแมงกะพรุน</i></b><span>60–120 ฿</span></li>
+        </ul>
+        <div class="btns">
+          <a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=ประเสริฐชัยหมูกระทะ+ปากช่อง" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a>
+          <a class="btn" href="https://www.wongnai.com/restaurants/3349988vd-%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%AA%E0%B8%A3%E0%B8%B4%E0%B8%90%E0%B8%8A%E0%B8%B1%E0%B8%A2%E0%B8%AB%E0%B8%A1%E0%B8%B9%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%97%E0%B8%B0-%E0%B8%9B%E0%B8%B2%E0%B8%81%E0%B8%8A%E0%B9%88%E0%B8%AD%E0%B8%87" target="_blank" rel="noopener">⭐ รีวิว Wongnai</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="rest">
+      <div class="img">
+        <img src="images/food/thai-spread.jpg" alt="อาหารไทยจานใหญ่" loading="lazy">
+        <span class="rank">จานใหญ่ · ราคาคุ้ม</span>
+      </div>
+      <div class="body">
+        <h3>กินข้าวบ้านเฮ้าส์</h3>
+        <div class="sub">📍 อ.ปากช่อง · อาหารไทยรสจัดจ้าน จานใหญ่ ที่จอดรถกว้าง<br>⭐ คะแนนรีวิว 4.5 · ชาวปากช่องแนะนำ</div>
+        <div class="tags">
+          <span class="tag p">~251–500 ฿/หัว</span>
+          <span class="tag ok">🍚 จานใหญ่แบ่งกันได้</span>
+          <span class="tag ok">🅿️ จอดง่าย</span>
+          <span class="tag">ไทย–อีสาน</span>
+        </div>
+        <div class="menu-head"><span>เมนูเด็ด</span><span>ราคาประมาณ/จาน</span></div>
+        <ul class="menu">
+          <li><b>แกงคั่วหอยขม</b><span>150–190 ฿</span></li>
+          <li><b>ห่อหมกทะเล</b><span>140–180 ฿</span></li>
+          <li><b>ผัดฉ่าปลาคัง</b><span>160–220 ฿</span></li>
+          <li><b>ขาหมูเยอรมัน</b><span>250–350 ฿</span></li>
+          <li><b>ตำตุดแตก</b><span>90–120 ฿</span></li>
+        </ul>
+        <div class="btns">
+          <a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=กินข้าวบ้านเฮ้าส์+ปากช่อง" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a>
+          <a class="btn" href="https://www.wongnai.com/reviews/ff3fb0e51ac84ad8983d40eb91d9bf43" target="_blank" rel="noopener">⭐ รีวิว Wongnai</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="rest">
+      <div class="img">
+        <img src="images/food/neua-khokhun.jpg" alt="เนื้อโคขุนย่าง" loading="lazy">
+        <span class="rank">สายเนื้อ</span>
+      </div>
+      <div class="body">
+        <h3>ร้านโคขุน</h3>
+        <div class="sub">📍 12/10 ถ.ปากช่อง–ซับสนุ่น ต.ปากช่อง · 🕚 เปิด 11:00–21:00 ทุกวัน</div>
+        <div class="tags">
+          <span class="tag p">~250–400 ฿/หัว</span>
+          <span class="tag">เนื้อโคขุนโพนยางคำ</span>
+          <span class="tag ok">🥩 สายปิ้งย่าง</span>
+        </div>
+        <div class="menu-head"><span>เมนูเด็ด</span><span>ราคาประมาณ/จาน</span></div>
+        <ul class="menu">
+          <li><b>โคขุนย่างจิ้มแจ่ว</b><span>220–320 ฿</span></li>
+          <li><b>จิ้มจุ่มเนื้อโคขุน</b><span>280–380 ฿</span></li>
+          <li><b>ต้มแซ่บกระดูกแก้ว</b><span>120–160 ฿</span></li>
+          <li><b>ปลากะพงทอดน้ำปลา</b><span>350–450 ฿</span></li>
+          <li><b>ส้มตำ</b><span>60–90 ฿</span></li>
+        </ul>
+        <div class="btns">
+          <a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=ร้านโคขุน+ปากช่อง" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="rest">
+      <div class="img">
+        <img src="images/food/som-tam.jpg" alt="อาหารอีสาน" loading="lazy">
+        <span class="rank">ตัวเลือกเดิม · เปิดเย็น</span>
+      </div>
+      <div class="body">
+        <h3>ครัวริมภู / ครัวน่านน้ำ <small style="font-weight:400;color:#6b7280">(มื้อเย็น)</small></h3>
+        <div class="sub">สองร้านจากมื้อเที่ยงที่เปิดถึงเย็น — ถ้าถูกใจร้านไหนตอนเที่ยง สั่งมื้อเย็นต่อได้เลย ไม่ต้องขับใหม่</div>
+        <div class="tags">
+          <span class="tag ok">♻️ ไม่ต้องเลือกใหม่</span>
+          <span class="tag">ครัวริมภู เปิดถึงเย็น</span>
+          <span class="tag">ครัวน่านน้ำ มีดนตรีสด ศ.–ส.</span>
+        </div>
+        <div class="btns">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=ครัวริมภู+ปากช่อง" target="_blank" rel="noopener">🗺️ ครัวริมภู</a>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=ครัวน่านน้ำ+ปากช่อง" target="_blank" rel="noopener">🗺️ ครัวน่านน้ำ</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="good">
+      <b>✅ ทางเลือกที่ประหยัดและสบายที่สุด:</b> ซื้อของปิ้งย่าง/หมูกระทะจาก<b>ตลาดปากช่อง</b>ตอนขากลับจากกิจกรรม แล้วย่างที่ครัวของ Madee — ประหยัดกว่ากินร้านราว 30–40% และเด็กเล่นน้ำต่อได้ระหว่างรอ
+    </div>
+  </section>
+</div>
+
+<!-- ============ เช้า & คาเฟ่ ============ -->
+<div class="panel" id="panel-cafe">
+  <section>
+    <h2>☕ มื้อเช้าระหว่างทาง &amp; คาเฟ่</h2>
+    <p class="lead">ถ้าออกจากกรุงเทพฯ เช้ามาก (ก่อน 06:00) หรืออยากแวะกาแฟก่อนเข้าเขาใหญ่</p>
+
+    <div class="mini-grid">
+      <div class="mini">
+        <h4>Hao Khaoyai</h4>
+        <div class="l">🕢 07:30–17:00 ทุกวัน · ~101–250 ฿/หัว</div>
+        <p>คาเฟ่บ้านไม้ 2 ชั้น สไตล์จีน · ไข่กระทะ ข้าวต้ม ก๋วยจั๊บญวน <b>ขนมปังปิ้งสังขยาใบเตย</b> ขนมครกหน้าหมูสับ · กาแฟเฮา</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Hao+Khaoyai+ปากช่อง" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a>
+      </div>
+
+      <div class="mini">
+        <h4>Coffee Terrace</h4>
+        <div class="l">🕡 06:30–15:00 ทุกวัน · ☎️ 089-003-7840</div>
+        <p>คาเฟ่เปิดเช้าตรู่ บรรยากาศป่าเขา · ออมเล็ต ไข่กระทะ ข้าวต้มหมู ขนมปังปิ้ง ไข่ลวก · มีเค้กและกาแฟ</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Coffee+Terrace+ปากช่อง" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a>
+      </div>
+
+      <div class="mini">
+        <h4>Blackhouse Khaoyai</h4>
+        <div class="l">🕗 08:00–18:00 (จ.–ส.) · ☎️ 063-616-5556</div>
+        <p>คาเฟ่ในโซน ต.คลองม่วง ใกล้ที่พัก เหมาะแวะกาแฟก่อนเช็คอินหรือหลังมื้อเที่ยง</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Blackhouse+Khaoyai+ปากช่อง" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a>
+      </div>
+    </div>
+
+    <div class="rest" style="margin-top:6px">
+      <div class="img">
+        <img src="images/food/kai-kratha.jpg" alt="ไข่กระทะ ขนมปังปิ้ง กาแฟ" loading="lazy">
+        <span class="rank">เมนูเช้ายอดนิยม</span>
+      </div>
+      <div class="body">
+        <h3>ไข่กระทะ + ขนมปังปิ้ง — เมนูเช้าที่ควรลอง</h3>
+        <div class="sub">เมนูที่คาเฟ่แถวปากช่องขายกันเกือบทุกร้าน · ไข่กระทะใส่หมูสับ/ไส้กรอก มากับขนมปังปิ้งร้อน ๆ</div>
+        <div class="menu-head"><span>เมนู</span><span>ราคาประมาณ</span></div>
+        <ul class="menu">
+          <li><b>ไข่กระทะ</b><span>60–90 ฿</span></li>
+          <li><b>ขนมปังปิ้งสังขยา / เนยน้ำตาล</b><span>35–55 ฿</span></li>
+          <li><b>ข้าวต้มหมู</b><span>50–70 ฿</span></li>
+          <li><b>กาแฟร้อน/เย็น</b><span>55–95 ฿</span></li>
+          <li><b>ชาไทย / โกโก้</b><span>50–80 ฿</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ งบอาหาร ============ -->
+<div class="panel" id="panel-budget">
+  <section>
+    <h2>💰 ประเมินงบอาหารวันแรก (7 ที่)</h2>
+    <p class="lead">6 ผู้ใหญ่ + เด็ก 1 · ตัวเลขเป็นช่วงประมาณ เพื่อเทียบตัวเลือกก่อนตัดสินใจ</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>ตัวเลือก</th><th>มื้อ</th><th style="text-align:right">รวม 7 ที่ (บาท)</th></tr></thead>
+        <tbody>
+          <tr><td>ส้มตำหมื่นล้าน</td><td>เที่ยง</td><td class="num">900–1,300</td></tr>
+          <tr><td>ครัวริมภู</td><td>เที่ยง</td><td class="num">1,000–1,400</td></tr>
+          <tr><td>ครัวน่านน้ำ</td><td>เที่ยง</td><td class="num">1,400–1,900</td></tr>
+          <tr><td>Mota Cafe and Bistro</td><td>เที่ยง/บ่าย</td><td class="num">1,300–1,700</td></tr>
+          <tr><td>ประเสริฐชัยหมูกระทะ <i>(ชุดกลาง 2 ชุด + กับข้าว)</i></td><td>เย็น</td><td class="num">900–1,300</td></tr>
+          <tr><td>กินข้าวบ้านเฮ้าส์</td><td>เย็น</td><td class="num">1,600–2,300</td></tr>
+          <tr><td>ร้านโคขุน</td><td>เย็น</td><td class="num">1,700–2,500</td></tr>
+          <tr><td>ซื้อของย่างที่ตลาดปากช่อง <i>(ทำเองที่Madee)</i></td><td>เย็น</td><td class="num">700–1,000</td></tr>
+          <tr class="total"><td colspan="2">เที่ยง + เย็น (แบบกลาง ๆ)</td><td class="num">~2,200–2,900</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note" style="margin-top:14px">
+      <b>อย่าลืม:</b> วันหยุดยาว 5 ธ.ค. ร้านดังจะแน่นและบางร้านคิดราคาเทศกาล · โทรจองโต๊ะล่วงหน้า 1–2 วัน · เตรียมของว่าง/นมให้เด็กติดรถไว้ เพราะช่วงรออาหารเด็กอาจงอแง
+    </div>
+
+    <div class="tip">
+      <b>แผนสำรอง:</b> ถ้ารถติดจนถึงช้ากว่า 13:00 ให้เปลี่ยนเป็น <b>Mota</b> หรือ <b>Blackhouse</b> (โซนคลองม่วง ใกล้ที่พักที่สุด) แล้วเข้าเช็คอินก่อน ค่อยออกมากินข้าวเย็น — จะได้ไม่เสียเวลากิจกรรม
+    </div>
+  </section>
+</div>
+
+<p class="photo-note">
+  📷 ภาพอาหารทั้งหมดเป็น<b>ภาพประกอบ</b>ที่สร้างขึ้นเพื่อให้เห็นลักษณะเมนู ไม่ใช่ภาพถ่ายจากร้านจริง — ดูรูปจริงได้จากลิงก์รีวิว/Google Maps ของแต่ละร้าน
+</p>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><b>ร้านอาหารใกล้วันแรก · ทริปเขาใหญ่ 3–5 ธ.ค. 2569</b></div>
+    <div>ข้อมูลร้าน เวลาเปิด–ปิด และช่วงราคาต่อหัวจากรีวิว/หน้าร้าน (พ.ย. 2569) · ราคาต่อจานเป็นการประเมิน</div>
+    <div class="no-print"><a href="plan.html">🗓️ กลับไปแผน 3 วัน</a> · <a href="index.html">🏠 หน้าแรก</a> · <a href="archive.html">📦 คลังแผนเก่า</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  function show(id){
+    tabs.forEach(function(t){ t.classList.toggle('active', t.dataset.tab === id); });
+    panels.forEach(function(p){ p.classList.toggle('active', p.id === 'panel-' + id); });
+    try { history.replaceState(null, '', '#' + id); } catch(e){}
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ show(t.dataset.tab); }); });
+  var initial = (location.hash || '').replace('#', '');
+  if(initial && document.getElementById('panel-' + initial)){
+    tabs.forEach(function(t){ t.classList.toggle('active', t.dataset.tab === initial); });
+    panels.forEach(function(p){ p.classList.toggle('active', p.id === 'panel-' + initial); });
+  }
+  window.addEventListener('hashchange', function(){
+    var id = (location.hash || '').replace('#', '');
+    if(id && document.getElementById('panel-' + id)){
+      tabs.forEach(function(t){ t.classList.toggle('active', t.dataset.tab === id); });
+      panels.forEach(function(p){ p.classList.toggle('active', p.id === 'panel-' + id); });
+    }
+  });
+})();
+</script>
+</body>
+</html>

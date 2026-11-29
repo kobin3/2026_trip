@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ทริปเขาใหญ่ 3–5 ธ.ค. 2569 · แผนจริง (จองแล้ว)</title>
+<title>ทริปเขาใหญ่ 3–5 ธ.ค. 2569 · แผนจริง</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -11,7 +11,7 @@
 :root{
   --sand:#f6f5f9;--card:#fff;--ink:#1f2937;--muted:#6b7280;
   --accent:#4338ca;--accent-soft:#eef2ff;--line:#e5e7eb;--shadow:0 6px 24px rgba(15,23,42,.08);
-  --green:#15803d;--green-soft:#e8f5ec;--amber:#b45309;--amber-soft:#fffbeb;
+  --green:#15803d;--green-soft:#e8f5ec;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -28,7 +28,6 @@ a:hover{text-decoration:underline}
 .hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .hero .meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:5px 12px;border-radius:999px;font-size:13px}
 .date-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);padding:5px 14px;border-radius:999px;font-size:13px;margin-bottom:12px;font-weight:600}
-.confirmed{display:inline-flex;align-items:center;gap:6px;background:#dcfce7;color:#14532d;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:700;vertical-align:2px}
 
 .tabs{position:sticky;top:0;z-index:60;background:rgba(246,245,249,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .tabs .inner{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
@@ -52,11 +51,9 @@ th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;verti
 th{background:#f9fafb;font-size:12.5px;color:var(--muted);font-weight:600}
 td.num{text-align:right;white-space:nowrap;font-weight:600}
 tr.total td{background:var(--accent-soft);font-weight:700;color:#3730a3;border-bottom:0}
-tr.due td{background:#fff7ed;font-weight:700;color:#9a3412}
 .table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
 .table-scroll table{min-width:560px}
 
-/* stays */
 .stays{display:grid;gap:18px;margin:16px 0}
 .stay{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:320px minmax(0,1fr)}
 .smedia{position:relative;background:#e8eeec;min-height:210px;overflow:hidden}
@@ -77,7 +74,6 @@ tr.due td{background:#fff7ed;font-weight:700;color:#9a3412}
 .sphoto{display:flex;gap:6px;margin-top:12px;overflow-x:auto}
 .sphoto img{width:86px;height:62px;object-fit:cover;border-radius:8px;display:block}
 
-/* timeline */
 .day{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;margin:16px 0;break-inside:avoid}
 .day-head{padding:11px 18px;background:linear-gradient(135deg,#166534,#0f766e);color:#fff;font-weight:700;font-size:14.5px}
 .tl{padding:6px 18px 12px}
@@ -91,7 +87,22 @@ tr.due td{background:#fff7ed;font-weight:700;color:#9a3412}
 .meal.l{background:#dbeafe;color:#1d4ed8}
 .meal.d{background:#ede9fe;color:#5b21b6}
 
-/* meals */
+/* activity poster + tables */
+.poster{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px;margin:16px 0}
+.poster a{display:block;max-width:760px;margin:0 auto}
+.poster img{width:100%;height:auto;display:block;border-radius:10px}
+.poster .cap{font-size:12.3px;color:var(--muted);margin-top:9px;text-align:center}
+.act-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.act-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.act-box h4{margin:0 0 8px;font-size:14.5px}
+.act-box.paid h4{color:#b45309}
+.act-box.free h4{color:#15803d}
+.act-box table{font-size:13.2px}
+.act-box th,.act-box td{padding:5px 6px}
+.act-box td.num{font-size:13px}
+.freelist{columns:2;column-gap:18px;margin:0;padding-left:18px;font-size:13.3px}
+.freelist li{margin:3px 0;break-inside:avoid}
+
 .meals{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}
 .mcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
 .mcard h4{margin:0 0 8px;font-size:14px;color:var(--accent)}
@@ -101,14 +112,13 @@ tr.due td{background:#fff7ed;font-weight:700;color:#9a3412}
 .mcard .row div{flex:1}
 .mcard a{font-size:11.5px;display:inline-block;margin-top:2px}
 
-/* places */
 .places{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0}
 .place{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
 .place b{font-size:14.5px}
 .place p{margin:0;font-size:12.8px;color:var(--muted);line-height:1.55;flex:1}
 .place a{font-size:12.5px;font-weight:700}
 
-.note{background:var(--amber-soft);border:1px solid #fde68a;border-radius:12px;padding:11px 15px;font-size:13.5px;margin:14px 0;line-height:1.65}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:11px 15px;font-size:13.5px;margin:14px 0;line-height:1.65}
 .note b{color:#92400e}
 .tip{background:#eef2ff;border:1px solid #c7d2fe;border-radius:12px;padding:11px 15px;font-size:13.5px;margin:14px 0}
 .tip b{color:#3730a3}
@@ -127,18 +137,6 @@ ul.tight li{margin:3px 0;font-size:14px}
 .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13px}
 .pill b{color:var(--accent)}
 
-/* money summary */
-.money{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
-.mbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
-.mbox .k{font-size:12.5px;color:var(--muted);font-weight:600}
-.mbox .v{font-size:26px;font-weight:700;line-height:1.25;margin-top:2px}
-.mbox .n{font-size:12.3px;color:var(--muted);margin-top:4px}
-.mbox.paid{border-color:#bbf7d0;background:#f0fdf4}
-.mbox.paid .v{color:var(--green)}
-.mbox.due{border-color:#fed7aa;background:#fff7ed}
-.mbox.due .v{color:#c2410c}
-.mbox.refund .v{color:#0f766e}
-
 .chk{display:flex;gap:10px;align-items:flex-start;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:8px 0;font-size:14px;cursor:pointer}
 .chk input{margin:4px 0 0;width:17px;height:17px;accent-color:#4338ca;flex:0 0 auto;cursor:pointer}
 .chk.done{background:#f0fdf4;border-color:#bbf7d0}
@@ -150,28 +148,34 @@ ul.tight li{margin:3px 0;font-size:14px}
 .btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn.primary:hover{background:#3730a3;color:#fff}
+.btn.food{background:#b45309;border-color:#b45309;color:#fff}
+.btn.food:hover{background:#92400e;color:#fff}
 
-.quote{background:#f8fafc;border-left:4px solid #94a3b8;border-radius:0 12px 12px 0;padding:12px 16px;font-size:13.6px;color:#334155;line-height:1.75;margin:12px 0}
-.quote b{color:#0f172a}
+/* food callout */
+.foodbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#fff7ed,#ffedd5);border:1px solid #fed7aa;border-radius:16px;padding:16px 20px;margin:16px 0}
+.foodbar .t{flex:1;min-width:240px}
+.foodbar .t b{font-size:15.5px;color:#92400e}
+.foodbar .t p{margin:3px 0 0;font-size:13.3px;color:#7c2d12}
 
 footer{background:#0f172a;color:#cbd5e1;padding:26px 20px;margin-top:36px;font-size:13px}
 footer .wrap{display:grid;gap:6px}
 footer a{color:#a5b4fc}
 
-@media(max-width:720px){
-  .grid2{grid-template-columns:1fr}
+@media(max-width:760px){
+  .grid2,.act-grid{grid-template-columns:1fr}
   .stay{grid-template-columns:1fr}
   .smedia{min-height:0;aspect-ratio:16/9}
   .tl-item{grid-template-columns:56px 1fr;gap:10px}
   .card{padding:14px 16px}
   .places{grid-template-columns:1fr}
+  .freelist{columns:1}
 }
 @media print{
   .tabs,.no-print{display:none!important}
   .panel{display:block!important}
   body{background:#fff}
   .hero{background:#166534!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .card,.day,.mini,.stay,.mbox{box-shadow:none;break-inside:avoid}
+  .card,.day,.mini,.stay{box-shadow:none;break-inside:avoid}
   a{color:inherit}
 }
 </style>
@@ -180,17 +184,17 @@ footer a{color:#a5b4fc}
 <header class="hero">
   <div class="hero-inner">
     <div class="date-badge">🗓️ 3–5 ธันวาคม 2569 · 2 คืน 2 ที่พัก</div>
-    <h1>ทริปเขาใหญ่ · แผนจริง <span class="confirmed">✅ จองแล้ว</span></h1>
-    <p>คืนแรก <b>Madee Pakchong (มาดี ปากช่อง)</b> ต.คลองม่วง · คืนที่สอง <b>Annapolis Pool Villa · Maryland Khaoyai</b> — แผน 3 วัน อาหารทุกมื้อ และสรุปการจอง/การชำระเงินครบในหน้าเดียว</p>
+    <h1>ทริปเขาใหญ่ · แผนจริง</h1>
+    <p>คืนแรก <b>Madee Pakchong (มาดี ปากช่อง)</b> ต.คลองม่วง — ถึงที่พักราว <b>13:00</b> กินข้าวเที่ยงก่อนเข้า · คืนที่สอง <b>Annapolis Pool Villa · Maryland Khaoyai</b></p>
     <div class="meta">
       <span>👨‍👩‍👧 6 ผู้ใหญ่ + เด็ก 1</span>
       <span>🚗 รถยนต์ส่วนตัว 2 คัน</span>
       <span>🏊 2 พูลวิลล่า</span>
-      <span>💳 ค้างชำระวันเช็คอิน 9,250 ฿</span>
+      <span>🎢 กิจกรรม 25+ อย่างที่ Madee</span>
     </div>
     <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap" class="no-print">
       <a class="btn primary" href="#plan" onclick="document.querySelector('.tab[data-tab=\'plan\']').click()">🗓️ ดูแผน 3 วัน</a>
-      <a class="btn" href="#booking" onclick="document.querySelector('.tab[data-tab=\'booking\']').click()">💳 การจอง &amp; ชำระเงิน</a>
+      <a class="btn" href="food-madee.html">🍽️ ร้านอาหารใกล้วันแรก</a>
       <button class="btn" onclick="window.print()">🖨️ พิมพ์ / PDF</button>
     </div>
   </div>
@@ -200,9 +204,9 @@ footer a{color:#a5b4fc}
   <div class="inner">
     <button class="tab active" data-tab="sum">📋 ภาพรวม</button>
     <button class="tab" data-tab="plan">🗓️ แผน 3 วัน</button>
+    <button class="tab" data-tab="act">🎢 กิจกรรม Madee</button>
     <button class="tab" data-tab="stay">🏠 ที่พัก 2 แห่ง</button>
-    <button class="tab" data-tab="booking">💳 การจอง &amp; ชำระเงิน</button>
-    <button class="tab" data-tab="budget">💰 งบ &amp; Checklist</button>
+    <button class="tab" data-tab="budget">✅ Checklist</button>
   </div>
 </nav>
 
@@ -220,43 +224,30 @@ footer a{color:#a5b4fc}
 
     <div class="table-scroll">
       <table>
-        <thead><tr><th>คืน</th><th>วันที่</th><th>ที่พัก</th><th>จุดเด่น</th><th style="text-align:right">ราคา/คืน</th></tr></thead>
+        <thead><tr><th>คืน</th><th>วันที่</th><th>ที่พัก</th><th>จุดเด่น</th></tr></thead>
         <tbody>
           <tr>
             <td><b>คืนที่ 1</b></td>
             <td>พฤ. 3 ธ.ค. 2569</td>
             <td><b>Madee Pakchong</b><br><small>ต.คลองม่วง ปากช่อง</small></td>
-            <td>สระสไลเดอร์ 4 เลน · ATV/โกคาร์ท/จักรยาน · Kid Club · จากุซซี่</td>
-            <td class="num">รอยืนยัน<br><small>โทร 061-393-5679</small></td>
+            <td>สระสไลเดอร์ 4 เลน · ATV/โกคาร์ท/จักรยาน · Kid Club · จากุซซี่ · ชาบู/หมูกระทะในรีสอร์ท</td>
           </tr>
           <tr>
             <td><b>คืนที่ 2</b></td>
             <td>ศ. 4 ธ.ค. 2569</td>
             <td><b>Annapolis Pool Villa</b><br><small>Maryland Khaoyai · ปากช่อง</small></td>
-            <td>พูลวิลล่าส่วนตัว · ครัวครบ · วิวภูเขา · 6 ท่าน + เด็ก 1</td>
-            <td class="num">10,500<br><small>จองแล้ว · มัดจำ 5,250</small></td>
+            <td>พูลวิลล่าส่วนตัว · ครัวครบ · วิวภูเขา · เช็คอิน 15:00 / เช็คเอาท์ 12:00</td>
           </tr>
-          <tr class="total"><td colspan="4">รวมค่าที่พักที่ยืนยันแล้ว (ยังไม่รวม Madee)</td><td class="num">10,500</td></tr>
         </tbody>
       </table>
     </div>
 
-    <div class="money">
-      <div class="mbox paid">
-        <div class="k">มัดจำ Maryland · จ่ายแล้ว</div>
-        <div class="v">5,250 ฿</div>
-        <div class="n">✅ ชำระเรียบร้อยแล้ว</div>
+    <div class="foodbar">
+      <div class="t">
+        <b>🍽️ มื้อเที่ยงวันแรก — กินก่อนเข้าที่พัก</b>
+        <p>ถึงปากช่องราว 11:00–11:30 · คัดร้านในโซน ต.คลองม่วง และปากช่อง พร้อมเมนูและราคา</p>
       </div>
-      <div class="mbox due">
-        <div class="k">ค้างชำระวันเช็คอิน 4 ธ.ค.</div>
-        <div class="v">9,250 ฿</div>
-        <div class="n">ค่าบ้านส่วนที่เหลือ 5,250 + ประกัน 4,000</div>
-      </div>
-      <div class="mbox refund">
-        <div class="k">ประกันความเสียหาย (ได้คืน)</div>
-        <div class="v">4,000 ฿</div>
-        <div class="n">คืนหลังเช็คเอาท์และแม่บ้านตรวจบ้าน</div>
-      </div>
+      <a class="btn food" href="food-madee.html">เปิดลิสต์ร้านอาหาร →</a>
     </div>
 
     <div class="grid2" style="margin-top:6px">
@@ -273,7 +264,6 @@ footer a{color:#a5b4fc}
         <ul class="tight">
           <li>ต้อง <b>แพ็ก/ขนกระเป๋า 2 รอบ</b> — ยุ่งกับของเด็ก</li>
           <li>วันที่ 4 เช็คเอาท์ Madee ช่วงสาย แล้วรอเช็คอิน Maryland 15:00</li>
-          <li>ต้องเตรียม <b>เงินสด/โอน 9,250</b> ไว้วันเช็คอิน</li>
           <li>วันที่ 5 ต้องเช็คเอาท์ก่อน <b>12:00</b> ตรงเวลา</li>
         </ul>
       </div>
@@ -281,13 +271,13 @@ footer a{color:#a5b4fc}
 
     <h3>🧭 ลำดับการเดินทาง</h3>
     <div class="days">
-      <span class="pill">3 ธ.ค. · กทม → <b>จุดนัดพบกลางทาง</b> → ปากช่อง → <b>Madee</b></span>
+      <span class="pill">3 ธ.ค. · กทม → <b>จุดนัดพบกลางทาง</b> → ข้าวเที่ยง → <b>Madee</b> (13:00)</span>
       <span class="pill">4 ธ.ค. · <b>Madee</b> → อุทยาน → <b>Annapolis (Maryland)</b></span>
       <span class="pill">5 ธ.ค. · <b>Annapolis</b> → ฟาร์ม → กทม</span>
     </div>
 
     <div class="tip">
-      <b>ทำไมจัดแบบนี้:</b> Madee อยู่โซน ต.คลองม่วง ฝั่งปากช่อง จึงเหมาะเป็นคืนแรกหลังขับรถมา — วันรุ่งขึ้นค่อยขับเข้าโซนอุทยาน/ถนนธนะรัชต์ แล้วเข้าพัก Maryland ซึ่งอยู่ใกล้แหล่งกินและทางกลับกรุงเทพฯ
+      <b>ทำไมจัดแบบนี้:</b> Madee อยู่โซน ต.คลองม่วง ฝั่งปากช่อง จึงเหมาะเป็นคืนแรกหลังขับรถมา — ถึงก่อนเที่ยง กินข้าวเที่ยงแถวนั้นแล้วเข้าเช็คอิน 13:00 จะได้มีเวลาเล่นกิจกรรมเต็มบ่าย · วันรุ่งขึ้นค่อยขับเข้าโซนอุทยาน/ถนนธนะรัชต์ แล้วเข้าพัก Maryland ซึ่งอยู่ใกล้แหล่งกินและทางกลับกรุงเทพฯ
     </div>
 
     <div class="card" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between">
@@ -304,7 +294,7 @@ footer a{color:#a5b4fc}
 <div class="panel" id="panel-plan">
   <section>
     <h2>🗓️ แผน 3 วัน 2 คืน + อาหารทุกมื้อ</h2>
-    <p class="lead">3 ธ.ค. (พฤหัส) → 5 ธ.ค. (เสาร์) · เช็คอิน Madee 3 ธ.ค. / ย้ายไป Maryland 4 ธ.ค. / กลับ 5 ธ.ค.</p>
+    <p class="lead">3 ธ.ค. (พฤหัส) → 5 ธ.ค. (เสาร์) · ถึง Madee ~13:00 / ย้ายไป Maryland 4 ธ.ค. / กลับ 5 ธ.ค.</p>
 
     <div class="days">
       <span class="pill">🚗 ไป-กลับ ~330 กม.</span>
@@ -314,18 +304,26 @@ footer a{color:#a5b4fc}
     </div>
 
     <div class="day">
-      <div class="day-head">วันที่ 1 · พฤหัสบดี 3 ธ.ค. — กรุงเทพฯ → จุดนัดพบ → Madee Pakchong</div>
+      <div class="day-head">วันที่ 1 · พฤหัสบดี 3 ธ.ค. — กรุงเทพฯ → จุดนัดพบ → ข้าวเที่ยง → Madee (13:00)</div>
       <div class="tl">
         <div class="tl-item"><div class="tl-time">06:30</div><div class="tl-body"><b>ออกเดินทางจากกรุงเทพฯ 2 คัน</b><p>มอเตอร์เวย์ → ถนนมิตรภาพ · แวะปั๊มทุก 1.5–2 ชม.</p></div></div>
-        <div class="tl-item"><div class="tl-time">09:00</div><div class="tl-body"><b>📍 รวมตัวที่จุดนัดพบกลางทาง</b><p>เจอกันทั้ง 2 คันตามลิงก์ · เข้าห้องน้ำ เติมน้ำมัน กาแฟให้ผู้ใหญ่ ขนมให้เด็ก<br><a href="https://maps.app.goo.gl/iVx249zLbiXHxwUaA?g_st=al" target="_blank" rel="noopener">🗺️ เปิดจุดนัดพบใน Google Maps</a></p></div></div>
-        <div class="tl-item"><div class="tl-time">10:30</div><div class="tl-body"><b>ตลาดปากช่อง — ซื้อของปิ้งย่างคืนนี้</b><p>หมู/ไก่/ผัก/น้ำแข็ง + ของกินเล่นติดรถ</p></div></div>
-        <div class="tl-item"><div class="tl-time">11:30</div><div class="tl-body"><span class="meal l">มื้อเที่ยง</span><b>ฟาร์มโชคชัย (Chokchai Farm)</b><p>สเต๊ก/ข้าวหน้าเนื้อ + ไอศกรีมนมสด · มีที่จอดกว้าง</p></div></div>
-        <div class="tl-item"><div class="tl-time">13:00</div><div class="tl-body"><b>เที่ยวฟาร์มโชคชัย</b><p>โชว์รีดนมวัว รถไฟรอบฟาร์ม — เด็ก 2 ขวบชอบ</p></div></div>
-        <div class="tl-item"><div class="tl-time">15:00</div><div class="tl-body"><b>เช็คอิน Madee Pakchong</b><p>สระสไลเดอร์ 4 เลน + สระเด็ก + Kid Club · <b>ยืนยันเวลาเช็คอินกับที่พักอีกครั้ง</b></p></div></div>
-        <div class="tl-item"><div class="tl-time">16:30</div><div class="tl-body"><b>กิจกรรมในรีสอร์ท</b><p>ATV / โกคาร์ท / จักรยาน / ยิงธนู — เลือกตามวัย</p></div></div>
-        <div class="tl-item"><div class="tl-time">18:30</div><div class="tl-body"><span class="meal d">มื้อเย็น</span><b>BBQ / หมูกระทะที่ Madee</b><p>ใช้ครัวของที่พัก หรือสั่งชุดหมูกระทะจากร้านในปากช่องมาส่ง</p></div></div>
+        <div class="tl-item"><div class="tl-time">09:00</div><div class="tl-body"><b>📍 รวมตัวที่จุดนัดพบกลางทาง</b><p>เจอกันทั้ง 2 คันตามลิงก์ · ห้องน้ำ เติมน้ำมัน กาแฟให้ผู้ใหญ่ ขนมให้เด็ก<br><a href="https://maps.app.goo.gl/iVx249zLbiXHxwUaA?g_st=al" target="_blank" rel="noopener">🗺️ เปิดจุดนัดพบใน Google Maps</a></p></div></div>
+        <div class="tl-item"><div class="tl-time">11:00</div><div class="tl-body"><span class="meal l">มื้อเที่ยง</span><b>แวะกินข้าวเที่ยงก่อนเข้าที่พัก</b><p>ร้านในโซน ต.คลองม่วง / ปากช่อง — ดูเมนูและราคาได้ที่ <a href="food-madee.html">หน้าร้านอาหารใกล้วันแรก</a></p></div></div>
+        <div class="tl-item"><div class="tl-time">12:45</div><div class="tl-body"><b>เดินทางเข้า Madee Pakchong</b><p>พิกัด: <a href="https://goo.gl/maps/jRNEvAhyXdfC9pCCA" target="_blank" rel="noopener">goo.gl/maps/jRNEvAhyXdfC9pCCA</a> · ต.คลองม่วง อ.ปากช่อง</p></div></div>
+        <div class="tl-item"><div class="tl-time">13:00</div><div class="tl-body"><b>เช็คอิน Madee Pakchong</b><p>เก็บกระเป๋า เปลี่ยนชุดว่ายน้ำ เตรียมของเล่นเด็ก · ยืนยันเวลาเช็คอินกับที่พักอีกครั้งตอนโทรจอง</p></div></div>
+        <div class="tl-item"><div class="tl-time">13:30</div><div class="tl-body"><b>🎢 ลุยกิจกรรมบ่าย</b><p>สระสไลเดอร์ 4 เลน + สระเด็ก + Kid Club · ATV / โกคาร์ท / จักรยาน / ยิงธนู — ดูราคาทุกกิจกรรมได้ที่แท็บ “🎢 กิจกรรม Madee”</p></div></div>
+        <div class="tl-item"><div class="tl-time">16:30</div><div class="tl-body"><b>พักเบรก / ของว่าง</b><p>ให้เด็กงีบหรือเล่นในที่ร่ม · ผู้ใหญ่พักผ่อนหรือแช่จากุซซี่</p></div></div>
+        <div class="tl-item"><div class="tl-time">18:30</div><div class="tl-body"><span class="meal d">มื้อเย็น</span><b>มื้อเย็น · หมูกระทะ / ชาบู หรือร้านใกล้วันแรก</b><p>ตัวเลือก: ชาบูน้ำดำ–หมูกระทะในรีสอร์ท (มีค่าบริการเพิ่ม) · ร้านในปากช่อง · หรือซื้อของย่างจากตลาดมาทำที่ครัวของที่พัก<br><a href="food-madee.html#dinner" target="_blank" rel="noopener">🍽️ ดูร้านมื้อเย็นที่คัดไว้</a></p></div></div>
         <div class="tl-item"><div class="tl-time">20:00</div><div class="tl-body"><b>เดินเล่นลานไฟ / จากุซซี่</b><p>กลางคืนเย็น 13–18°C เตรียมเสื้อกันหนาวให้เด็ก</p></div></div>
       </div>
+    </div>
+
+    <!-- activity poster attached to day 1 -->
+    <div class="poster">
+      <a href="images/khaoyai/madee/activities.png" target="_blank" rel="noopener">
+        <img src="images/khaoyai/madee/activities.png" alt="ลิสต์กิจกรรม 25+ อย่างของ Madee Pakchong พร้อมราคา" loading="lazy">
+      </a>
+      <div class="cap">📄 <b>ลิสต์กิจกรรมของวันที่ 1</b> — มากกว่า 25 กิจกรรมที่ Madee Pakchong · แตะที่รูปเพื่อเปิดขนาดเต็ม · ดูตารางราคาแบบข้อความได้ที่ <a href="#act" onclick="document.querySelector('.tab[data-tab=\'act\']').click()">แท็บ 🎢 กิจกรรม Madee</a></div>
     </div>
 
     <div class="day">
@@ -338,7 +336,7 @@ footer a{color:#a5b4fc}
         <div class="tl-item"><div class="tl-time">11:45</div><div class="tl-body"><span class="meal l">มื้อเที่ยง</span><b>ร้านอาหารแถวปากช่อง / ทางขึ้นเขาใหญ่</b><p>ส้มตำ ไก่ย่าง ก๋วยเตี๋ยว — ใกล้อุทยาน</p></div></div>
         <div class="tl-item"><div class="tl-time">13:00</div><div class="tl-body"><b>อุทยานแห่งชาติเขาใหญ่</b><p>ประตูด้านปากช่อง · ค่าเข้าแบบชาวไทย</p></div></div>
         <div class="tl-item"><div class="tl-time">13:45</div><div class="tl-body"><b>น้ำตกเหวสุวัต</b><p>เดินราบสั้น ๆ เหมาะผู้สูงอายุ/เด็ก 2 ขวบ</p></div></div>
-        <div class="tl-item"><div class="tl-time">15:00</div><div class="tl-body"><b>เช็คอิน Annapolis Pool Villa (Maryland Khaoyai)</b><p><b>เวลาเช็คอิน 15:00</b> · ชำระยอดค้าง <b>9,250 บาท</b> (ค่าบ้าน 5,250 + ประกัน 4,000) · <b>ถ่ายรูปบ้าน/สระ/ทรัพย์สินก่อนใช้</b></p></div></div>
+        <div class="tl-item"><div class="tl-time">15:00</div><div class="tl-body"><b>เช็คอิน Annapolis Pool Villa (Maryland Khaoyai)</b><p><b>เวลาเช็คอิน 15:00</b> · ถ่ายรูปบ้าน/สระ/ทรัพย์สินก่อนใช้</p></div></div>
         <div class="tl-item"><div class="tl-time">18:30</div><div class="tl-body"><span class="meal d">มื้อเย็น</span><b>ปิ้งย่างที่ Annapolis หรือสั่งเดลิเวอรี</b><p>ครัวมีเตา/ไมโครเวฟ/ตู้เย็นครบ</p></div></div>
         <div class="tl-item"><div class="tl-time">20:30</div><div class="tl-body"><b>แช่สระกลางคืน / พักผ่อน</b><p>สระกลางแจ้ง วิวภูเขา</p></div></div>
       </div>
@@ -349,8 +347,8 @@ footer a{color:#a5b4fc}
       <div class="tl">
         <div class="tl-item"><div class="tl-time">07:30</div><div class="tl-body"><span class="meal b">มื้อเช้า</span><b>อาหารเช้าที่ Annapolis</b><p>ทำเองในครัว หรือซื้อขนมปัง/นมจากร้านสะดวกซื้อ</p></div></div>
         <div class="tl-item"><div class="tl-time">09:00</div><div class="tl-body"><b>ฟาร์มแกะเขาใหญ่ / พาโนราม่าฟาร์ม</b><p>ให้อาหารแกะ ถ่ายรูป — ไปเช้าคนยังน้อย</p></div></div>
-        <div class="tl-item"><div class="tl-time">11:30</div><div class="tl-body"><b>เก็บของ + ตรวจบ้านก่อนคืนกุญแจ</b><p>ล้างจาน เก็บขยะ ตรวจของใช้ครบ · <b>ถ่ายรูปยืนยันสภาพบ้าน</b> เพื่อขอคืนประกัน 4,000</p></div></div>
-        <div class="tl-item"><div class="tl-time">12:00</div><div class="tl-body"><b>เช็คเอาท์ Annapolis</b><p><b>เวลาเช็คเอาท์ 12:00</b> — ให้แม่บ้านตรวจความเรียบร้อยและรับประกันคืน</p></div></div>
+        <div class="tl-item"><div class="tl-time">11:30</div><div class="tl-body"><b>เก็บของ + ตรวจบ้านก่อนคืนกุญแจ</b><p>ล้างจาน เก็บขยะ ตรวจของใช้ครบ · ถ่ายรูปยืนยันสภาพบ้าน</p></div></div>
+        <div class="tl-item"><div class="tl-time">12:00</div><div class="tl-body"><b>เช็คเอาท์ Annapolis</b><p><b>เวลาเช็คเอาท์ 12:00</b> — ให้แม่บ้านตรวจความเรียบร้อยก่อนออก</p></div></div>
         <div class="tl-item"><div class="tl-time">12:30</div><div class="tl-body"><span class="meal l">มื้อเที่ยง</span><b>ข้าวมันไก่ / ก๋วยเตี๋ยว ปากช่อง</b><p>มื้อเร็ว ประหยัดเวลา ก่อนรถติด</p></div></div>
         <div class="tl-item"><div class="tl-time">13:30</div><div class="tl-body"><b>ไร่องุ่น GranMonte หรือตลาดปากช่อง</b><p>ซื้อของฝาก: ไวน์ นมสด ผัก/ข้าวโพด</p></div></div>
         <div class="tl-item"><div class="tl-time">14:30</div><div class="tl-body"><b>ออกเดินทางกลับกรุงเทพฯ</b><p>วันหยุดยาว รถจะแน่น — ออกเร็วกว่าปกติ</p></div></div>
@@ -362,9 +360,9 @@ footer a{color:#a5b4fc}
     <div class="meals">
       <div class="mcard">
         <h4>วันที่ 1 · 3 ธ.ค.</h4>
-        <div class="row"><em>เช้า</em><div>กาแฟ/ขนมที่จุดนัดพบหรือปั๊มระหว่างทาง<br><a href="https://www.google.com/maps/search/?api=1&amp;query=คาเฟ่+ปากช่อง" target="_blank" rel="noopener">🗺️ หาคาเฟ่แถวปากช่อง</a></div></div>
-        <div class="row"><em>กลางวัน</em><div><b>ฟาร์มโชคชัย</b> — สเต๊ก/ไอศกรีมนมสด<br><a href="https://www.google.com/maps/search/?api=1&amp;query=ฟาร์มโชคชัย" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a></div></div>
-        <div class="row"><em>เย็น</em><div>BBQ/หมูกระทะที่ Madee<br><a href="https://www.google.com/maps/search/?api=1&amp;query=หมูกระทะ+ปากช่อง" target="_blank" rel="noopener">🗺️ ร้านหมูกระทะปากช่อง</a></div></div>
+        <div class="row"><em>เช้า</em><div>กาแฟ/ขนมที่จุดนัดพบหรือปั๊มระหว่างทาง</div></div>
+        <div class="row"><em>กลางวัน</em><div><a href="food-madee.html#lunch"><b>4 ร้านใกล้วันแรก</b></a> — ครัวริมภู / ส้มตำหมื่นล้าน / ครัวน่านน้ำ / Mota</div></div>
+        <div class="row"><em>เย็น</em><div>ชาบู–หมูกระทะในรีสอร์ท หรือร้านในปากช่อง<br><a href="food-madee.html#dinner">🍽️ ดูร้านมื้อเย็น</a></div></div>
       </div>
 
       <div class="mcard">
@@ -390,6 +388,98 @@ footer a{color:#a5b4fc}
   </section>
 </div>
 
+<!-- ============ กิจกรรม Madee ============ -->
+<div class="panel" id="panel-act">
+  <section>
+    <h2>🎢 กิจกรรมที่ Madee Pakchong</h2>
+    <p class="lead">มากกว่า 25 กิจกรรมในที่เดียว — แบ่งเป็น “กิจกรรมมีค่าบริการเพิ่ม” และ “กิจกรรมฟรีสำหรับลูกค้าที่เข้าพัก”</p>
+
+    <div class="poster">
+      <a href="images/khaoyai/madee/activities.png" target="_blank" rel="noopener">
+        <img src="images/khaoyai/madee/activities.png" alt="ลิสต์กิจกรรม 25+ อย่างของ Madee Pakchong พร้อมราคา" loading="lazy">
+      </a>
+      <div class="cap">📄 แผ่นพับกิจกรรมจาก Madee Pakchong — แตะที่รูปเพื่อเปิดขนาดเต็ม (กดค้างบนมือถือเพื่อบันทึก)</div>
+    </div>
+
+    <div class="act-grid">
+      <div class="act-box paid">
+        <h4>💰 กิจกรรมมีค่าบริการเพิ่ม (ต่อคน)</h4>
+        <div class="table-scroll" style="border:0;border-radius:0">
+          <table>
+            <thead><tr><th>กิจกรรม</th><th style="text-align:right">15 นาที</th><th style="text-align:right">30 นาที</th></tr></thead>
+            <tbody>
+              <tr><td>1. ATV</td><td class="num">250</td><td class="num">450</td></tr>
+              <tr><td>2. Mini ATV</td><td class="num">200</td><td class="num">380</td></tr>
+              <tr><td>3. Go-Kart ไฟฟ้า</td><td class="num">250</td><td class="num">450</td></tr>
+              <tr><td>4. Go-Kart น้ำมัน</td><td class="num">250</td><td class="num">450</td></tr>
+              <tr><td>5. Mini Tank</td><td class="num">200</td><td class="num">380</td></tr>
+              <tr><td>6. E-Scooter</td><td class="num">100</td><td class="num">150</td></tr>
+              <tr><td>7. Mini Motorcycle</td><td class="num">100</td><td class="num">180</td></tr>
+              <tr><td>8. รถสามล้อครอบครัว</td><td class="num">150</td><td class="num">280</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12.3px;color:var(--muted);margin:8px 0 0">ราคาตามแผ่นพับของที่พัก (หน่วย: บาท/คน) — เด็กเล็กอาจต้องมีผู้ใหญ่เล่นด้วย</p>
+      </div>
+
+      <div class="act-box free">
+        <h4>✅ กิจกรรมฟรีสำหรับลูกค้าที่เข้าพัก</h4>
+        <ul class="freelist">
+          <li>9. จักรยานเด็กและผู้ใหญ่</li>
+          <li>10. สกู๊ตเตอร์ไฟฟ้า</li>
+          <li>11. รถเข็นไฟฟ้าสำหรับผู้สูงอายุ</li>
+          <li>12. รถตุ๊กตุ๊ก</li>
+          <li>13. Kids Club</li>
+          <li>14. สนามเด็กเล่น</li>
+          <li>15. บ้านลม</li>
+          <li>16. แทรมโพลีน</li>
+          <li>17. ม้าหมุน</li>
+          <li>18. ปีนผาจำลอง</li>
+          <li>19. ยิงธนู</li>
+          <li>20. ปาเป้า</li>
+          <li>21. ยิงปืนฉุกเฉียด</li>
+          <li>22. ลานสเก็ต</li>
+          <li>23. สนามเปตอง</li>
+          <li>24. Fitness Mini Gym</li>
+          <li>25. พัตต์กอล์ฟ <i>(เร็ว ๆ นี้)</i></li>
+          <li>26. ชมสวนผักออร์แกนิก</li>
+          <li>27. ชมสวนไม้และบุปผชาติ</li>
+          <li>28. ให้อาหารปลา</li>
+          <li>29. ให้อาหารวัวและควาย</li>
+        </ul>
+        <p style="font-size:12.3px;color:var(--muted);margin:8px 0 0">ฟรีสำหรับลูกค้าที่เข้าพักกับ Madee — บางกิจกรรมมีรอบเวลา ควรถามที่เคาน์เตอร์ตอนเช็คอิน</p>
+      </div>
+    </div>
+
+    <h3>🍲 อาหารในรีสอร์ท</h3>
+    <div class="grid2">
+      <div class="mini">
+        <h4>ชาบูน้ำดำ &amp; หมูกระทะ</h4>
+        <ul>
+          <li>บริการในรีสอร์ท — <b>มีค่าบริการเพิ่ม</b></li>
+          <li>สะดวกมากกับเด็กเล็ก ไม่ต้องออกไปข้างนอก</li>
+          <li>ควรสั่งล่วงหน้าที่เคาน์เตอร์ตั้งแต่ตอนเช็คอิน</li>
+        </ul>
+      </div>
+      <div class="mini">
+        <h4>อาหารเช้าเบฟเฟต์</h4>
+        <ul>
+          <li>บริการในรีสอร์ท — <b>มีค่าบริการเพิ่ม</b></li>
+          <li>ถ้าไม่รวมในแพ็กเกจ อาจเลือกคาเฟ่ใกล้ ๆ แทนได้</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tip">
+      <b>เทคนิคจัดเวลา:</b> วันที่ 1 ถึงที่พัก 13:00 → เล่นสระ/สไลเดอร์ก่อน (ฟรี) แล้วค่อยซื้อกิจกรรม 15 นาทีช่วงเย็น 2–3 อย่าง เช่น ATV + โกคาร์ท เพราะแดดไม่แรงและคิวสั้น · วันที่ 2 เช้าค่อยปั่นจักรยาน/ยิงธนู (ฟรี) ก่อนเช็คเอาท์
+    </div>
+
+    <div class="note">
+      <b>งบกิจกรรมคร่าว ๆ:</b> ถ้าเล่นกิจกรรมเสียเงิน 4–5 อย่าง (ผู้ใหญ่ 4 คน + เด็กโต) ประมาณ <b>1,000–2,000 บาท</b> · เด็ก 2 ขวบเล่นได้เฉพาะบางอย่าง (รถเข็น รถตุ๊กตุ๊ก จักรยาน สระเด็ก) ซึ่งฟรี
+    </div>
+  </section>
+</div>
+
 <!-- ============ ที่พัก 2 แห่ง ============ -->
 <div class="panel" id="panel-stay">
   <section>
@@ -407,15 +497,15 @@ footer a{color:#a5b4fc}
           <h3>Madee Pakchong (มาดี ปากช่อง)</h3>
           <div class="z">📍 ต.คลองม่วง อ.ปากช่อง จ.นครราชสีมา</div>
           <div class="stags">
-            <span class="tag best">🎢 กิจกรรมครบ</span>
+            <span class="tag best">🎢 กิจกรรม 25+ อย่าง</span>
             <span class="tag ok">🛝 สระสไลเดอร์ 4 เลน</span>
             <span class="tag ok">👶 Kid Club</span>
             <span class="tag ok">🛁 จากุซซี่</span>
-            <span class="tag warn">💳 ยังไม่ยืนยันการจอง</span>
+            <span class="tag">🏕️ มีเต็นท์แอร์</span>
           </div>
           <ul>
             <li><b>ที่พัก:</b> บ้านพัก/พูลวิลล่า 24 หลัง พักได้ 2–12 ท่าน (มีเต็นท์แอร์ด้วย)</li>
-            <li><b>กิจกรรม:</b> ATV · โกคาร์ท · จักรยาน (มีรถเด็ก) · ลานสเก็ต · ยิงธนู · Kid Club</li>
+            <li><b>กิจกรรม:</b> ATV · โกคาร์ท · จักรยาน · ลานสเก็ต · ยิงธนู · Kids Club · ให้อาหารสัตว์</li>
             <li><b>สระ:</b> สระใหญ่ + สไลเดอร์ 4 เลน + สระเด็ก</li>
             <li><b>โทร:</b> 061-393-5679 · madeepakchong.com</li>
           </ul>
@@ -442,22 +532,21 @@ footer a{color:#a5b4fc}
           <h3>Annapolis Pool Villa · Maryland Khaoyai</h3>
           <div class="z">📍 ปากช่อง จ.นครราชสีมา · พูลวิลล่าส่วนตัว วิวภูเขา</div>
           <div class="stags">
-            <span class="tag best">✅ จองแล้ว</span>
-            <span class="tag ok">🏊 สระส่วนตัว</span>
+            <span class="tag best">🏊 สระส่วนตัว</span>
             <span class="tag ok">🍳 ครัวครบ</span>
             <span class="tag ok">🛏️ 6 ท่าน + เด็ก 1</span>
-            <span class="tag">🕒 15:00 / 12:00</span>
+            <span class="tag">🕒 เช็คอิน 15:00 / เช็คเอาท์ 12:00</span>
           </div>
           <ul>
-            <li><b>การจอง:</b> บ้าน <b>Annapolis Pool Villa</b> · 4 ธ.ค. 2026 · 1 คืน · 6 ท่าน + เด็ก 1</li>
-            <li><b>ราคา:</b> 10,500 บาท · มัดจำแล้ว 5,250 · ค้างชำระวันเช็คอิน 9,250 (รวมประกัน 4,000)</li>
+            <li><b>บ้าน:</b> Annapolis Pool Villa · 1 คืน · 6 ท่าน + เด็ก 1</li>
+            <li><b>สิ่งอำนวยความสะดวก:</b> สระส่วนตัว · ครัว (เตา/ไมโครเวฟ/ตู้เย็น) · ที่จอดรถ</li>
             <li><b>เวลา:</b> เช็คอิน 15:00 · เช็คเอาท์ 12:00</li>
             <li><b>โทร:</b> 081-721-7278 (Maryland)</li>
           </ul>
           <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
-            <a class="btn primary" href="#booking" onclick="document.querySelector('.tab[data-tab=\'booking\']').click()">💳 ดูรายละเอียดการจอง</a>
             <a class="btn" href="tel:0817217278">📞 081-721-7278</a>
             <a class="btn" href="https://www.facebook.com/marylandkhaoyai" target="_blank" rel="noopener">📘 เพจ Facebook</a>
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Maryland+Khaoyai" target="_blank" rel="noopener">🗺️ เปิดแผนที่</a>
           </div>
         </div>
       </article>
@@ -470,166 +559,33 @@ footer a{color:#a5b4fc}
   </section>
 </div>
 
-<!-- ============ การจอง & ชำระเงิน ============ -->
-<div class="panel" id="panel-booking">
-  <section>
-    <h2>💳 การจอง &amp; การชำระเงิน</h2>
-    <p class="lead">สรุปจากข้อความยืนยันการจองของ Maryland Khaoyai · อัปเดต 29 พ.ย. 2569</p>
-
-    <div class="money">
-      <div class="mbox paid">
-        <div class="k">มัดจำมาแล้ว</div>
-        <div class="v">5,250 ฿</div>
-        <div class="n">✅ ชำระแล้ว</div>
-      </div>
-      <div class="mbox due">
-        <div class="k">ต้องชำระวันเช็คอิน (4 ธ.ค.)</div>
-        <div class="v">9,250 ฿</div>
-        <div class="n">ค่าบ้าน 5,250 + ประกัน 4,000</div>
-      </div>
-      <div class="mbox refund">
-        <div class="k">ประกันที่ได้คืน</div>
-        <div class="v">4,000 ฿</div>
-        <div class="n">คืนหลังเช็คเอาท์และตรวจบ้าน</div>
-      </div>
-    </div>
-
-    <h3>🏡 คืนที่ 2 · Annapolis Pool Villa (Maryland Khaoyai)</h3>
-    <div class="table-scroll">
-      <table>
-        <thead><tr><th>รายการ</th><th>รายละเอียด</th><th style="text-align:right">จำนวน (บาท)</th></tr></thead>
-        <tbody>
-          <tr><td>ชื่อบ้าน</td><td><b>Annapolis Pool Villa</b> — Maryland Khaoyai</td><td class="num">—</td></tr>
-          <tr><td>วันที่เข้าพัก</td><td>ศุกร์ <b>4 ธ.ค. 2026</b> · จำนวน <b>1 คืน</b></td><td class="num">—</td></tr>
-          <tr><td>จำนวนผู้เข้าพัก</td><td>6 ท่าน + เด็ก 1</td><td class="num">—</td></tr>
-          <tr><td>ราคาค่าบ้าน</td><td>เหมาหลัง 1 คืน</td><td class="num">10,500</td></tr>
-          <tr><td>มัดจำ (จ่ายแล้ว)</td><td>✅ ชำระเรียบร้อย</td><td class="num" style="color:var(--green)">−5,250</td></tr>
-          <tr><td>ค่าบ้านส่วนที่เหลือ</td><td>ชำระวันเช็คอิน</td><td class="num">5,250</td></tr>
-          <tr><td>ค่าประกันความเสียหาย</td><td>ชำระวันเช็คอิน · ได้คืนเมื่อตรวจบ้านเรียบร้อย</td><td class="num">4,000</td></tr>
-          <tr class="due"><td colspan="2">ยอดที่ต้องชำระวันเช็คอิน (4 ธ.ค. 2569)</td><td class="num">9,250</td></tr>
-          <tr><td>เวลาเช็คอิน / เช็คเอาท์</td><td>เช็คอิน <b>15:00</b> · เช็คเอาท์ <b>12:00</b></td><td class="num">—</td></tr>
-          <tr><td>ติดต่อที่พัก</td><td><a href="tel:0817217278">081-721-7278</a> (Maryland)</td><td class="num">—</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>📄 เงื่อนไขจากที่พัก (ตามข้อความยืนยัน)</h3>
-    <div class="quote">
-      <b>✅ มัดจำมาแล้ว 5,250 บาท</b><br>
-      ค่าบ้านส่วนที่เหลือ <b>5,250 บาท</b> + ค่าประกันความเสียหาย <b>4,000 บาท</b> ยอด <b>9,250 บาท</b> รบกวนชำระวันเช็คอินค่ะ<br><br>
-      สำหรับค่าประกันความเสียหาย 4,000 บาท เมื่อเช็คเอาท์และแม่บ้านตรวจความเรียบร้อยแล้ว หากไม่มีอะไรเสียหาย ทาง Maryland Khaoyai จะโอนคืนให้<br><br>
-      หากทำการโอนเงินแล้ว ขอสงวนสิทธิ์ในการคืนเงินทุกกรณี หากเกิดเหตุสุดวิสัย ทางที่พักสามารถให้ลูกค้าเลื่อนวันเข้าพักได้เท่านั้น<br><br>
-      หากลูกค้าต้องการเลื่อนวันเข้าพัก กรุณาแจ้งล่วงหน้าก่อนวันเข้าพัก 7 วัน มิเช่นนั้น ทางที่พักจะขอยึดเงินมัดจำเต็มจำนวนค่ะ
-    </div>
-
-    <div class="note">
-      <b>⚠️ อ่านให้ดี:</b> เงื่อนไข “แจ้งเลื่อนล่วงหน้า 7 วัน” นับจากวันเข้าพัก 4 ธ.ค. → ต้องแจ้ง<b>ภายใน 27 พ.ย. 2569</b> ซึ่ง<b>เลยกำหนดแล้ว</b> ดังนั้นตอนนี้ <b>เงินมัดจำ 5,250 บาทไม่สามารถขอคืนได้ทุกกรณี</b> — ถ้าจำเป็นต้องเปลี่ยนแผนจริง ๆ ทางที่ดีที่สุดคือเจรจากับที่พักเรื่องเลื่อนวัน
-    </div>
-
-    <h3>🏕️ คืนที่ 1 · Madee Pakchong</h3>
-    <div class="note" style="background:#fff7ed;border-color:#fed7aa">
-      <b>ยังไม่มีการยืนยันการจองในข้อมูลนี้</b> — ต้องโทร/แชทเพื่อล็อกห้อง: <a href="tel:0613935679">061-393-5679</a> · พิกัด <a href="https://goo.gl/maps/jRNEvAhyXdfC9pCCA" target="_blank" rel="noopener">goo.gl/maps/jRNEvAhyXdfC9pCCA</a><br>
-      สิ่งที่ต้องถาม: ราคาสำหรับ 7 ท่าน (6 ผู้ใหญ่ + เด็ก) · เด็กคิดเงินไหม · เวลาเช็คอิน/เช็คเอาท์ · ที่จอด 2 คัน · รับหมาไหม · ค่าประกัน
-    </div>
-
-    <h3>📸 ก่อนเช็คอิน–ก่อนเช็คเอาท์ (เพื่อให้ได้ประกัน 4,000 คืน)</h3>
-    <div class="chk-tools">
-      <span class="chk-progress" id="payProgress">0 / 7</span>
-      <button class="btn" id="payReset" type="button">ล้างทั้งหมด</button>
-    </div>
-    <div id="paylist">
-      <label class="chk"><input type="checkbox" data-k="p1"><span>โอน/เตรียมเงิน <b>9,250 บาท</b> สำหรับวันเช็คอิน 4 ธ.ค.</span></label>
-      <label class="chk"><input type="checkbox" data-k="p2"><span>ถ่ายรูปบ้าน สระ เฟอร์นิเจอร์ และของใช้ <b>ตอนเช็คอิน</b> เก็บไว้เป็นหลักฐาน</span></label>
-      <label class="chk"><input type="checkbox" data-k="p3"><span>ขอใบเสร็จ/สลิปค่าประกัน 4,000 + ยืนยันกำหนดคืนเงิน</span></label>
-      <label class="chk"><input type="checkbox" data-k="p4"><span>ถามกฎบ้าน: ปาร์ตี้/เสียงดัง · สูบบุหรี่ · สัตว์เลี้ยง · จำนวนคนสูงสุด</span></label>
-      <label class="chk"><input type="checkbox" data-k="p5"><span>ยืนยันเลขบัญชีสำหรับรับเงินประกันคืน (ชื่อ–เลขบัญชี)</span></label>
-      <label class="chk"><input type="checkbox" data-k="p6"><span>ล้างจาน/เก็บขยะ/ตรวจของใช้ก่อนเช็คเอาท์ 12:00</span></label>
-      <label class="chk"><input type="checkbox" data-k="p7"><span>ถ่ายรูปบ้าน <b>ตอนเช็คเอาท์</b> + ขอรับประกันคืนต่อหน้า</span></label>
-    </div>
-
-    <h3>📞 ติดต่อด่วน</h3>
-    <div class="table-scroll">
-      <table>
-        <thead><tr><th>รายการ</th><th>ติดต่อ</th><th>หมายเหตุ</th></tr></thead>
-        <tbody>
-          <tr><td><b>Maryland Khaoyai</b><br><small>Annapolis Pool Villa</small></td><td><a href="tel:0817217278">081-721-7278</a><br>FB: marylandkhaoyai</td><td>เช็คอิน 15:00 · เช็คเอาท์ 12:00 · ค้างชำระ 9,250</td></tr>
-          <tr><td><b>Madee Pakchong</b></td><td><a href="tel:0613935679">061-393-5679</a><br>madeepakchong.com</td><td>24 หลัง / 2–12 ท่าน · ยังไม่ยืนยัน</td></tr>
-          <tr><td>ฟาร์มโชคชัย</td><td>ผ่านหน้าเว็บ/หน้างาน</td><td>ร้านอาหาร + ไอศกรีมนมสด</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-</div>
-
-<!-- ============ งบ & checklist ============ -->
+<!-- ============ Checklist ============ -->
 <div class="panel" id="panel-budget">
   <section>
-    <h2>💰 งบประมาณ 3 วัน 2 คืน</h2>
-    <p class="lead">6 ผู้ใหญ่ + เด็ก 1 · 3–5 ธ.ค. 2569</p>
+    <h2>✅ Checklist ก่อนออกเดินทาง</h2>
+    <p class="lead">6 ผู้ใหญ่ + เด็ก 1 · 3–5 ธ.ค. 2569 · ติ๊กแล้วจำไว้ในเครื่อง</p>
 
-    <div class="table-scroll">
-      <table>
-        <thead><tr><th>รายการ</th><th style="text-align:right">ประมาณการ (บาท)</th></tr></thead>
-        <tbody>
-          <tr><td>Annapolis Pool Villa 1 คืน (จองแล้ว)</td><td class="num">10,500</td></tr>
-          <tr><td>ประกันความเสียหาย (ได้คืน)</td><td class="num">4,000</td></tr>
-          <tr><td>Madee Pakchong 1 คืน (รอยืนยันราคา)</td><td class="num">5,000–8,000</td></tr>
-          <tr><td>น้ำมัน + ทางด่วน 2 คัน</td><td class="num">1,600–2,200</td></tr>
-          <tr><td>อาหาร 6 มื้อ + ของว่าง</td><td class="num">4,500–6,500</td></tr>
-          <tr><td>ค่าเข้าฟาร์มโชคชัย / อุทยาน / ฟาร์มแกะ</td><td class="num">2,000–3,000</td></tr>
-          <tr><td>กิจกรรมในรีสอร์ท (ATV/โกคาร์ท)</td><td class="num">0–1,500</td></tr>
-          <tr><td>ของฝาก / สำรอง</td><td class="num">1,000–1,500</td></tr>
-          <tr class="total"><td>รวมทั้งทริป</td><td class="num">26,600–39,200</td></tr>
-          <tr><td>เฉลี่ยต่อผู้ใหญ่ 1 คน</td><td class="num">4,400–6,500</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p style="font-size:12.5px;color:var(--muted);margin-top:8px">
-      * ยังไม่หักประกัน 4,000 ที่จะได้คืน · ราคา Madee เป็นช่วงประมาณจากหลังที่พักหลายขนาด ต้องยืนยันกับที่พัก
-    </p>
-
-    <div class="grid2" style="margin-top:16px">
-      <div class="good">
-        <b>💡 ประหยัดได้อย่างไร</b>
-        <ul class="tight">
-          <li>เลือกหลังเล็กที่ Madee ถ้าอยากลดงบ</li>
-          <li>ทำปิ้งย่างเองทั้ง 2 คืน แทนการกินร้าน</li>
-          <li>ซื้อของสดที่ตลาดปากช่องครั้งเดียว</li>
-          <li>ข้าม ATV/โกคาร์ท ถ้าเด็กเล็กเกินไป</li>
-        </ul>
-      </div>
-      <div class="note" style="margin-top:0">
-        <b>⚠️ ค่าใช้จ่ายที่มักลืม</b>
-        <ul class="tight">
-          <li>ต้องเตรียมเงินสด/โอน <b>9,250</b> วันเช็คอิน</li>
-          <li>ค่าน้ำแข็ง/ถ่าน/เครื่องปรุง</li>
-          <li>ค่าล้างจานถ้าไม่ล้าง (บางที่คิด 300–600)</li>
-          <li>ค่าเข้าอุทยานคิดตามคนไทย/เด็ก</li>
-        </ul>
-      </div>
-    </div>
-
-    <h3>✅ Checklist ก่อนออกเดินทาง</h3>
     <div class="chk-tools">
-      <span class="chk-progress" id="chkProgress">0 / 10</span>
+      <span class="chk-progress" id="chkProgress">0 / 12</span>
       <button class="btn" id="chkReset" type="button">ล้างทั้งหมด</button>
     </div>
     <div id="checklist">
-      <label class="chk"><input type="checkbox" data-k="c1"><span>ยืนยัน <b>Madee 3 ธ.ค.</b> ว่ามีห้องว่าง + ราคา 7 ท่าน</span></label>
-      <label class="chk"><input type="checkbox" data-k="c2"><span>โอน/เตรียมเงิน <b>9,250 บาท</b> ไว้จ่ายวันเช็คอิน Maryland</span></label>
-      <label class="chk"><input type="checkbox" data-k="c3"><span>ยืนยันจุดนัดพบกลางทาง 3 ธ.ค. กับอีกคัน + เวลาออกเดินทาง</span></label>
-      <label class="chk"><input type="checkbox" data-k="c4"><span>แจ้ง Maryland ว่ามีเด็ก 1 คน (อายุ 2 ขวบ) — ขอเตียง/ที่นอนเสริมถ้าจำเป็น</span></label>
-      <label class="chk"><input type="checkbox" data-k="c5"><span>ถามเรื่องสัตว์เลี้ยง + ค่าเพิ่มต่อคืน (ทั้ง 2 ที่)</span></label>
-      <label class="chk"><input type="checkbox" data-k="c6"><span>ยืนยันที่จอดรถ 2 คันทั้ง 2 ที่</span></label>
-      <label class="chk"><input type="checkbox" data-k="c7"><span>เวลาเช็คอิน/เช็คเอาท์ Madee + ขอ late check-out วันที่ 4 ถ้าได้</span></label>
-      <label class="chk"><input type="checkbox" data-k="c8"><span>จองฟาร์มโชคชัย/อุทยานล่วงหน้า + เช็กสภาพอากาศ</span></label>
-      <label class="chk"><input type="checkbox" data-k="c9"><span>เตรียมกระเป๋าแยก 2 ใบ (คืนแรก/คืนสอง) เพื่อง่ายต่อการย้าย</span></label>
-      <label class="chk"><input type="checkbox" data-k="c10"><span>เตรียมเงินสดสำรอง + สลิปโอนมัดจำ 5,250 ไว้ยืนยันตอนเช็คอิน</span></label>
+      <label class="chk"><input type="checkbox" data-k="c1"><span>โทรยืนยัน <b>Madee 3 ธ.ค.</b> — จำนวนคน เวลาเช็คอิน และหลังที่พัก</span></label>
+      <label class="chk"><input type="checkbox" data-k="c2"><span>โทรยืนยัน <b>Maryland 4 ธ.ค.</b> — Annapolis Pool Villa · เช็คอิน 15:00</span></label>
+      <label class="chk"><input type="checkbox" data-k="c3"><span>จองโต๊ะร้านมื้อเที่ยง + มื้อเย็นล่วงหน้า 1–2 วัน (ช่วงวันหยุดยาวคนเยอะ)</span></label>
+      <label class="chk"><input type="checkbox" data-k="c4"><span>ยืนยันจุดนัดพบกลางทาง 3 ธ.ค. กับอีกคัน + เวลาออกเดินทาง 06:30</span></label>
+      <label class="chk"><input type="checkbox" data-k="c5"><span>แจ้ง Maryland ว่ามีเด็ก 1 คน (2 ขวบ) — ขอเตียง/ที่นอนเสริมถ้าจำเป็น</span></label>
+      <label class="chk"><input type="checkbox" data-k="c6"><span>ถามเรื่องสัตว์เลี้ยง + ค่าเพิ่มต่อคืน (ทั้ง 2 ที่)</span></label>
+      <label class="chk"><input type="checkbox" data-k="c7"><span>ยืนยันที่จอดรถ 2 คันทั้ง 2 ที่</span></label>
+      <label class="chk"><input type="checkbox" data-k="c8"><span>ถามรอบกิจกรรมที่ Madee (สระสไลเดอร์/Kids Club/ให้อาหารสัตว์) ตอนเช็คอิน</span></label>
+      <label class="chk"><input type="checkbox" data-k="c9"><span>จองฟาร์มโชคชัย/อุทยานล่วงหน้า + เช็กสภาพอากาศ</span></label>
+      <label class="chk"><input type="checkbox" data-k="c10"><span>เตรียมกระเป๋าแยก 2 ใบ (คืนแรก/คืนสอง) เพื่อง่ายต่อการย้าย</span></label>
+      <label class="chk"><input type="checkbox" data-k="c11"><span>เตรียมชุดว่ายน้ำ แขนลอย ห่วงยางเด็ก + เสื้อกันหนาวกลางคืน</span></label>
+      <label class="chk"><input type="checkbox" data-k="c12"><span>ถ่ายรูปบ้าน/สระ/ทรัพย์สิน <b>ตอนเช็คอินและตอนเช็คเอาท์</b> ทั้ง 2 ที่</span></label>
     </div>
 
     <div class="note" style="margin-top:16px">
-      <b>ก่อนโอนเงินวันเช็คอิน:</b> ขอใบยืนยันการจอง (ชื่อ วันที่ ราคารวม) และถ่ายรูปสภาพบ้าน/สระตอนเช็คอินไว้เป็นหลักฐาน โดยเฉพาะเรื่องค่าประกัน 4,000 บาท
+      <b>ก่อนออกเดินทางทุกครั้ง:</b> ถ่ายรูปสภาพบ้าน/สระตอนเช็คอินไว้เป็นหลักฐาน และตรวจของใช้เด็กให้ครบก่อนเช็คเอาท์ทุกครั้ง
     </div>
   </section>
 </div>
@@ -639,8 +595,7 @@ footer a{color:#a5b4fc}
   <div class="wrap">
     <div><b>ทริปเขาใหญ่ 3–5 ธันวาคม 2569 · 2 คืน 2 ที่พัก (Madee Pakchong + Annapolis Pool Villa / Maryland Khaoyai)</b></div>
     <div>6 ผู้ใหญ่ + เด็ก 1 · รถส่วนตัว 2 คัน</div>
-    <div>ข้อมูลการจอง Maryland จากข้อความยืนยันของที่พัก · ราคา Madee ยังรอยืนยัน</div>
-    <div class="no-print"><a href="index.html">หน้าแรก</a> · <a href="archive.html">📦 คลังแผนเก่า</a> · <a href="khaoyai-2hotels.html">ฉบับร่างก่อนจอง</a></div>
+    <div class="no-print"><a href="index.html">หน้าแรก</a> · <a href="food-madee.html">🍽️ ร้านอาหารใกล้วันแรก</a> · <a href="archive.html">📦 คลังแผนเก่า</a></div>
   </div>
 </footer>
 
@@ -665,31 +620,28 @@ footer a{color:#a5b4fc}
     if(id && document.getElementById('panel-' + id)) show(id, false);
   });
 
-  function wire(key, listId, progId, resetId){
-    var boxes = Array.prototype.slice.call(document.querySelectorAll('#' + listId + ' input'));
-    var state = {};
-    try { state = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch(e){ state = {}; }
-    function save(){ try { localStorage.setItem(key, JSON.stringify(state)); } catch(e){} }
-    function render(){
-      var done = 0;
-      boxes.forEach(function(b){
-        var on = !!state[b.dataset.k];
-        b.checked = on;
-        if(on) done++;
-        if(b.closest('.chk')) b.closest('.chk').classList.toggle('done', on);
-      });
-      var p = document.getElementById(progId);
-      if(p) p.textContent = done + ' / ' + boxes.length + (done === boxes.length ? ' · ครบแล้ว 🎉' : '');
-    }
+  var KEY = 'khaoyaiPlan2026_v2';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#checklist input'));
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ state = {}; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+  function render(){
+    var done = 0;
     boxes.forEach(function(b){
-      b.addEventListener('change', function(){ state[b.dataset.k] = b.checked; save(); render(); });
+      var on = !!state[b.dataset.k];
+      b.checked = on;
+      if(on) done++;
+      if(b.closest('.chk')) b.closest('.chk').classList.toggle('done', on);
     });
-    var reset = document.getElementById(resetId);
-    if(reset) reset.addEventListener('click', function(){ state = {}; save(); render(); });
-    render();
+    var p = document.getElementById('chkProgress');
+    if(p) p.textContent = done + ' / ' + boxes.length + (done === boxes.length ? ' · ครบแล้ว 🎉' : '');
   }
-  wire('khaoyaiPlan2026_v1', 'checklist', 'chkProgress', 'chkReset');
-  wire('khaoyaiPay2026_v1', 'paylist', 'payProgress', 'payReset');
+  boxes.forEach(function(b){
+    b.addEventListener('change', function(){ state[b.dataset.k] = b.checked; save(); render(); });
+  });
+  var reset = document.getElementById('chkReset');
+  if(reset) reset.addEventListener('click', function(){ state = {}; save(); render(); });
+  render();
 })();
 </script>
 </body>
