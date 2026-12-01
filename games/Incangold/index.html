@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0e0b09">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Incan Gold — เกมผลักดันโชคในวิหารอินคา ผู้เล่น 2-7 คน เล่นบนมือถือหรือแท็บเล็ต">
+<title>Incan Gold — วิหารอินคา</title>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png">
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png">
+<style>
+html, body { margin: 0; padding: 0; height: 100%; border: 0; }
+body {
+  color: #f6ecd9;
+  background-color: #0e0b09;
+  overflow: hidden;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+#canvas { display: block; outline: none; }
+#status {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: flex-end;
+  background-color: #0e0b09;
+  visibility: hidden;
+  overflow: hidden;
+}
+.splash { position: absolute; inset: 0; }
+.splash::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: url("splash.jpg") center / cover no-repeat;
+  transform: scale(1.02);
+}
+.splash::after {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(120% 80% at 50% 32%, rgba(14, 11, 9, 0) 0%, rgba(14, 11, 9, .55) 62%, rgba(14, 11, 9, .96) 100%),
+    linear-gradient(to top, #0e0b09 6%, rgba(14, 11, 9, 0) 52%);
+}
+.words {
+  position: relative;
+  text-align: center;
+  margin-bottom: 22vh;
+  padding: 0 24px;
+  animation: rise .9s cubic-bezier(.22, .61, .36, 1) both;
+}
+.words h1 {
+  margin: 0;
+  font-family: "Sarabun", "Noto Sans Thai", "Segoe UI", system-ui, sans-serif;
+  font-size: clamp(30px, 8.4vh, 76px);
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-indent: .14em;
+  color: #e9bb68;
+  text-shadow: 0 2px 30px rgba(233, 187, 104, .32), 0 1px 2px rgba(0, 0, 0, .8);
+}
+.words p {
+  margin: .55em 0 0;
+  font-family: "Sarabun", "Noto Sans Thai", "Segoe UI", system-ui, sans-serif;
+  font-size: clamp(13px, 2.1vh, 19px);
+  letter-spacing: .28em;
+  text-indent: .28em;
+  color: #a8987c;
+}
+#status-progress {
+  position: relative;
+  display: none;
+  width: min(58%, 300px);
+  height: 3px;
+  margin: 0 auto 11vh;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(233, 187, 104, .16);
+  color: #e9bb68;
+  -webkit-appearance: none;
+  appearance: none;
+  overflow: hidden;
+}
+#status-progress::-webkit-progress-bar { background: rgba(233, 187, 104, .16); border-radius: 999px; }
+#status-progress::-webkit-progress-value { background: #e9bb68; border-radius: 999px; }
+#status-progress::-moz-progress-bar { background: #e9bb68; border-radius: 999px; }
+#status-notice {
+  position: relative;
+  display: none;
+  max-width: 34rem;
+  margin: 0 auto 12vh;
+  padding: 16px 20px;
+  border: 1px solid rgba(233, 187, 104, .32);
+  border-radius: 14px;
+  background: rgba(28, 20, 14, .94);
+  color: #f6ecd9;
+  font-family: "Sarabun", "Noto Sans Thai", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+  text-align: center;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .words { animation: none; }
+}
+</style>
+</head>
+<body>
+<canvas id="canvas">เบราว์เซอร์นี้ไม่รองรับ canvas</canvas>
+<noscript>เบราว์เซอร์นี้ไม่รองรับ JavaScript</noscript>
+<div id="status">
+  <div class="splash"></div>
+  <div class="words">
+    <h1>INCAN GOLD</h1>
+    <p>วิหารอินคา</p>
+  </div>
+  <progress id="status-progress"></progress>
+  <div id="status-notice"></div>
+</div>
+<script src="index.js"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3477932,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+</body>
+</html>
