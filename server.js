@@ -299,10 +299,29 @@ async function renderGamesGallery() {
         if (!stat.isFile()) return;
         const html = await fsp.readFile(indexFile, 'utf8');
         const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
-        const title = titleMatch ? decodeEntities(titleMatch[1].trim()) || folder : folder;
+        const fallbackTitle = titleMatch ? decodeEntities(titleMatch[1].trim()) || folder : folder;
+
+        // Optional per-game metadata: game-meta.json
+        // { "title": "...", "badge": "HTML5 · WebRTC", "icon": "index.icon.png", "go": "เล่นเลย →" }
+        let meta = {};
+        try {
+          meta = JSON.parse(await fsp.readFile(path.join(dir, 'game-meta.json'), 'utf8'));
+        } catch {
+          /* optional */
+        }
+        const title = typeof meta.title === 'string' && meta.title.trim() ? meta.title.trim() : fallbackTitle;
+        const badge = typeof meta.badge === 'string' && meta.badge.trim() ? meta.badge.trim() : 'Godot Web';
+        const goLabel = typeof meta.go === 'string' && meta.go.trim() ? meta.go.trim() : 'เล่นเลย →';
 
         let icon = null;
-        for (const candidate of ['index.icon.png', 'index.png', 'icon.png', 'apple-touch-icon.png']) {
+        const iconCandidates = [
+          ...(typeof meta.icon === 'string' && meta.icon.trim() ? [meta.icon.trim()] : []),
+          'index.icon.png',
+          'index.png',
+          'icon.png',
+          'apple-touch-icon.png',
+        ];
+        for (const candidate of iconCandidates) {
           try {
             const iconStat = await fsp.stat(path.join(dir, candidate));
             if (iconStat.isFile()) {
@@ -337,7 +356,7 @@ async function renderGamesGallery() {
           /* keep index.html mtime */
         }
 
-        games.push({ folder, title, icon, updated, fileCount });
+        games.push({ folder, title, icon, badge, goLabel, updated, fileCount });
       } catch {
         /* not a game folder */
       }
@@ -359,11 +378,11 @@ async function renderGamesGallery() {
         `${game.title} ${game.folder}`.toLowerCase()
       )}" style="animation-delay:${Math.min(index * 20, 300)}ms">
         ${icon}
-        <div class="badge">Godot Web</div>
+        <div class="badge">${escapeHtml(game.badge)}</div>
         <h2>${escapeHtml(game.title)}</h2>
         <p class="folder">${escapeHtml(game.folder)}</p>
         <p class="updated">🕒 อัปเดตล่าสุด ${formatDay(game.updated)}</p>
-        <span class="go">เล่นเลย →</span>
+        <span class="go">${escapeHtml(game.goLabel)}</span>
       </a>`;
     })
     .join('\n');
