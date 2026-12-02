@@ -1,0 +1,157 @@
+[
+  {
+    "key": "welcome",
+    "file": "welcome.mp3",
+    "text": "ยินดีต้อนรับสู่กล่องปาร์ตี้จิ๋วค่ะ ทุกคนดูจอมือถือของตัวเอง ไม่ต้องปิดตา แล้วมาสนุกกันเลย"
+  },
+  {
+    "key": "werewolfNight",
+    "file": "werewolf_night.mp3",
+    "text": "เข้าสู่ช่วงเวลากลางคืน ขอให้ทุกคนก้มดูหน้าจอมือถือของตัวเองและทำภารกิจลับค่ะ หมาป่าจงเลือกเหยื่อ หมอจงปกป้อง และผู้หยั่งรู้จงมองหาความจริง"
+  },
+  {
+    "key": "werewolfDawn",
+    "file": "werewolf_dawn.mp3",
+    "text": "รุ่งเช้ามาถึงแล้ว มาดูกันว่าเมื่อคืนเกิดอะไรขึ้นบ้าง"
+  },
+  {
+    "key": "werewolfNoDeath",
+    "file": "werewolf_no_death.mp3",
+    "text": "เมื่อคืนไม่มีใครเสียชีวิตค่ะ หมู่บ้านยังปลอดภัยดี"
+  },
+  {
+    "key": "werewolfDeath",
+    "file": "werewolf_death.mp3",
+    "text": "เมื่อคืนมีผู้เสียชีวิตหนึ่งคน ขอให้ทุกคนร่วมไว้อาลัย แล้วมาหาคนร้ายกันต่อ"
+  },
+  {
+    "key": "werewolfProtected",
+    "file": "werewolf_protected.mp3",
+    "text": "เมื่อคืนมีคนถูกโจมตี แต่หมอช่วยไว้ได้ทันค่ะ ไม่มีใครเสียชีวิต"
+  },
+  {
+    "key": "werewolfDiscussion",
+    "file": "werewolf_discussion.mp3",
+    "text": "ถึงเวลาพูดคุยแล้วค่ะ ใครน่าสงสัยบ้าง ใช้เวลาให้คุ้มนะคะ"
+  },
+  {
+    "key": "werewolfVote",
+    "file": "werewolf_vote.mp3",
+    "text": "ได้เวลาโหวตแล้วค่ะ เลือกคนที่คุณคิดว่าเป็นหมาป่า แล้วกดโหวตบนมือถือได้เลย"
+  },
+  {
+    "key": "werewolfVoteDone",
+    "file": "werewolf_vote_done.mp3",
+    "text": "ผลการโหวตออกมาแล้วค่ะ ขอให้ทุกคนดูผลบนจอ"
+  },
+  {
+    "key": "werewolfWolvesWin",
+    "file": "werewolf_wolves_win.mp3",
+    "text": "เกมจบแล้วค่ะ หมาป่าชนะ เพราะมีจำนวนมากพอที่จะครอบครองหมู่บ้าน"
+  },
+  {
+    "key": "werewolfVillageWin",
+    "file": "werewolf_village_win.mp3",
+    "text": "เกมจบแล้วค่ะ ชาวบ้านชนะ เพราะสามารถกำจัดหมาป่าได้หมดทุกตัว"
+  },
+  {
+    "key": "werewordsMayorPick",
+    "file": "werewords_mayor_pick.mp3",
+    "text": "ถึงเวลาของนายกเทศมนตรีแล้วค่ะ เลือกคำวิเศษลับ ๆ บนมือถือของคุณได้เลย"
+  },
+  {
+    "key": "werewordsQuestion",
+    "file": "werewords_question.mp3",
+    "text": "เริ่มช่วงถามตอบแล้วค่ะ ตั้งคำถามใช่หรือไม่กับนายกเทศมนตรีได้เลย"
+  },
+  {
+    "key": "werewordsVote",
+    "file": "werewords_vote.mp3",
+    "text": "หมดเวลาถามแล้วค่ะ ถึงเวลาโหวตหามนุษย์หมาป่าแล้ว"
+  },
+  {
+    "key": "werewordsCaught",
+    "file": "werewords_caught.mp3",
+    "text": "ชาวบ้านจับหมาป่าได้สำเร็จแล้วค่ะ ยินดีด้วยนะคะ"
+  },
+  {
+    "key": "werewordsEscaped",
+    "file": "werewords_escaped.mp3",
+    "text": "หมาป่าลอยนวลไปได้ค่ะ เกมนี้หมาป่าชนะ"
+  },
+  {
+    "key": "spyfallIntro",
+    "file": "spyfall_intro.mp3",
+    "text": "เกมสายลับเริ่มแล้วค่ะ ทุกคนดูบทบาทและสถานที่ของตัวเองบนมือถือ ระวังสายลับที่แอบอยู่ในห้องนี้"
+  },
+  {
+    "key": "spyfallVote",
+    "file": "spyfall_vote.mp3",
+    "text": "มีการเรียกโหวตแล้วค่ะ ทุกคนเลือกคนที่คิดว่าเป็นสายลับบนมือถือได้เลย"
+  },
+  {
+    "key": "spyfallSpyWin",
+    "file": "spyfall_spy_win.mp3",
+    "text": "สายลับชนะค่ะ ไม่มีใครจับสายลับได้ทัน"
+  },
+  {
+    "key": "spyfallTownWin",
+    "file": "spyfall_town_win.mp3",
+    "text": "ชาวเมืองชนะค่ะ สายลับถูกจับได้แล้ว"
+  },
+  {
+    "key": "codenamesIntro",
+    "file": "codenames_intro.mp3",
+    "text": "เกมโค้ดเนมเริ่มแล้วค่ะ หัวหน้าทีมดูการ์ดกุญแจลับบนมือถือ แล้วส่งคำใบ้ให้ลูกทีม"
+  },
+  {
+    "key": "codenamesTurn",
+    "file": "codenames_turn.mp3",
+    "text": "ถึงเทิร์นของทีมแล้วค่ะ หัวหน้าทีมส่งคำใบ้ แล้วให้ลูกทีมช่วยกันทายคำ"
+  },
+  {
+    "key": "codenamesRedWin",
+    "file": "codenames_red_win.mp3",
+    "text": "เกมจบแล้วค่ะ ทีมแดงชนะ"
+  },
+  {
+    "key": "codenamesBlueWin",
+    "file": "codenames_blue_win.mp3",
+    "text": "เกมจบแล้วค่ะ ทีมน้ำเงินชนะ"
+  },
+  {
+    "key": "codenamesAssassin",
+    "file": "codenames_assassin.mp3",
+    "text": "โอ๊ะ! เปิดการ์ดนักฆ่าแล้ว ทีมนั้นแพ้ทันทีค่ะ"
+  },
+  {
+    "key": "timerWarning",
+    "file": "timer_warning.mp3",
+    "text": "เหลือเวลาอีกสิบวินาทีค่ะ"
+  },
+  {
+    "key": "gameOver",
+    "file": "game_over.mp3",
+    "text": "ขอบคุณทุกคนที่ร่วมเล่นค่ะ ไว้มาเล่นกันใหม่นะคะ"
+  },
+  {
+    "key": "answer_yes",
+    "file": "answer_yes.mp3",
+    "text": "คำตอบคือ ใช่ค่ะ"
+  },
+  {
+    "key": "answer_no",
+    "file": "answer_no.mp3",
+    "text": "คำตอบคือ ไม่ใช่ค่ะ"
+  },
+  {
+    "key": "answer_maybe",
+    "file": "answer_maybe.mp3",
+    "text": "คำตอบคือ อาจจะค่ะ"
+  },
+  {
+    "key": "answer_close",
+    "file": "answer_close.mp3",
+    "text": "คำตอบคือ ใกล้เคียงมากค่ะ"
+  }
+]
