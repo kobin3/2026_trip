@@ -7,7 +7,7 @@
   "sampleRate": 24000,
   "format": "mp3",
   "bitrate": "64k",
-  "generatedAt": "2026-12-02T06:40:10.821Z",
+  "generatedAt": "2026-12-02T15:50:04.846Z",
   "clips": {
     "welcome": "welcome.mp3",
     "werewolfNight": "werewolf_night.mp3",
@@ -29,6 +29,7 @@
     "spyfallVote": "spyfall_vote.mp3",
     "spyfallSpyWin": "spyfall_spy_win.mp3",
     "spyfallTownWin": "spyfall_town_win.mp3",
+    "codenamesBriefing": "codenames_briefing.mp3",
     "codenamesIntro": "codenames_intro.mp3",
     "codenamesTurn": "codenames_turn.mp3",
     "codenamesRedWin": "codenames_red_win.mp3",
