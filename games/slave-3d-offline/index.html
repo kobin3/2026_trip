@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+	<meta name="color-scheme" content="dark">
+	<meta name="theme-color" content="#0b0b0e">
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+	<meta name="apple-mobile-web-app-title" content="Slave">
+	<meta name="description" content="A serverless 3D Daifugo card game. Host on one phone, the table joins by QR code.">
+	<link rel="icon" type="image/png" href="index.png">
+	<link rel="apple-touch-icon" href="index.png">
+	<title>Slave: Last Call</title>
+	<style>
+:root {
+	--bg: #0b0b0e;
+	--gold: #e6c476;
+	--ink: #ded8c8;
+	--dim: #6c6559;
+	--felt: #14301f;
+}
+
+html, body {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	height: 100%;
+	background: var(--bg);
+	color: var(--ink);
+	overflow: hidden;
+	overscroll-behavior: none;
+	touch-action: none;
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-tap-highlight-color: transparent;
+	font-family: "Helvetica Neue", Helvetica, Arial, "Segoe UI", sans-serif;
+}
+
+#canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+	outline: none;
+	touch-action: none;
+}
+
+/* ---------- boot / loading ---------- */
+
+#status {
+	position: fixed;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 0.55rem;
+	background: radial-gradient(ellipse at 50% 38%, #1a1510 0%, #0b0b0e 62%);
+	z-index: 40;
+	padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+	box-sizing: border-box;
+	text-align: center;
+}
+
+#boot-title {
+	font-family: Georgia, "Times New Roman", serif;
+	letter-spacing: 0.42em;
+	font-size: clamp(2.1rem, 11vw, 3.4rem);
+	color: var(--gold);
+	text-shadow: 0 2px 18px rgba(230, 196, 118, 0.22);
+	margin-left: 0.42em;
+}
+
+#boot-sub {
+	font-size: 0.66rem;
+	letter-spacing: 0.34em;
+	color: var(--dim);
+	text-transform: uppercase;
+}
+
+#boot-room {
+	margin-top: 0.5rem;
+	font-size: 0.72rem;
+	letter-spacing: 0.22em;
+	color: #8f8877;
+}
+
+#status-progress {
+	appearance: none;
+	-webkit-appearance: none;
+	width: min(60vw, 320px);
+	height: 3px;
+	border: 0;
+	margin-top: 1.1rem;
+	background: #241f18;
+	border-radius: 2px;
+	overflow: hidden;
+}
+
+#status-progress::-webkit-progress-bar { background: #241f18; }
+#status-progress::-webkit-progress-value { background: var(--gold); }
+#status-progress::-moz-progress-bar { background: var(--gold); }
+
+#status-notice {
+	display: none;
+	max-width: 30rem;
+	margin: 1rem auto 0;
+	padding: 0.9rem 1rem;
+	border: 1px solid #6d2c30;
+	border-radius: 0.4rem;
+	background: #1a0f11;
+	color: #e8c9c5;
+	font-size: 0.8rem;
+	line-height: 1.45;
+	white-space: pre-wrap;
+}
+
+#boot-foot {
+	position: fixed;
+	bottom: max(0.7rem, env(safe-area-inset-bottom));
+	left: 0;
+	right: 0;
+	font-size: 0.58rem;
+	letter-spacing: 0.16em;
+	color: #4a453c;
+	text-transform: uppercase;
+}
+
+/* ---------- in-page QR scanner ---------- */
+
+#scan-overlay {
+	position: fixed;
+	inset: 0;
+	display: none;
+	z-index: 60;
+	background: #000;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+
+#scan-overlay.on { display: flex; }
+
+#scan-video {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	opacity: 0.92;
+}
+
+#scan-frame {
+	position: relative;
+	width: min(72vw, 42vh);
+	aspect-ratio: 1;
+	border: 2px solid rgba(230, 196, 118, 0.85);
+	border-radius: 0.5rem;
+	box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.55);
+}
+
+#scan-hint {
+	position: relative;
+	margin-top: 1.2rem;
+	font-size: 0.78rem;
+	letter-spacing: 0.12em;
+	color: #f0e6cf;
+	text-transform: uppercase;
+}
+
+#scan-cancel {
+	position: absolute;
+	bottom: max(1.4rem, env(safe-area-inset-bottom));
+	left: 50%;
+	transform: translateX(-50%);
+	padding: 0.75rem 2.2rem;
+	font: inherit;
+	font-size: 0.8rem;
+	letter-spacing: 0.24em;
+	color: var(--gold);
+	background: #17130d;
+	border: 1px solid #6b5a33;
+	border-radius: 0.3rem;
+}
+	</style>
+	<script src="config.js"></script>
+	
+</head>
+<body>
+	<canvas id="canvas">Your browser does not support the canvas tag.</canvas>
+
+	<noscript>This game needs JavaScript.</noscript>
+
+	<div id="status">
+		<div id="boot-title">SLAVE</div>
+		<div id="boot-sub">Last Call</div>
+		<div id="boot-room"></div>
+		<progress id="status-progress"></progress>
+		<div id="status-notice"></div>
+		<div id="boot-foot">peer-to-peer · no servers</div>
+	</div>
+
+	<div id="scan-overlay">
+		<video id="scan-video" playsinline muted autoplay></video>
+		<div id="scan-frame"></div>
+		<div id="scan-hint">Point at the host's QR</div>
+		<button id="scan-cancel" type="button">CANCEL</button>
+	</div>
+
+	<script src="index.js"></script>
+	<script>
+// ---------------------------------------------------------------------------
+// window.Slave — the only bridge between the exported canvas and the browser.
+// GDScript reaches it through JavaScriptBridge.get_interface("Slave") in
+// scripts/platform/WebBridge.gd.
+// ---------------------------------------------------------------------------
+const Slave = (function () {
+	"use strict";
+
+	// `config.js` can pin a shareable base URL (the local server writes the LAN
+	// address there so a host on localhost still prints a scannable QR).
+	function configuredBase() {
+		const raw = (window.SLAVE_JOIN_BASE || "").trim();
+		return raw.replace(/[?#].*$/, "").replace(/\/$/, "");
+	}
+
+	function pageUrl() {
+		return window.location.href;
+	}
+
+	function baseUrl() {
+		const cfg = configuredBase();
+		if (cfg) {
+			return cfg + window.location.pathname.replace(/[^/]*$/, "");
+		}
+		return window.location.href.split("#")[0].split("?")[0];
+	}
+
+	function roomCode() {
+		try {
+			const params = new URLSearchParams(window.location.search);
+			return (params.get("r") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
+		} catch (err) {
+			return "";
+		}
+	}
+
+	// Which server carries the SDP: the public relay unless config.js points at
+	// a local ntfy-compatible stub (offline LAN play, deterministic tests).
+	function relay() {
+		return (window.SLAVE_RELAY || "").trim().replace(/\/$/, "");
+	}
+
+	async function copy(text) {
+		try {
+			await navigator.clipboard.writeText(text);
+			return true;
+		} catch (err) {
+			// Clipboard API needs a secure context; fall back to the old trick.
+			try {
+				const ta = document.createElement("textarea");
+				ta.value = text;
+				ta.setAttribute("readonly", "");
+				ta.style.position = "fixed";
+				ta.style.top = "-1000px";
+				document.body.appendChild(ta);
+				ta.select();
+				const ok = document.execCommand("copy");
+				document.body.removeChild(ta);
+				return ok;
+			} catch (err2) {
+				return false;
+			}
+		}
+	}
+
+	function share(title, text, url) {
+		if (navigator.share) {
+			navigator.share({ title: title, text: text, url: url }).catch(function () {});
+			return true;
+		}
+		copy(url);
+		return false;
+	}
+
+	function vibrate(ms) {
+		if (navigator.vibrate) {
+			try { navigator.vibrate(ms); } catch (err) {}
+		}
+	}
+
+	function fullscreen() {
+		const el = document.documentElement;
+		const req = el.requestFullscreen || el.webkitRequestFullscreen;
+		if (req) {
+			try { req.call(el); } catch (err) {}
+		}
+	}
+
+	// Signaling publish. text/plain + no custom headers keeps this a CORS
+	// "simple request", so the browser never sends a preflight.
+	function post(url, body) {
+		fetch(url, {
+			method: "POST",
+			headers: { "Content-Type": "text/plain" },
+			body: body,
+			mode: "cors",
+			keepalive: true,
+		}).catch(function (err) {
+			console.warn("[slave] signaling publish failed:", err);
+		});
+	}
+
+	// Signaling fallback: read the topic's cached messages over plain HTTPS when
+	// the WebSocket is unavailable (blocked proxy, relay rate limit, ...).
+	function getText(url, cb) {
+		fetch(url, { mode: "cors", cache: "no-store" })
+			.then(function (r) { return r.text(); })
+			.then(function (text) { if (cb) { cb(text); } })
+			.catch(function () { if (cb) { cb(""); } });
+	}
+
+	// --- QR scanning -------------------------------------------------------
+	let scanCb = null;
+	let scanStream = null;
+	let scanTimer = null;
+	let scanDetector = null;
+
+	const overlay = document.getElementById("scan-overlay");
+	const video = document.getElementById("scan-video");
+	const cancelBtn = document.getElementById("scan-cancel");
+
+	function scanSupported() {
+		return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && ("BarcodeDetector" in window));
+	}
+
+	function stopScan(result) {
+		if (scanTimer) { clearInterval(scanTimer); scanTimer = null; }
+		if (scanStream) {
+			scanStream.getTracks().forEach(function (t) { t.stop(); });
+			scanStream = null;
+		}
+		if (video) { video.srcObject = null; }
+		if (overlay) { overlay.classList.remove("on"); }
+		const cb = scanCb;
+		scanCb = null;
+		if (cb) { cb(result || ""); }
+	}
+
+	async function scan(cb) {
+		scanCb = cb;
+		if (!scanSupported()) {
+			// iOS Safari: no BarcodeDetector. Report "unavailable" so the game
+			// tells the player to use the camera app instead.
+			stopScan("");
+			return;
+		}
+		try {
+			scanStream = await navigator.mediaDevices.getUserMedia({
+				video: { facingMode: { ideal: "environment" } },
+				audio: false,
+			});
+			video.srcObject = scanStream;
+			await video.play();
+			overlay.classList.add("on");
+			scanDetector = new BarcodeDetector({ formats: ["qr_code"] });
+			scanTimer = setInterval(async function () {
+				if (!video.videoWidth) { return; }
+				try {
+					const codes = await scanDetector.detect(video);
+					if (codes && codes.length && codes[0].rawValue) {
+						stopScan(codes[0].rawValue);
+					}
+				} catch (err) { /* transient detector failure */ }
+			}, 220);
+		} catch (err) {
+			console.warn("[slave] camera unavailable:", err);
+			stopScan("");
+		}
+	}
+
+	if (cancelBtn) {
+		cancelBtn.addEventListener("click", function () { stopScan(""); });
+	}
+
+	// --- small niceties ----------------------------------------------------
+	// Pinch-zoom and double-tap-zoom fight the game's own gestures.
+	document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
+	document.addEventListener("dblclick", function (e) { e.preventDefault(); });
+	window.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+	// Keep the canvas sized to the visual viewport when mobile browser chrome
+	// hides/shows on scroll or rotation.
+	window.addEventListener("orientationchange", function () {
+		setTimeout(function () { window.dispatchEvent(new Event("resize")); }, 260);
+	});
+
+	return {
+		version: 1,
+		pageUrl: pageUrl,
+		baseUrl: baseUrl,
+		roomCode: roomCode,
+		relay: relay,
+		copy: copy,
+		share: share,
+		vibrate: vibrate,
+		fullscreen: fullscreen,
+		post: post,
+		getText: getText,
+		scan: scan,
+		scanSupported: scanSupported,
+	};
+})();
+window.Slave = Slave;
+
+(function () {
+	const room = Slave.roomCode();
+	if (room) {
+		document.getElementById("boot-room").textContent = "join " + room.slice(0, 4) + "-" + room.slice(4);
+	}
+})();
+
+// ---------------------------------------------------------------------------
+// Godot bootstrap (based on the stock 4.x shell, trimmed to what this build
+// needs: no threads, no cross-origin isolation).
+// ---------------------------------------------------------------------------
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":206372,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById("status");
+	const statusProgress = document.getElementById("status-progress");
+	const statusNotice = document.getElementById("status-notice");
+
+	let initializing = true;
+	let statusMode = "";
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === "hidden") {
+			statusOverlay.style.display = "none";
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.display = "flex";
+		statusProgress.style.display = mode === "progress" ? "block" : "none";
+		statusNotice.style.display = mode === "notice" ? "block" : "none";
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		statusNotice.textContent = text;
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === "string") {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice("An unknown error occurred.");
+		}
+		setStatusMode("notice");
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
+	if (missing.length !== 0) {
+		const missingMsg = "This browser is missing the features the game needs:\n" + missing.join("\n");
+		displayFailureNotice(missingMsg);
+	} else {
+		setStatusMode("progress");
+		engine.startGame({
+			onProgress: function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute("value");
+					statusProgress.removeAttribute("max");
+				}
+			},
+		}).then(function () {
+			setStatusMode("hidden");
+			// First touch unlocks fullscreen on Android; the game asks for it
+			// only when it can (iOS refuses without a user gesture).
+			const once = function () {
+				document.removeEventListener("pointerdown", once);
+			};
+			document.addEventListener("pointerdown", once, { once: true });
+		}, displayFailureNotice);
+	}
+}());
+	</script>
+</body>
+</html>
+
