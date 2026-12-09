@@ -298,6 +298,28 @@ const Slave = (function () {
 		}
 	}
 
+	// Landscape is how the table is meant to be played. Fullscreen is a
+	// prerequisite for the orientation lock on Android; iOS ignores both, and
+	// the game is designed to still work in portrait, so every failure is silent.
+	function enterLandscape() {
+		try {
+			if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+				const el = document.documentElement;
+				const req = el.requestFullscreen || el.webkitRequestFullscreen;
+				if (req) {
+					const p = req.call(el);
+					if (p && p.catch) { p.catch(function () {}); }
+				}
+			}
+		} catch (err) {}
+		try {
+			if (screen.orientation && screen.orientation.lock) {
+				const p = screen.orientation.lock("landscape");
+				if (p && p.catch) { p.catch(function () {}); }
+			}
+		} catch (err) {}
+	}
+
 	// Signaling publish. text/plain + no custom headers keeps this a CORS
 	// "simple request", so the browser never sends a preflight.
 	function post(url, body) {
@@ -405,6 +427,7 @@ const Slave = (function () {
 		share: share,
 		vibrate: vibrate,
 		fullscreen: fullscreen,
+		enterLandscape: enterLandscape,
 		post: post,
 		getText: getText,
 		scan: scan,
@@ -424,7 +447,7 @@ window.Slave = Slave;
 // Godot bootstrap (based on the stock 4.x shell, trimmed to what this build
 // needs: no threads, no cross-origin isolation).
 // ---------------------------------------------------------------------------
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":206372,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":398616,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
