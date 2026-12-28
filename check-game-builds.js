@@ -50,6 +50,7 @@ const GAMES = {
   '009-nut-and-bolt': { gitea: 'vibecode/009-nut-and-bolt' },
   '2d-animation-in-3d': { localGit: '2d/2d-simulation' },
   'adventure-p2p': { noGit: '2d/adventure-p2p' },
+  'air-hockey-arcade': { noGit: '3d/air-hockey-arcade' },
   'board-games': { noGit: 'board-game/party-boxs' },
   dixit: { noGit: 'board-game/dixit' },
   'flip-and-jump': { localGit: 'casual/flip-and-jump' },
