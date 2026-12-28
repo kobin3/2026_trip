@@ -56,6 +56,7 @@ const GAMES = {
   'food-truck': { gitea: 'vibecode/casual-food-truck' },
   guild: { empty: true },
   Incangold: { noGit: 'board-game/Incangold' },
+  'inn-management': { noGit: '3d/inn-management' },
   'jump-and-jump': { localGit: 'casual/jump-and-jump' },
   petanque: { noGit: '3d/Petanque' },
   'slave-3d-offline': { noGit: '3d/slave' },
