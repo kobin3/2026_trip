@@ -53,6 +53,7 @@ const GAMES = {
   'air-hockey-arcade': { noGit: '3d/air-hockey-arcade' },
   'board-games': { noGit: 'board-game/party-boxs' },
   'bomber-man': { noGit: '3d/bomber-man' },
+  'car-hockey': { noGit: '3d/car-hockey-arcade' },
   dixit: { noGit: 'board-game/dixit' },
   'flip-and-jump': { localGit: 'casual/flip-and-jump' },
   'food-truck': { gitea: 'vibecode/casual-food-truck' },
