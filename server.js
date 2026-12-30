@@ -721,6 +721,72 @@ function resolveSafePath(urlPath) {
   return { absPath, segments };
 }
 
+// Same-origin signaling relay for browser games (ntfy.sh rejects web-page
+// publishes with HTTP 403, so the page POSTs here and the server publishes).
+// Only topics shaped like sweet_thief_<6 lowercase alnum> are accepted.
+const NTFY_PUBLISH_BASE = 'https://ntfy.sh';
+const SIGNAL_TOPIC_RE = /^sweet_thief_[a-z0-9]{6}$/;
+const SIGNAL_BODY_LIMIT = 8192;
+
+function readSmallBody(req, limit) {
+  return new Promise((resolve, reject) => {
+    let size = 0;
+    const chunks = [];
+    req.on('data', (chunk) => {
+      size += chunk.length;
+      if (size > limit) {
+        reject(Object.assign(new Error('too-large'), { code: 'TOO_LARGE' }));
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+    req.on('error', reject);
+  });
+}
+
+async function handleSignalRelay(req, res, parsed) {
+  const headers = {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+  };
+  const topic = parsed.pathname.slice('/__signal/ntfy/'.length);
+  if (!SIGNAL_TOPIC_RE.test(topic)) {
+    res.writeHead(400, headers);
+    return res.end(JSON.stringify({ ok: false, error: 'invalid topic' }));
+  }
+  if (req.method !== 'POST') {
+    res.writeHead(405, { ...headers, Allow: 'POST' });
+    return res.end(JSON.stringify({ ok: false, error: 'method not allowed' }));
+  }
+  let body;
+  try {
+    body = await readSmallBody(req, SIGNAL_BODY_LIMIT);
+  } catch (error) {
+    res.writeHead(error.code === 'TOO_LARGE' ? 413 : 400, headers);
+    return res.end(JSON.stringify({ ok: false, error: 'bad body' }));
+  }
+  if (!body.trim()) {
+    res.writeHead(400, headers);
+    return res.end(JSON.stringify({ ok: false, error: 'empty body' }));
+  }
+  try {
+    const upstream = await fetch(`${NTFY_PUBLISH_BASE}/${topic}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+      body,
+      signal: AbortSignal.timeout(8000),
+    });
+    const text = await upstream.text();
+    res.writeHead(upstream.status, headers);
+    return res.end(text || JSON.stringify({ ok: upstream.ok }));
+  } catch (error) {
+    res.writeHead(502, headers);
+    return res.end(JSON.stringify({ ok: false, error: 'ntfy relay failed' }));
+  }
+}
+
 async function handleRequest(req, res) {
   const started = process.hrtime.bigint();
 
@@ -735,6 +801,10 @@ async function handleRequest(req, res) {
     parsed = new URL(req.url, 'http://localhost');
   } catch {
     return sendError(req, res, 400, 'URL ไม่ถูกต้อง');
+  }
+
+  if (parsed.pathname.startsWith('/__signal/ntfy/')) {
+    return handleSignalRelay(req, res, parsed);
   }
 
   if (req.method !== 'GET' && req.method !== 'HEAD') {
